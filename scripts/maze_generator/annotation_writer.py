@@ -7,7 +7,8 @@ Schema per maze:
   {
     "maze_name": {
       "reachable": true | false,
-      "accepted_shortest_paths": ["RRDDLL", ...]
+      "accepted_shortest_paths": ["RRDDLL", ...],
+      "grid": ["S..#", ".#.G", ...]
     }
   }
 
@@ -23,7 +24,7 @@ import json
 from pathlib import Path
 from typing import Optional
 
-from .maze_model import MazeGrid
+from .maze_model import CellType, MazeGrid
 
 
 def build_annotations(
@@ -49,9 +50,31 @@ def build_annotations(
         annotations[maze_name] = {
             "reachable": reachable,
             "accepted_shortest_paths": paths,
+            "grid": grid_rows(maze_grid),
         }
 
     return annotations
+
+
+GRID_CHARS = {
+    CellType.FLOOR: ".",
+    CellType.WALL: "#",
+    CellType.TRAP: "T",
+    CellType.START: "S",
+    CellType.GOAL: "G",
+}
+
+
+def grid_rows(maze_grid: MazeGrid) -> list[str]:
+    """Encode the grid as one string per row (S, G, '.', '#', 'T').
+
+    The scorer replays predicted paths on this grid, so a valid shortest path
+    is accepted even when it is missing from the capped accepted-path list.
+    """
+    return [
+        "".join(GRID_CHARS[maze_grid.grid[r][c]] for c in range(maze_grid.cols))
+        for r in range(maze_grid.rows)
+    ]
 
 
 def write_annotations(annotations: dict, output_path: Path) -> None:

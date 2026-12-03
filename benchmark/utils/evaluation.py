@@ -14,6 +14,7 @@ class MazeGroundTruth:
     reachable: bool
     shortest_path_length: int | None
     accepted_shortest_paths: tuple[str, ...]
+    grid: tuple[str, ...] | None = None
 
 
 def load_ground_truth(path: Path) -> dict[str, MazeGroundTruth]:
@@ -38,6 +39,7 @@ def load_ground_truth(path: Path) -> dict[str, MazeGroundTruth]:
             reachable=reachable,
             shortest_path_length=shortest_path_length,
             accepted_shortest_paths=accepted_shortest_paths,
+            grid=tuple(record["grid"]) if record.get("grid") else None,
         )
 
     return ground_truth
@@ -88,11 +90,31 @@ def evaluate_prediction(
         return metrics
 
     length_correct = predicted_length == ground_truth.shortest_path_length
-    path_match = predicted_path in ground_truth.accepted_shortest_paths
+    # The accepted list is capped, so also replay the path on the grid when we have it.
+    path_match = predicted_path in ground_truth.accepted_shortest_paths or (
+        ground_truth.grid is not None
+        and len(predicted_path) == ground_truth.shortest_path_length
+        and path_reaches_goal(ground_truth.grid, predicted_path)
+    )
     metrics["shortest_path_length_correct"] = length_correct
     metrics["path_exact_match"] = path_match
     metrics["solved"] = bool(reachability_correct and length_correct and path_match)
     return metrics
+
+
+MOVES = {"U": (-1, 0), "D": (1, 0), "L": (0, -1), "R": (0, 1)}
+
+
+def path_reaches_goal(grid: tuple[str, ...], path: str) -> bool:
+    """Replay *path* from S; walls (#), traps (T) and leaving the grid are invalid."""
+    row, col = next((r, line.index("S")) for r, line in enumerate(grid) if "S" in line)
+    for move in path:
+        if move not in MOVES:
+            return False
+        row, col = row + MOVES[move][0], col + MOVES[move][1]
+        if not (0 <= row < len(grid) and 0 <= col < len(grid[row])) or grid[row][col] in "#T":
+            return False
+    return grid[row][col] == "G"
 
 
 def normalize_path(path_value: Any) -> str:

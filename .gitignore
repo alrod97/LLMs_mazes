@@ -15,6 +15,7 @@ env/
 .ruff_cache/
 .vscode/
 .idea/
+node_modules/
 *.log
 
 benchmark/outputs/*
