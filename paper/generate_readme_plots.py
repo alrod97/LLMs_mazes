@@ -58,8 +58,8 @@ def setup(ax, cases):
     ax.grid(color='#e8e8e8',alpha=.8)
     ax.set_axisbelow(True)
     for spine in ax.spines.values():spine.set_color('#aaa')
-    ax.tick_params(colors='#555',labelsize=10)
-    ax.set_xlabel('Output tokens across the set (thinking + answer)',fontweight='bold',labelpad=12)
+    ax.tick_params(colors='#444',labelsize=13)
+    ax.set_xlabel('Output tokens across the set (thinking + answer)',fontsize=13,fontweight='bold',labelpad=12)
 
 
 def annotate(ax, points, cases, fontsize=9):
@@ -73,11 +73,11 @@ def annotate(ax, points, cases, fontsize=9):
     order=sorted(range(len(points)),key=lambda i:(-points[i]['audited_solved'],points[i]['output_tokens']))
     for i in order:
         p=points[i];x,y=centers[i]
-        text=ax.text(0,0,label(p),fontsize=fontsize)
+        text=ax.text(0,0,label(p),fontsize=fontsize,fontweight='semibold')
         box=text.get_window_extent(renderer);text.remove();w,h=box.width+6,box.height+4
         candidates=[]
-        for dy in (18,-24,36,-42,54,-60,72,-78):
-            for dx in (15,-15,45,-45,90,-90,145,-145):
+        for dy in (18,-28,40,-50,62,-72,84,-94,106,-116,128,-138):
+            for dx in (15,-15,45,-45,90,-90,145,-145,210,-210):
                 left=x+dx if dx>0 else x+dx-w
                 bottom=y+dy
                 b=Bbox.from_bounds(left,bottom,w,h)
@@ -88,8 +88,8 @@ def annotate(ax, points, cases, fontsize=9):
         _,best=min(candidates,key=lambda v:v[0]);occupied.append(best)
         label_pos=ax.transData.inverted().transform((best.x0+3,best.y0+2))
         ax.annotate(label(p),(p['output_tokens']/1000,p['audited_solved']*100/cases),
-                    xytext=label_pos,fontsize=fontsize,ha='left',va='bottom',color='#333',
-                    arrowprops={'arrowstyle':'-','lw':.65,'color':'#b7b7b7'},
+                    xytext=label_pos,fontsize=fontsize,fontweight='semibold',ha='left',va='bottom',color='#222',
+                    arrowprops={'arrowstyle':'-','lw':.8,'color':'#a0a0a0'},
                     bbox={'facecolor':'white','edgecolor':'none','alpha':.85,'pad':.5},zorder=6)
         placements.append({'model':p['model'],'effort':p['effort'],'inside':bool(bounds.contains(best.x0,best.y0) and bounds.contains(best.x1,best.y1))})
     return placements
@@ -116,15 +116,15 @@ def legends(fig, models, generation_colors=None):
         generations=sorted({claude_generation(m) for m in models},key=lambda v:tuple(map(int,v.split('.'))))
         handles=[Line2D([],[],marker='o',lw=0,color=generation_colors[g],markersize=9,label='Claude '+g) for g in generations]
     handles += [Line2D([],[],marker='o',lw=0,color='#888',markersize=np.sqrt(v)*.55,label=k+' tier') for k,v in TIERS.items()]
-    fig.legend(handles=handles,loc='upper center',bbox_to_anchor=(.5,.895),ncol=len(handles),frameon=True,fontsize=10)
+    fig.legend(handles=handles,loc='upper center',bbox_to_anchor=(.5,.895),ncol=len(handles),frameon=True,fontsize=13)
 
 def save(fig,stem):
     for ext in ('png','svg','pdf'):fig.savefig(OUT/f'{stem}.{ext}',dpi=220,facecolor='white')
     plt.close(fig)
 
 def footer(fig,cases):
-    fig.text(.08,.065,f'{cases} original 2D images per setting · independent shortest-path audit · output includes hidden reasoning.',fontsize=9,color='#555')
-    fig.text(.08,.035,'Effort/caps are provider-specific. Open bubbles: capped unfinished answers. Size denotes family tier, not parameter count.',fontsize=9,color='#555')
+    fig.text(.08,.065,f'{cases} original 2D images per setting · independent shortest-path audit · output includes hidden reasoning.',fontsize=11,color='#555')
+    fig.text(.08,.035,'Effort/caps are provider-specific. Open bubbles: capped unfinished answers. Size denotes family tier, not parameter count.',fontsize=11,color='#555')
 
 def single(points,cases,stem,title):
     fig,ax=plt.subplots(figsize=(14,9));fig.subplots_adjust(left=.08,right=.96,bottom=.16,top=.79)
@@ -133,21 +133,21 @@ def single(points,cases,stem,title):
     generation_colors=CLAUDE_GENERATION_COLORS if stem.startswith('fig_2d_claude_') else None
     legends(fig,models,generation_colors)
     model_colors={m:generation_colors[claude_generation(m)] for m in models} if generation_colors else None
-    placements=draw(ax,points,cases,9.3,model_colors)
-    ax.set_ylabel('Audited exact solve rate',fontsize=14,fontweight='bold',labelpad=12)
+    placements=draw(ax,points,cases,13,model_colors)
+    ax.set_ylabel('Audited exact solve rate',fontsize=15,fontweight='bold',labelpad=12)
     footer(fig,cases);save(fig,stem)
     return placements
 
 def gpt_family(points,cases,stem):
     groups=[('GPT-5.4',lambda m:m.startswith('gpt-5.4')),('GPT-5.5',lambda m:m=='gpt-5.5'),
             ('GPT-5.6',lambda m:m.startswith('gpt-5.6')),('GPT-6',lambda m:m.startswith('gpt-6-'))]
-    fig,axes=plt.subplots(2,2,figsize=(18,13));fig.subplots_adjust(left=.065,right=.97,bottom=.12,top=.83,hspace=.39,wspace=.17)
+    fig,axes=plt.subplots(2,2,figsize=(18,13.6));fig.subplots_adjust(left=.065,right=.97,bottom=.15,top=.83,hspace=.39,wspace=.17)
     fig.suptitle('GPT Family · Reasoning Token Efficiency'+(' · Ultra-Hard' if cases==10 else ' · Core'),fontsize=23,fontweight='bold',y=.98)
     legends(fig,[p['model'] for p in points]);placements=[]
     for ax,(title,predicate) in zip(axes.flat,groups):
         ax.set_title(title,fontsize=15,fontweight='bold',pad=12)
         pp=[p for p in points if predicate(p['model'])]
-        placements+=draw(ax,pp,cases,8.5)
+        placements+=draw(ax,pp,cases,12)
         ax.set_ylabel('Audited exact solve rate',fontweight='bold')
     footer(fig,cases);save(fig,stem)
     return placements

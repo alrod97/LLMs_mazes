@@ -106,7 +106,7 @@ def examples_figure() -> Path:
 
 
 # ---------------------------------------------------------------- efficiency scatter
-def annotate(ax, points, fontsize=9.5):
+def annotate(ax, points, fontsize=13):
     """Greedy label placement that avoids bubbles, other labels and the axes edge."""
     fig = ax.figure
     fig.canvas.draw()
@@ -118,12 +118,12 @@ def annotate(ax, points, fontsize=9.5):
     occupied = []
     for i in sorted(range(len(points)), key=lambda i: (-int(points[i]["solved"]), int(points[i]["output_tokens"]))):
         x, y = centers[i]
-        text = ax.text(0, 0, label(points[i]), fontsize=fontsize)
+        text = ax.text(0, 0, label(points[i]), fontsize=fontsize, fontweight="semibold")
         box = text.get_window_extent(renderer)
         text.remove()
         w, h = box.width + 8, box.height + 6
         best = None
-        for dy in (18, -24, 40, -46, 62, -68, 84, -90, 106, -112, 128, -134):
+        for dy in (18, -28, 40, -50, 62, -72, 84, -94, 106, -116, 128, -138, 150, -160):
             for dx in (15, -15, 45, -45, 90, -90, 145, -145, 210, -210):
                 left = x + dx if dx > 0 else x + dx - w
                 b = Bbox.from_bounds(left, y + dy, w, h)
@@ -133,7 +133,7 @@ def annotate(ax, points, fontsize=9.5):
                     best = (cost, b)
         occupied.append(best[1])
         pos = ax.transData.inverted().transform((best[1].x0 + 4, best[1].y0 + 3))
-        ax.annotate(label(points[i]), xy[i], xytext=pos, fontsize=fontsize, ha="left", va="bottom", color="#333",
+        ax.annotate(label(points[i]), xy[i], xytext=pos, fontsize=fontsize, fontweight="semibold", ha="left", va="bottom", color="#222",
                     arrowprops={"arrowstyle": "-", "lw": .65, "color": "#b7b7b7"},
                     bbox={"facecolor": "white", "edgecolor": "none", "alpha": .9, "pad": .5}, zorder=6)
 
@@ -153,7 +153,7 @@ def efficiency_figure(rows: list[dict]) -> Path:
     ax.set_axisbelow(True)
     for spine in ax.spines.values():
         spine.set_color("#aaa")
-    ax.tick_params(labelsize=12)
+    ax.tick_params(labelsize=14)
     by_model: dict[str, list[dict]] = {}
     for p in points:
         by_model.setdefault(p["model_id"], []).append(p)
@@ -201,7 +201,7 @@ def by_size_figure(rows: list[dict]) -> list[str]:
     picked = sorted((r for _, r in best.values()), key=lambda r: (-int(r["solved"]), int(r["output_tokens"])))
     grid = [[100 * int(r[f"size_{k}_solved"]) / int(r[f"size_{k}_n"]) for k, _ in SIZES] for r in picked]
     counts = [[f"{r[f'size_{k}_solved']}/{r[f'size_{k}_n']}" for k, _ in SIZES] for r in picked]
-    fig, ax = plt.subplots(figsize=(11, .62 * len(picked) + 2.3))
+    fig, ax = plt.subplots(figsize=(12, .66 * len(picked) + 2.4))
     ax.imshow(grid, cmap="Blues", vmin=-15, vmax=115, aspect="auto")
     ax.set_xticks([x - .5 for x in range(1, len(SIZES))], minor=True)
     ax.set_yticks([y - .5 for y in range(1, len(picked))], minor=True)
@@ -209,17 +209,17 @@ def by_size_figure(rows: list[dict]) -> list[str]:
     ax.tick_params(which="minor", length=0)
     for i, row in enumerate(grid):
         for j, v in enumerate(row):
-            ax.text(j, i, counts[i][j], ha="center", va="center", fontsize=10.5,
+            ax.text(j, i, counts[i][j], ha="center", va="center", fontsize=12.5,
                     fontweight="bold" if v == 100 else "normal", color="white" if v >= 60 else "#1f2937")
-    ax.set_xticks(range(len(SIZES)), [f"{lab}\n{picked[0][f'size_{k}_n']} mazes" for k, lab in SIZES], fontsize=10.5)
+    ax.set_xticks(range(len(SIZES)), [f"{lab}\n{picked[0][f'size_{k}_n']} mazes" for k, lab in SIZES], fontsize=12.5)
     ax.set_yticks(range(len(picked)), [f"{r['model']} ({r['effort']}, {int(r['output_limit']) // 1024}k)" for r in picked],
-                  fontsize=10.5)
+                  fontsize=12.5)
     for t, r in zip(ax.get_yticklabels(), picked):
         t.set_color(PROVIDERS[r["family"]])
     ax.tick_params(length=0)
     ax.xaxis.set_ticks_position("top")
     ax2 = ax.secondary_yaxis("right")
-    ax2.set_yticks(range(len(picked)), [f"{r['solved']}/62" for r in picked], fontsize=10.5, fontweight="bold")
+    ax2.set_yticks(range(len(picked)), [f"{r['solved']}/62" for r in picked], fontsize=12.5, fontweight="bold")
     ax2.tick_params(length=0)
     for spine in (*ax.spines.values(), *ax2.spines.values()):
         spine.set_visible(False)
