@@ -1,0 +1,50 @@
+model_id,model,family,latest_generation,effort,output_limit,complete_62,solved,mazes,output_tokens,capped_answers,standard_solved,hard_20x20_solved,size_5x5_solved,size_5x5_n,size_5x5_output_tokens,size_7x7_solved,size_7x7_n,size_7x7_output_tokens,size_11x11_solved,size_11x11_n,size_11x11_output_tokens,size_15x15_solved,size_15x15_n,size_15x15_output_tokens,size_20x20_solved,size_20x20_n,size_20x20_output_tokens,note
+claude-fable-5-2,Claude Fable 5.2,Anthropic,True,low,32768,True,62,62,235344,0,52,10,8,8,6034,16,16,27466,14,14,37340,14,14,63405,10,10,101099,
+claude-fable-5-2,Claude Fable 5.2,Anthropic,True,high,32768,True,62,62,368593,0,52,10,8,8,8869,16,16,34433,14,14,55632,14,14,101306,10,10,168353,
+claude-fable-5-2,Claude Fable 5.2,Anthropic,True,medium,32768,True,61,62,241929,0,51,10,8,8,6781,16,16,27895,13,14,41256,14,14,65482,10,10,100515,
+claude-opus-5-5,Claude Opus 5.5,Anthropic,True,medium,32768,True,58,62,462395,4,52,6,8,8,12003,16,16,39925,14,14,75972,14,14,111635,6,10,222860,
+claude-opus-5-5,Claude Opus 5.5,Anthropic,True,high,32768,True,58,62,509178,4,52,6,8,8,9556,16,16,43178,14,14,82693,14,14,127515,6,10,246236,
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,True,high,32768,True,53,62,620570,6,49,4,8,8,14566,15,16,53671,14,14,103027,12,14,164958,4,10,284348,
+gpt-6-astra,GPT-6 Astra,OpenAI,True,low,8192,True,51,62,60584,0,50,1,8,8,1474,16,16,7442,14,14,13200,12,14,19433,1,10,19035,
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,True,medium,32768,True,43,62,336431,0,42,1,1,8,9860,14,16,47784,14,14,77447,13,14,144820,1,10,56520,2 answers could not be read as JSON and were asked again with the same limit; only the last answer is scored and counted in tokens. 1 of the 43 solved mazes came from such a repeat.
+gpt-6.1-sol,GPT-6.1 Sol,OpenAI,True,low,32768,True,43,62,66687,0,43,0,8,8,1783,16,16,8746,11,14,18839,8,14,21544,0,10,15775,
+kimi-k3.1-pro,Kimi K3.1 Pro,Moonshot AI,True,high,32768,True,41,62,783122,4,41,0,8,8,22478,16,16,97286,7,14,182942,10,14,230689,0,10,249727,
+kimi-k3.1-pro,Kimi K3.1 Pro,Moonshot AI,True,low,32768,True,39,62,606069,0,39,0,8,8,24529,15,16,104844,11,14,158308,5,14,205583,0,10,112805,
+gpt-6-sol,GPT-6 Sol,OpenAI,False,medium,8192,True,37,62,271389,5,37,0,8,8,8559,16,16,35819,8,14,75838,5,14,88633,0,10,62540,
+kimi-k3.1-pro,Kimi K3.1 Pro,Moonshot AI,True,max,32768,True,36,62,1509348,26,36,0,8,8,59094,16,16,258532,10,14,423591,2,14,440451,0,10,327680,
+gpt-6-sol,GPT-6 Sol,OpenAI,False,high,8192,True,35,62,330036,24,35,0,8,8,9223,16,16,44684,10,14,86244,1,14,107965,0,10,81920,
+claude-opus-5-5,Claude Opus 5.5,Anthropic,True,low,32768,True,34,62,109931,0,34,0,8,8,6903,16,16,32444,7,14,40342,3,14,29472,0,10,770,
+gpt-6-sol,GPT-6 Sol,OpenAI,False,xhigh,8192,True,33,62,365866,29,33,0,8,8,13430,16,16,56474,7,14,106016,2,14,108026,0,10,81920,
+claude-haiku-5-5,Claude Haiku 5.5,Anthropic,True,high,32768,True,28,62,1008778,7,28,0,7,8,43767,15,16,198269,5,14,321956,1,14,368137,0,10,76649,
+gpt-6-sol,GPT-6 Sol,OpenAI,False,low,8192,True,25,62,110693,0,25,0,8,8,5956,13,16,24983,3,14,35966,1,14,27049,0,10,16739,
+claude-haiku-5-5,Claude Haiku 5.5,Anthropic,True,medium,32768,True,20,62,328868,0,20,0,8,8,34525,11,16,137884,1,14,94054,0,14,51102,0,10,11303,
+claude-haiku-5-5,Claude Haiku 5.5,Anthropic,True,low,32768,True,15,62,157091,0,15,0,7,8,33911,8,16,94140,0,14,17352,0,14,9772,0,10,1916,
+gemini-4-argon,Gemini 4 Argon,Google,True,medium,32768,True,15,62,294794,2,15,0,6,8,6481,6,16,27628,1,14,63374,2,14,94860,0,10,102451,
+gpt-6-luna,GPT-6 Luna,OpenAI,True,medium,8192,True,13,62,368403,19,13,0,5,8,21271,8,16,100610,0,14,107860,0,14,97331,0,10,41331,
+gpt-6-luna,GPT-6 Luna,OpenAI,True,high,8192,True,12,62,447700,45,12,0,7,8,29199,5,16,108876,0,14,114504,0,14,114688,0,10,80433,
+gemini-4-argon,Gemini 4 Argon,Google,True,high,32768,True,12,62,1278553,24,12,0,7,8,53163,5,16,245093,0,14,399612,0,14,314097,0,10,266588,
+claude-sonnet-5-5,Claude Sonnet 5.5,Anthropic,True,low,32768,True,10,62,53503,0,10,0,5,8,8386,3,16,16720,1,14,9015,1,14,17513,0,10,1869,
+gpt-6-luna,GPT-6 Luna,OpenAI,True,xhigh,8192,True,10,62,461909,51,10,0,6,8,37023,4,16,113590,0,14,114688,0,14,114688,0,10,81920,
+gpt-6-luna,GPT-6 Luna,OpenAI,True,low,8192,True,3,62,52065,0,3,0,2,8,7988,1,16,15333,0,14,12877,0,14,10347,0,10,5520,
+gemini-4-argon,Gemini 4 Argon,Google,True,low,32768,True,3,62,11457,0,3,0,2,8,826,0,16,2270,1,14,2284,0,14,3356,0,10,2721,
+grok-4.7,Grok 4.7,xAI,True,high,32768,True,1,62,1984408,0,1,0,1,8,283472,0,16,553868,0,14,489488,0,14,455442,0,10,202138,"32k was the requested limit, but xAI reported more output tokens than that on some answers, so it is not a verified hard limit."
+gpt-6-sol,GPT-6 Sol,OpenAI,False,none,8192,True,0,62,4918,0,0,0,0,8,597,0,16,1232,0,14,1076,0,14,1258,0,10,755,
+gpt-6-luna,GPT-6 Luna,OpenAI,True,none,8192,True,0,62,4449,0,0,0,0,8,538,0,16,1317,0,14,1122,0,14,972,0,10,500,
+grok-4.7,Grok 4.7,xAI,True,medium,32768,True,0,62,1434927,0,0,0,0,8,267187,0,16,499688,0,14,303573,0,14,222281,0,10,142198,"32k was the requested limit, but xAI reported more output tokens than that on some answers, so it is not a verified hard limit."
+grok-4.7,Grok 4.7,xAI,True,xhigh,32768,True,0,62,2304974,0,0,0,0,8,283613,0,16,651087,0,14,563338,0,14,509713,0,10,297223,"32k was the requested limit, but xAI reported more output tokens than that on some answers, so it is not a verified hard limit."
+gpt-6-astra,GPT-6 Astra,OpenAI,True,medium,8192,False,,,,,,7,8,8,2396,16,16,11892,,,,14,14,28389,7,10,56330,"Not run at 11×11 with this effort and limit, so there is no 62-maze total."
+gpt-6-astra,GPT-6 Astra,OpenAI,True,high,32768,False,,,,,,10,,,,,,,,,,,,,10,10,86049,"Not run at 5×5, 7×7, 11×11, 15×15 with this effort and limit, so there is no 62-maze total."
+gpt-6-astra,GPT-6 Astra,OpenAI,True,high,8192,False,,,,,,5,8,8,3597,16,16,18765,,,,,,,5,10,61687,"Not run at 11×11, 15×15 with this effort and limit, so there is no 62-maze total."
+gpt-6-astra,GPT-6 Astra,OpenAI,True,xhigh,32768,False,,,,,,10,,,,,,,,,,,,,10,10,102109,"Not run at 5×5, 7×7, 11×11, 15×15 with this effort and limit, so there is no 62-maze total."
+gpt-6-astra,GPT-6 Astra,OpenAI,True,xhigh,8192,False,,,,,,5,8,8,5481,16,16,26465,,,,,,,5,10,67630,"Not run at 11×11, 15×15 with this effort and limit, so there is no 62-maze total."
+gpt-6-astra,GPT-6 Astra,OpenAI,True,max,8192,False,,,,,,4,8,8,8367,16,16,39474,,,,,,,4,10,73233,"Not run at 11×11, 15×15 with this effort and limit, so there is no 62-maze total."
+gpt-6.1-sol,GPT-6.1 Sol,OpenAI,True,medium,32768,False,,,,,,5,,,,,,,13,14,26297,14,14,34448,5,10,65685,"Not run at 5×5, 7×7 with this effort and limit, so there is no 62-maze total."
+gpt-6.1-sol,GPT-6.1 Sol,OpenAI,True,high,32768,False,,,,,,7,,,,,,,14,14,42917,,,,7,10,108639,"Not run at 5×5, 7×7, 15×15 with this effort and limit, so there is no 62-maze total."
+gpt-6.1-sol,GPT-6.1 Sol,OpenAI,True,xhigh,32768,False,,,,,,9,,,,,,,,,,,,,9,10,128570,"Not run at 5×5, 7×7, 11×11, 15×15 with this effort and limit, so there is no 62-maze total."
+gpt-6.1-sol,GPT-6.1 Sol,OpenAI,True,max,32768,False,,,,,,6,,,,,,,,,,,,,6,10,191162,"Not run at 5×5, 7×7, 11×11, 15×15 with this effort and limit, so there is no 62-maze total."
+gpt-5.4,GPT-5.4,OpenAI,False,high,32768,False,,,,,,,0,8,104435,0,16,338182,,,,,,,,,,"Not run at 11×11, 15×15, 20×20 with this effort and limit, so there is no 62-maze total."
+gpt-5,GPT-5,OpenAI,False,high,32768,False,,,,,,,0,8,84317,0,16,149697,,,,,,,,,,"Not run at 11×11, 15×15, 20×20 with this effort and limit, so there is no 62-maze total."
+kimi-k3,Kimi K3,Moonshot AI,False,low,8192,False,,,,,,,0,8,20564,,,,,,,,,,,,,"Not run at 7×7, 11×11, 15×15, 20×20 with this effort and limit, so there is no 62-maze total."
+kimi-k3,Kimi K3,Moonshot AI,False,high,8192,False,,,,,,,0,8,47881,,,,,,,,,,,,,"Not run at 7×7, 11×11, 15×15, 20×20 with this effort and limit, so there is no 62-maze total."
+glm-5.3-flash,GLM-5.3-Flash,Zhipu AI,True,low,8192,False,,,,,,,0,8,24073,,,,,,,,,,,,,"Not run at 7×7, 11×11, 15×15, 20×20 with this effort and limit, so there is no 62-maze total."
+glm-5.3-flash,GLM-5.3-Flash,Zhipu AI,True,high,8192,False,,,,,,,0,8,53981,,,,,,,,,,,,,"Not run at 7×7, 11×11, 15×15, 20×20 with this effort and limit, so there is no 62-maze total."

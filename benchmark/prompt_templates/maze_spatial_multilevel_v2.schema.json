@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MazeBench multi-level direction response v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["grid_size", "floor_count", "start_found", "goal_found", "reachable", "path_length", "path", "confidence", "image_ambiguity"],
+  "properties": {
+    "grid_size": {
+      "type": ["array", "null"],
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"type": "integer", "minimum": 1}
+    },
+    "floor_count": {"type": ["integer", "null"], "minimum": 1},
+    "start_found": {"type": "boolean"},
+    "goal_found": {"type": "boolean"},
+    "reachable": {"type": ["boolean", "null"]},
+    "path_length": {"type": ["integer", "null"], "minimum": 0},
+    "path": {
+      "type": "array",
+      "items": {"enum": ["U", "D", "L", "R", "ASCEND", "DESCEND"]}
+    },
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "image_ambiguity": {"enum": ["none", "minor", "major"]}
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "reachable": {"const": true},
+        "start_found": {"const": true},
+        "goal_found": {"const": true},
+        "path_length": {"type": "integer"}
+      }
+    },
+    {
+      "properties": {
+        "reachable": {"const": false},
+        "start_found": {"const": true},
+        "goal_found": {"const": true},
+        "path_length": {"type": "null"},
+        "path": {"maxItems": 0}
+      }
+    },
+    {
+      "properties": {
+        "reachable": {"type": "null"},
+        "path_length": {"type": "null"},
+        "path": {"maxItems": 0},
+        "confidence": {"const": "low"},
+        "image_ambiguity": {"enum": ["minor", "major"]}
+      }
+    }
+  ]
+}

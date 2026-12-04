@@ -26,12 +26,16 @@ class GeminiAdapter(VisionModelAdapter):
         temperature: float = 0.0,
         max_output_tokens: int = 1024,
         timeout_seconds: int = 180,
+        thinking_level: str | None = None,
     ) -> None:
         super().__init__(model_name)
         self.api_key = api_key or os.environ.get("GEMINI_API_KEY")
         self.temperature = temperature
         self.max_output_tokens = max_output_tokens
         self.timeout_seconds = timeout_seconds
+        if thinking_level not in (None, "minimal", "low", "medium", "high"):
+            raise ValueError("Unsupported Gemini thinking level")
+        self.thinking_level = thinking_level
 
         if not self.api_key:
             raise RuntimeError("GEMINI_API_KEY is not set")
@@ -64,13 +68,17 @@ class GeminiAdapter(VisionModelAdapter):
                 "maxOutputTokens": self.max_output_tokens,
             },
         }
+        if self.model_name.startswith("gemini-4"):
+            payload["generationConfig"].pop("temperature", None)
+        if self.thinking_level is not None:
+            payload["generationConfig"]["thinkingConfig"] = {"thinkingLevel": self.thinking_level}
 
         endpoint = (
             "https://generativelanguage.googleapis.com/v1beta/models/"
-            f"{urllib.parse.quote(self.model_name, safe='')}:generateContent?key={urllib.parse.quote(self.api_key, safe='')}"
+            f"{urllib.parse.quote(self.model_name, safe='')}:generateContent"
         )
 
-        headers = {"Content-Type": "application/json"}
+        headers = {"Content-Type": "application/json", "x-goog-api-key": self.api_key}
         started_at = time.perf_counter()
         try:
             status_code, response_payload = _post_json(
@@ -133,6 +141,8 @@ def _extract_gemini_text(payload: dict[str, Any]) -> str:
     for candidate in payload.get("candidates", []):
         content = candidate.get("content", {})
         for part in content.get("parts", []):
+            if part.get("thought"):
+                continue
             text = part.get("text")
             if text:
                 chunks.append(text)

@@ -1,5 +1,14 @@
 """Fixed prompts used across all benchmark runs."""
 
+from pathlib import Path
+
+# Separate version and schema for the multi-level, any-legal-route dataset.
+MULTILEVEL_BENCHMARK_PROMPT_NAME = "maze_spatial_multilevel_v2"
+MULTILEVEL_BENCHMARK_PROMPT = (
+    Path(__file__).with_name("prompt_templates")
+    / f"{MULTILEVEL_BENCHMARK_PROMPT_NAME}.txt"
+).read_text(encoding="utf-8")
+
 BENCHMARK_PROMPT_NAME = "maze_visual_reasoning_v1"
 
 BENCHMARK_PROMPT_VISUAL_NAME = "maze_visual_intuition_v1"

@@ -14,6 +14,7 @@ from benchmark.models.base import ModelResponse, VisionModelAdapter
 from benchmark.models.dashscope_adapter import DashScopeAdapter
 from benchmark.models.gemini_adapter import GeminiAdapter
 from benchmark.models.mock_adapter import MockAdapter
+from benchmark.models.moonshot_adapter import MoonshotAdapter
 from benchmark.models.openai_adapter import OpenAIAdapter
 from benchmark.prompts import BENCHMARK_PROMPT, BENCHMARK_PROMPT_NAME, BENCHMARK_PROMPT_VISUAL, BENCHMARK_PROMPT_VISUAL_NAME
 from benchmark.utils.evaluation import evaluate_prediction, load_ground_truth
@@ -61,6 +62,13 @@ def build_arg_parser() -> argparse.ArgumentParser:
         default="medium",
         choices=["none", "low", "medium", "high", "xhigh"],
         help="Reasoning effort passed to OpenAI reasoning models.",
+    )
+    parser.add_argument(
+        "--moonshot-reasoning-effort",
+        type=str,
+        default="high",
+        choices=["low", "high", "max"],
+        help="Reasoning effort passed to Kimi K3 through the Moonshot API.",
     )
     parser.add_argument(
         "--anthropic-effort",
@@ -211,6 +219,13 @@ def build_adapter(spec: str, args: argparse.Namespace) -> VisionModelAdapter:
     if provider == "dashscope":
         return DashScopeAdapter(
             model_name,
+            max_output_tokens=args.max_output_tokens,
+            timeout_seconds=args.timeout_seconds,
+        )
+    if provider == "moonshot":
+        return MoonshotAdapter(
+            model_name,
+            reasoning_effort=args.moonshot_reasoning_effort,
             max_output_tokens=args.max_output_tokens,
             timeout_seconds=args.timeout_seconds,
         )

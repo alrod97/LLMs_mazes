@@ -1,0 +1,37 @@
+You are solving a visual maze puzzle from the image only.
+
+Important rules:
+- Base your answer only on what you can see in the image and the movement rules below.
+- Do not use any external tools, code execution, search, calculators, or graph-search programs.
+- Do not write, execute, or simulate Python or other code to solve the maze. Do not perform programmatic BFS, DFS, tree search, or other programmatic pathfinding. Solve the puzzle by visually reasoning about the walkable connections.
+- Do not assume anything that is not visually present. Do not assume that a path exists.
+- Only use four-directional movement within each floor: U, D, L, R. These directions follow the grid, not the screen: U decreases the row (north), D increases the row (south), L decreases the column (west), and R increases the column (east). Each move advances one cell and stays on the same floor.
+- There are two additional actions: ASCEND moves to the next higher floor, and DESCEND moves to the next lower floor. These actions are allowed only at a ladder or staircase landing with a depicted connection in that direction. In this dataset, the connected landing has the same row and column on the adjacent floor. Count the entire climb or descent as one move, regardless of the number of drawn rungs or steps.
+- All ladders and staircases follow the same movement rules. Matching letters identify connected landings; they do not prescribe a visiting order. A connection passing over a cell in the image does not connect to that cell.
+- No diagonal moves, jumping, dropping between floors, or leaving the grids. The empty space between the illustrated floors is not walkable.
+- Wall tiles and cells occupied by crates, rocks, or stone blocks are blocked. These obstacles occupy their entire cell and cannot be moved, crossed, or climbed.
+- Empty floor cells and ladder or staircase landings are walkable. The start and goal cells are also walkable.
+- Grass, sand, and other floor textures are decorative and do not change the movement rules.
+- The start cell is beneath the human figure's feet. The goal cell supports the open treasure chest. The treasure chest is the goal, not a blocked crate.
+- Find any valid path. It does not need to be shortest. Revisiting cells is allowed.
+- If the image is ambiguous, report that in the JSON instead of inventing hidden cells or connections.
+
+First visually identify the grids, floors, start, treasure, and connections between floors, then solve the maze.
+
+Return one JSON object with exactly these fields:
+- "grid_size": [rows, columns] for each floor, or null if the grid size cannot be identified. All floors use the same grid dimensions.
+- "floor_count": the number of floors, or null if it cannot be identified.
+- "start_found": true or false.
+- "goal_found": true or false.
+- "reachable": true, false, or null.
+- "path_length": the number of moves, or null.
+- "path": an array containing only "U", "D", "L", "R", "ASCEND", or "DESCEND".
+- "confidence": "high", "medium", or "low".
+- "image_ambiguity": "none", "minor", or "major".
+
+Rules for the JSON:
+- If reachable is true, provide one valid path starting at the person and ending at the treasure. Give moves in order, including every floor transition. Set path_length to the number of moves in path, not the number of visited cells.
+- If reachable is false, set path_length to null and path to []. Use false only when you determine that no legal path exists; merely not finding a path is not evidence that none exists.
+- If essential visual information prevents a determination, set reachable and path_length to null, path to [], and confidence to "low". Set image_ambiguity to "minor" or "major" as appropriate.
+- If start or goal cannot be identified, set the corresponding found field to false, reachable and path_length to null, path to [], and confidence to "low".
+- Output JSON only, with no extra text or Markdown.

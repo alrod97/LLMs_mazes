@@ -182,6 +182,11 @@ def _extract_anthropic_error(payload: dict[str, Any]) -> str | None:
 def _is_retryable_error(message: str) -> bool:
     lowered = message.lower()
     retryable_markers = [
+        "http 429",
+        "http 500",
+        "http 502",
+        "http 503",
+        "rate limit",
         "broken pipe",
         "timed out",
         "temporarily unavailable",

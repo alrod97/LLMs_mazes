@@ -1,0 +1,564 @@
+{
+ "name": "MazeBench two-floor",
+ "prompt": "benchmark/prompt_templates/maze_spatial_multilevel_v2.txt",
+ "mazes": [
+  {
+   "id": "maze_3d_5x5_001",
+   "size": "5x5",
+   "image": "5x5/maze_3d_5x5_001.png",
+   "sha256": "462c30f173d68ef2b8fe7453b2d0b938a34acc7ea994765f5feaf539e31673a9",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 1
+  },
+  {
+   "id": "maze_3d_5x5_002",
+   "size": "5x5",
+   "image": "5x5/maze_3d_5x5_002.png",
+   "sha256": "0641f1a4a6f6069b73c12a77196fba04dc43a765eab582ff2c6c008910de08e4",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 1
+  },
+  {
+   "id": "maze_3d_5x5_003",
+   "size": "5x5",
+   "image": "5x5/maze_3d_5x5_003.png",
+   "sha256": "1618156b295d36b82f718329624b92f37d8ad09709e0725ed27f6ad10f32ef5b",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 1
+  },
+  {
+   "id": "maze_3d_5x5_004",
+   "size": "5x5",
+   "image": "5x5/maze_3d_5x5_004.png",
+   "sha256": "b40b66c6964bf041cc1743689f6ba5aebd1a35e9ad5d62c2058f373ab64aedb1",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 1
+  },
+  {
+   "id": "maze_3d_5x5_005",
+   "size": "5x5",
+   "image": "5x5/maze_3d_5x5_005.png",
+   "sha256": "efbda11fe5a3dc4ef5dd500267a9e11523f9cb46b32f8cf6f7cbd263cc437083",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 2
+  },
+  {
+   "id": "maze_3d_5x5_006",
+   "size": "5x5",
+   "image": "5x5/maze_3d_5x5_006.png",
+   "sha256": "260bd7daa70841a6368fc027f171bbb4122da978da39bfe3b4370b2b37f9ef48",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 2
+  },
+  {
+   "id": "maze_3d_5x5_007",
+   "size": "5x5",
+   "image": "5x5/maze_3d_5x5_007.png",
+   "sha256": "e552b13eb404c4b674d9fd2cd9ecbfedb65a402a1ae736d7cfaf0fc8c8fc811b",
+   "reachable": false,
+   "ladders": 2,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_5x5_008",
+   "size": "5x5",
+   "image": "5x5/maze_3d_5x5_008.png",
+   "sha256": "44fba7d158f99cf039f3b057581e7d1eb3b1e9a185012a06b3105afa1d52a17c",
+   "reachable": false,
+   "ladders": 2,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_7x7_001",
+   "size": "7x7",
+   "image": "7x7/maze_3d_7x7_001.png",
+   "sha256": "1b9580e86ca4dc4f3a33681ad26a7b24c035ff0edabb0adc96763362e0d801e5",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 1
+  },
+  {
+   "id": "maze_3d_7x7_002",
+   "size": "7x7",
+   "image": "7x7/maze_3d_7x7_002.png",
+   "sha256": "8f6003c8d051dbfa3b90cd774276e6208ec86ef88b995c4ec6f3ebd29f5056c7",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 1
+  },
+  {
+   "id": "maze_3d_7x7_003",
+   "size": "7x7",
+   "image": "7x7/maze_3d_7x7_003.png",
+   "sha256": "8234d34c0fc8b54aef6f544610b4ef6460b1176c6700405dc8d1f29022ee056c",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 1
+  },
+  {
+   "id": "maze_3d_7x7_004",
+   "size": "7x7",
+   "image": "7x7/maze_3d_7x7_004.png",
+   "sha256": "b429c500ea135509acae4a40609f4cc73ddb327d45da44bd6eda934ac65f5da8",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 1
+  },
+  {
+   "id": "maze_3d_7x7_005",
+   "size": "7x7",
+   "image": "7x7/maze_3d_7x7_005.png",
+   "sha256": "f8d771a596976eda962be66543c7305a166e480574396209c24cd01e980b9418",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 2
+  },
+  {
+   "id": "maze_3d_7x7_006",
+   "size": "7x7",
+   "image": "7x7/maze_3d_7x7_006.png",
+   "sha256": "e85263d14547a1a9af8e2dd8e455e209fc279795902de1e99b69713a5d6106e6",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 2
+  },
+  {
+   "id": "maze_3d_7x7_007",
+   "size": "7x7",
+   "image": "7x7/maze_3d_7x7_007.png",
+   "sha256": "0c8fdcc1e175761faa23477b1a12b2396ade131b968307e4d7648302e3ca2e30",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 2
+  },
+  {
+   "id": "maze_3d_7x7_008",
+   "size": "7x7",
+   "image": "7x7/maze_3d_7x7_008.png",
+   "sha256": "eef1a906e66f2e7a96b7cfebb0f55be877bd85a38f435608de27a4202a366a47",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 2
+  },
+  {
+   "id": "maze_3d_7x7_009",
+   "size": "7x7",
+   "image": "7x7/maze_3d_7x7_009.png",
+   "sha256": "366ea7e2e73618d35b40c74ff1281a4d13159555b39a2ff629b63233a427dda6",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 2
+  },
+  {
+   "id": "maze_3d_7x7_010",
+   "size": "7x7",
+   "image": "7x7/maze_3d_7x7_010.png",
+   "sha256": "c029f71280cbe557d370277089802cdec0ba90d82f5b6078c9242f644e501203",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 2
+  },
+  {
+   "id": "maze_3d_7x7_011",
+   "size": "7x7",
+   "image": "7x7/maze_3d_7x7_011.png",
+   "sha256": "ae225f175b13327b2d0a87b5103c76fccbf8153372be854145d8d62870c789ea",
+   "reachable": false,
+   "ladders": 2,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_7x7_012",
+   "size": "7x7",
+   "image": "7x7/maze_3d_7x7_012.png",
+   "sha256": "23ba4f080ad2a59f367a47518f1a895a663b60cd87b668ac74371e5f22536fb8",
+   "reachable": false,
+   "ladders": 2,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_7x7_013",
+   "size": "7x7",
+   "image": "7x7/maze_3d_7x7_013.png",
+   "sha256": "2e4ea15e2d572bc6984d54d8d6c793487b4c60a3c0562c594a6072400be117e0",
+   "reachable": false,
+   "ladders": 2,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_7x7_014",
+   "size": "7x7",
+   "image": "7x7/maze_3d_7x7_014.png",
+   "sha256": "a1605ac2121b0ed9d1430ddc901a6f7b97a7d9556cda9827bc11c31be09c609d",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 2
+  },
+  {
+   "id": "maze_3d_7x7_015",
+   "size": "7x7",
+   "image": "7x7/maze_3d_7x7_015.png",
+   "sha256": "f999e75653ec8d86b0cec3c2b1402a9c5ce50899bc648f017d5ac168c115437d",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 2
+  },
+  {
+   "id": "maze_3d_7x7_016",
+   "size": "7x7",
+   "image": "7x7/maze_3d_7x7_016.png",
+   "sha256": "36a55399ed3b4dc39219808a74e514c48171bf95dec4c486bcee3ae3fa7fbe68",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 2
+  },
+  {
+   "id": "maze_3d_11x11_001",
+   "size": "11x11",
+   "image": "11x11/maze_3d_11x11_001.png",
+   "sha256": "5783144e16c02d39470580fafd0924aebfb04c3ce8d96c0bada1b47097bc7fc9",
+   "reachable": true,
+   "ladders": 3,
+   "minimum_floor_transitions": 1
+  },
+  {
+   "id": "maze_3d_11x11_002",
+   "size": "11x11",
+   "image": "11x11/maze_3d_11x11_002.png",
+   "sha256": "4ff240533814e6549d9823524c4cd5f3dbe4d1d68171b59a37bd6690dc898031",
+   "reachable": true,
+   "ladders": 4,
+   "minimum_floor_transitions": 2
+  },
+  {
+   "id": "maze_3d_11x11_003",
+   "size": "11x11",
+   "image": "11x11/maze_3d_11x11_003.png",
+   "sha256": "9e3b948ce59b176612e526ff2ccc38a1ba513e72b7227858e533f74cd140177a",
+   "reachable": false,
+   "ladders": 2,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_11x11_004",
+   "size": "11x11",
+   "image": "11x11/maze_3d_11x11_004.png",
+   "sha256": "ede675141eb64339e393f4513efc17bb5695bda73aa63730c4173294390cf3a9",
+   "reachable": true,
+   "ladders": 3,
+   "minimum_floor_transitions": 3
+  },
+  {
+   "id": "maze_3d_11x11_005",
+   "size": "11x11",
+   "image": "11x11/maze_3d_11x11_005.png",
+   "sha256": "dda35e5f4b340374ac00b88dfbe60c57db9e4b5c3cdebe35c336336e4881c5f6",
+   "reachable": false,
+   "ladders": 3,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_11x11_006",
+   "size": "11x11",
+   "image": "11x11/maze_3d_11x11_006.png",
+   "sha256": "af25ec3c94977b2a9071178005ca7ccc6ba2f303e950ba2652eda465f8675181",
+   "reachable": false,
+   "ladders": 4,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_11x11_007",
+   "size": "11x11",
+   "image": "11x11/maze_3d_11x11_007.png",
+   "sha256": "b3316216e70f891ddd512998c3cfa89cfead0df4dbb0971fb22f5b75552352e6",
+   "reachable": false,
+   "ladders": 3,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_11x11_008",
+   "size": "11x11",
+   "image": "11x11/maze_3d_11x11_008.png",
+   "sha256": "80724321ae2b99d4515897960850c406a2409c1a52787ca42e4da5b30c4716cf",
+   "reachable": false,
+   "ladders": 4,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_11x11_009",
+   "size": "11x11",
+   "image": "11x11/maze_3d_11x11_009.png",
+   "sha256": "ef5d7851eada3c51051445d3da4faff8a1080e0b6587ac7a373bad79a52a5da4",
+   "reachable": true,
+   "ladders": 4,
+   "minimum_floor_transitions": 1
+  },
+  {
+   "id": "maze_3d_11x11_010",
+   "size": "11x11",
+   "image": "11x11/maze_3d_11x11_010.png",
+   "sha256": "ee1863486194f5d3037d73fd7f10cfc400ded3b579c60b83a5991f3124e3f4c2",
+   "reachable": false,
+   "ladders": 2,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_11x11_011",
+   "size": "11x11",
+   "image": "11x11/maze_3d_11x11_011.png",
+   "sha256": "f55f67e2cfe156e5441bd1ce5aeefdf9e7e262ac1de51fae7c16036edb9f3bc9",
+   "reachable": true,
+   "ladders": 3,
+   "minimum_floor_transitions": 2
+  },
+  {
+   "id": "maze_3d_11x11_012",
+   "size": "11x11",
+   "image": "11x11/maze_3d_11x11_012.png",
+   "sha256": "e474bcdd13dd96f55b59f9e222fbec1e50b610c7e8517440d44782364c18cb43",
+   "reachable": true,
+   "ladders": 4,
+   "minimum_floor_transitions": 3
+  },
+  {
+   "id": "maze_3d_11x11_013",
+   "size": "11x11",
+   "image": "11x11/maze_3d_11x11_013.png",
+   "sha256": "ffb1f75786444ae3c3ba84118bb818135c3fed4885fb98b6e98e462d71d947d3",
+   "reachable": false,
+   "ladders": 4,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_11x11_014",
+   "size": "11x11",
+   "image": "11x11/maze_3d_11x11_014.png",
+   "sha256": "4620e461246d88670c36eaecc04dbb5f9d65638ac52fc634a8286342b2b7df45",
+   "reachable": true,
+   "ladders": 2,
+   "minimum_floor_transitions": 2
+  },
+  {
+   "id": "maze_3d_15x15_001",
+   "size": "15x15",
+   "image": "15x15/maze_3d_15x15_001.png",
+   "sha256": "4212812707c42ded95af23e8fa0613dff9e96f9cf3be78d5a1fff11dea424658",
+   "reachable": true,
+   "ladders": 4,
+   "minimum_floor_transitions": 1
+  },
+  {
+   "id": "maze_3d_15x15_002",
+   "size": "15x15",
+   "image": "15x15/maze_3d_15x15_002.png",
+   "sha256": "be4cefb175f4506f0b02e73869b28a9adf17e41d3adef3978b740a79b86afe02",
+   "reachable": false,
+   "ladders": 3,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_15x15_003",
+   "size": "15x15",
+   "image": "15x15/maze_3d_15x15_003.png",
+   "sha256": "8865b03c3d2ba7dc8d785f14a995d130a867e01c808715eed3a0361f53cbc038",
+   "reachable": true,
+   "ladders": 5,
+   "minimum_floor_transitions": 2
+  },
+  {
+   "id": "maze_3d_15x15_004",
+   "size": "15x15",
+   "image": "15x15/maze_3d_15x15_004.png",
+   "sha256": "d645c4b48da1e08aa7fdbe4829950a3e3e1399d3fcf7295311f997bd2be28ac2",
+   "reachable": false,
+   "ladders": 4,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_15x15_005",
+   "size": "15x15",
+   "image": "15x15/maze_3d_15x15_005.png",
+   "sha256": "f205b811fa5ea3a0d8de023b5156163bc7488bf2ba9e53bf37955643b8137a40",
+   "reachable": true,
+   "ladders": 4,
+   "minimum_floor_transitions": 3
+  },
+  {
+   "id": "maze_3d_15x15_006",
+   "size": "15x15",
+   "image": "15x15/maze_3d_15x15_006.png",
+   "sha256": "4e0055b3ccd18cf1c12378a6f4f1697d6a9312be8bdedffb9c542aa43cd85838",
+   "reachable": false,
+   "ladders": 5,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_15x15_007",
+   "size": "15x15",
+   "image": "15x15/maze_3d_15x15_007.png",
+   "sha256": "40e357b0ed5bff993b671bae777fb6bb42604b93b856f0d9b0e1b15f84375191",
+   "reachable": true,
+   "ladders": 4,
+   "minimum_floor_transitions": 4
+  },
+  {
+   "id": "maze_3d_15x15_008",
+   "size": "15x15",
+   "image": "15x15/maze_3d_15x15_008.png",
+   "sha256": "0e976cd1f239f8301fd7a20d12da5b34f1e98cb2b5fe3a0d9f3649c28dc72ec9",
+   "reachable": false,
+   "ladders": 4,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_15x15_009",
+   "size": "15x15",
+   "image": "15x15/maze_3d_15x15_009.png",
+   "sha256": "79091ee2943198f3aedad1285637b8d37582bbd137e5ef0154ed5f03b90d385a",
+   "reachable": true,
+   "ladders": 3,
+   "minimum_floor_transitions": 1
+  },
+  {
+   "id": "maze_3d_15x15_010",
+   "size": "15x15",
+   "image": "15x15/maze_3d_15x15_010.png",
+   "sha256": "d9c4be4f0a20b9853a90f262e1658c9d13c00309c082308421d7fc5946caa664",
+   "reachable": false,
+   "ladders": 5,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_15x15_011",
+   "size": "15x15",
+   "image": "15x15/maze_3d_15x15_011.png",
+   "sha256": "e39c9a628e2720a8f93bc9484a5ee6785fcfa93c2484732a4e7b868c4300676a",
+   "reachable": true,
+   "ladders": 5,
+   "minimum_floor_transitions": 3
+  },
+  {
+   "id": "maze_3d_15x15_012",
+   "size": "15x15",
+   "image": "15x15/maze_3d_15x15_012.png",
+   "sha256": "8511f5d209b065d5f627f44fe2bc9ab6a4fd1a26072d3ba7e861b44bbcc9b3d6",
+   "reachable": false,
+   "ladders": 3,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_15x15_013",
+   "size": "15x15",
+   "image": "15x15/maze_3d_15x15_013.png",
+   "sha256": "b7681f4dadc0aba2260999b10bd96df37c4e4fce62abd2e5e10697ff53350c95",
+   "reachable": true,
+   "ladders": 5,
+   "minimum_floor_transitions": 4
+  },
+  {
+   "id": "maze_3d_15x15_014",
+   "size": "15x15",
+   "image": "15x15/maze_3d_15x15_014.png",
+   "sha256": "b3581a34246161badc10d29ed5e34093fbbdb77b340663118c9f1760cfe4c077",
+   "reachable": false,
+   "ladders": 4,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_20x20_001",
+   "size": "20x20",
+   "image": "20x20/maze_3d_20x20_001.png",
+   "sha256": "2e802feac5792ad42f5eedaace8110096a27c49bed1ac33b4c9c6fb26552daae",
+   "reachable": true,
+   "ladders": 6,
+   "minimum_floor_transitions": 3
+  },
+  {
+   "id": "maze_3d_20x20_002",
+   "size": "20x20",
+   "image": "20x20/maze_3d_20x20_002.png",
+   "sha256": "4e3ffdb576d4828724b9ab9c2fa18c3f16542bbf1ae4170fedf8b15948038627",
+   "reachable": false,
+   "ladders": 6,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_20x20_003",
+   "size": "20x20",
+   "image": "20x20/maze_3d_20x20_003.png",
+   "sha256": "f48fae27d1ff92941b392d4039bf09a023444a063d6ec51b2d0b1dc3b902c4b8",
+   "reachable": false,
+   "ladders": 7,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_20x20_004",
+   "size": "20x20",
+   "image": "20x20/maze_3d_20x20_004.png",
+   "sha256": "229fa0cb24e4d1505c5e0ab0810a8021fe9cef85b115d8cf627fbb6b65e47a43",
+   "reachable": true,
+   "ladders": 7,
+   "minimum_floor_transitions": 4
+  },
+  {
+   "id": "maze_3d_20x20_005",
+   "size": "20x20",
+   "image": "20x20/maze_3d_20x20_005.png",
+   "sha256": "ec8e2e072619b7934aa4945ca1cdbc832a85c8f639c6cdc279a3056868139119",
+   "reachable": false,
+   "ladders": 8,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_20x20_006",
+   "size": "20x20",
+   "image": "20x20/maze_3d_20x20_006.png",
+   "sha256": "27ca82fc52877d8ee312a6930f0d0251e7c24e35485515a1c209eb247a6daccc",
+   "reachable": true,
+   "ladders": 8,
+   "minimum_floor_transitions": 5
+  },
+  {
+   "id": "maze_3d_20x20_007",
+   "size": "20x20",
+   "image": "20x20/maze_3d_20x20_007.png",
+   "sha256": "99bce0201b9a66e904c73ae71e849a2dff605520b2ac93b950afd96bc99a66c3",
+   "reachable": true,
+   "ladders": 8,
+   "minimum_floor_transitions": 4
+  },
+  {
+   "id": "maze_3d_20x20_008",
+   "size": "20x20",
+   "image": "20x20/maze_3d_20x20_008.png",
+   "sha256": "a5a4f80f10cc8670d276e4000e1a02ef75b62c1494c860046658650e44226be4",
+   "reachable": false,
+   "ladders": 6,
+   "minimum_floor_transitions": null
+  },
+  {
+   "id": "maze_3d_20x20_009",
+   "size": "20x20",
+   "image": "20x20/maze_3d_20x20_009.png",
+   "sha256": "614d5c7607e31c984708f1b881568d5eea1c8b86fd6219c07c75c8fecc7e24ec",
+   "reachable": true,
+   "ladders": 7,
+   "minimum_floor_transitions": 5
+  },
+  {
+   "id": "maze_3d_20x20_010",
+   "size": "20x20",
+   "image": "20x20/maze_3d_20x20_010.png",
+   "sha256": "8640ece92f365c49b9bf3881aaf4e826b131e0009f779b12bd7d97ee4ba4427a",
+   "reachable": false,
+   "ladders": 8,
+   "minimum_floor_transitions": null
+  }
+ ]
+}

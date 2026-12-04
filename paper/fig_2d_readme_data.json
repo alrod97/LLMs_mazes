@@ -1,0 +1,2624 @@
+{
+  "dataset": "Original 2D image mazes only; 100 core / 10 ultra-hard",
+  "score": "Independent grid replay: reachability, legal shortest route and answer metadata",
+  "x_metric": "Sum of output tokens including hidden reasoning in scored responses",
+  "bubble_sizes": "Qualitative model-family tiers, not known parameter counts",
+  "claude_generation_colors": {
+    "4.5": "#8e63b6",
+    "4.6": "#3579b8",
+    "4.7": "#169c88",
+    "4.8": "#e69b2d",
+    "5": "#cc5a87",
+    "5.5": "#e53935"
+  },
+  "frontier_models": [
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6-luna",
+    "claude-opus-5-5",
+    "gemini-4-argon"
+  ],
+  "plots": {
+    "fig_2d_frontier_core": [
+      {
+        "model": "gpt-6-astra",
+        "name": "GPT-6 Astra",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 100,
+        "output_tokens": 25813,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_astra_low_110mazes_20260905_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 100,
+        "output_tokens": 68856,
+        "core_responses": 100,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus55_high_110mazes_20261018_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 95,
+        "output_tokens": 51586,
+        "core_responses": 100,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus55_low_110mazes_20261018_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 100,
+        "output_tokens": 61513,
+        "core_responses": 100,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus55_medium_110mazes_20261018_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gemini-4-argon",
+        "name": "Gemini 4 Argon",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 100,
+        "output_tokens": 252825,
+        "core_responses": 100,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gemini4_argon_high_110mazes_20261013_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gemini-4-argon",
+        "name": "Gemini 4 Argon",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 69,
+        "output_tokens": 11492,
+        "core_responses": 100,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gemini4_argon_low_110mazes_20261013_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gemini-4-argon",
+        "name": "Gemini 4 Argon",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 100,
+        "output_tokens": 82525,
+        "core_responses": 100,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gemini4_argon_medium_110mazes_20261013_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 82,
+        "output_tokens": 314542,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_high_110mazes_20260923_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 55,
+        "output_tokens": 98127,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_low_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 77,
+        "output_tokens": 219599,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_medium_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "none",
+        "raw_effort": "none",
+        "audited_solved": 9,
+        "output_tokens": 11986,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_none_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "xhigh",
+        "raw_effort": "xhigh",
+        "audited_solved": 85,
+        "output_tokens": 349086,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 2,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_xhigh_110mazes_20260923_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 99,
+        "output_tokens": 102677,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_high_110mazes_20260923_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 89,
+        "output_tokens": 49301,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_low_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 97,
+        "output_tokens": 78256,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_medium_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "none",
+        "raw_effort": "none",
+        "audited_solved": 13,
+        "output_tokens": 10664,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_none_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "xhigh",
+        "raw_effort": "xhigh",
+        "audited_solved": 98,
+        "output_tokens": 118290,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_xhigh_110mazes_20260923_live/summary.jsonl"
+        ]
+      }
+    ],
+    "fig_2d_gpt_core": [
+      {
+        "model": "gpt-6-astra",
+        "name": "GPT-6 Astra",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 100,
+        "output_tokens": 25813,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_astra_low_110mazes_20260905_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.4",
+        "name": "GPT-5.4",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 88,
+        "output_tokens": 145384,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt54_low_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.4",
+        "name": "GPT-5.4",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 95,
+        "output_tokens": 265083,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt54_medium_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.4",
+        "name": "GPT-5.4",
+        "effort": "none",
+        "raw_effort": "none",
+        "audited_solved": 12,
+        "output_tokens": 9384,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt54_none_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.4-mini",
+        "name": "GPT-5.4 mini",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 50,
+        "output_tokens": 141472,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt54mini_low_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.4-mini",
+        "name": "GPT-5.4 mini",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 55,
+        "output_tokens": 424861,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 8,
+        "sources": [
+          "benchmark/outputs/gpt54mini_medium_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.4-mini",
+        "name": "GPT-5.4 mini",
+        "effort": "none",
+        "raw_effort": "none",
+        "audited_solved": 8,
+        "output_tokens": 10054,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt54mini_none_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.5",
+        "name": "GPT-5.5",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 93,
+        "output_tokens": 100803,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt55_low_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.5",
+        "name": "GPT-5.5",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 98,
+        "output_tokens": 208542,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt55_medium_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.5",
+        "name": "GPT-5.5",
+        "effort": "none",
+        "raw_effort": "none",
+        "audited_solved": 15,
+        "output_tokens": 10013,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt55_none_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.6-luna",
+        "name": "GPT-5.6 Luna",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 60,
+        "output_tokens": 111651,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt56_luna_low_001_010_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_low_011_020_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_low_021_030_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_low_031_040_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_low_041_050_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_low_051_060_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_low_061_070_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_low_071_080_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_low_081_090_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_low_091_100_batch/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.6-luna",
+        "name": "GPT-5.6 Luna",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 79,
+        "output_tokens": 176073,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt56_luna_medium_001_010_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_medium_011_020_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_medium_021_030_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_medium_031_040_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_medium_041_050_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_medium_051_060_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_medium_061_070_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_medium_071_080_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_medium_081_090_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_medium_091_100_batch/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.6-luna",
+        "name": "GPT-5.6 Luna",
+        "effort": "none",
+        "raw_effort": "none",
+        "audited_solved": 4,
+        "output_tokens": 10641,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt56_luna_none_001_010_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_none_011_020_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_none_021_030_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_none_031_040_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_none_041_050_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_none_051_060_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_none_061_070_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_none_071_080_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_none_081_090_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_luna_none_091_100_batch/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "name": "GPT-5.6 Sol",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 93,
+        "output_tokens": 66341,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt56_sol_low_001_010_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_low_011_020_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_low_021_030_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_low_031_040_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_low_041_050_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_low_051_060_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_low_061_070_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_low_071_080_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_low_081_090_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_low_091_100_batch/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "name": "GPT-5.6 Sol",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 95,
+        "output_tokens": 86286,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt56_sol_medium_001_010_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_medium_011_020_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_medium_021_030_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_medium_031_040_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_medium_041_050_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_medium_051_060_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_medium_061_070_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_medium_071_080_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_medium_081_090_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_medium_091_100_batch/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "name": "GPT-5.6 Sol",
+        "effort": "none",
+        "raw_effort": "none",
+        "audited_solved": 13,
+        "output_tokens": 10766,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt56_sol_none_001_010_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_none_011_020_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_none_021_030_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_none_031_040_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_none_041_050_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_none_051_060_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_none_061_070_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_none_071_080_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_none_081_090_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_sol_none_091_100_batch/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.6-terra",
+        "name": "GPT-5.6 Terra",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 83,
+        "output_tokens": 84257,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt56_terra_low_001_010_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_low_011_020_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_low_021_030_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_low_031_040_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_low_041_050_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_low_051_060_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_low_061_070_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_low_071_080_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_low_081_090_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_low_091_100_batch/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.6-terra",
+        "name": "GPT-5.6 Terra",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 89,
+        "output_tokens": 83348,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt56_terra_medium_001_010_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_medium_011_020_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_medium_021_030_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_medium_031_040_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_medium_041_050_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_medium_051_060_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_medium_061_070_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_medium_071_080_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_medium_081_090_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_medium_091_100_batch/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.6-terra",
+        "name": "GPT-5.6 Terra",
+        "effort": "none",
+        "raw_effort": "none",
+        "audited_solved": 8,
+        "output_tokens": 11253,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt56_terra_none_001_010_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_none_011_020_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_none_021_030_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_none_031_040_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_none_041_050_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_none_051_060_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_none_061_070_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_none_071_080_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_none_081_090_batch/summary.jsonl",
+          "benchmark/outputs/gpt56_terra_none_091_100_batch/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 82,
+        "output_tokens": 314542,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_high_110mazes_20260923_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 55,
+        "output_tokens": 98127,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_low_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 77,
+        "output_tokens": 219599,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_medium_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "none",
+        "raw_effort": "none",
+        "audited_solved": 9,
+        "output_tokens": 11986,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_none_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "xhigh",
+        "raw_effort": "xhigh",
+        "audited_solved": 85,
+        "output_tokens": 349086,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 2,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_xhigh_110mazes_20260923_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 99,
+        "output_tokens": 102677,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_high_110mazes_20260923_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 89,
+        "output_tokens": 49301,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_low_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 97,
+        "output_tokens": 78256,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_medium_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "none",
+        "raw_effort": "none",
+        "audited_solved": 13,
+        "output_tokens": 10664,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_none_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "xhigh",
+        "raw_effort": "xhigh",
+        "audited_solved": 98,
+        "output_tokens": 118290,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_xhigh_110mazes_20260923_live/summary.jsonl"
+        ]
+      }
+    ],
+    "fig_2d_claude_core": [
+      {
+        "model": "claude-haiku-4-5-20251001",
+        "name": "Haiku 4.5",
+        "effort": "low",
+        "raw_effort": "budget 1024",
+        "audited_solved": 4,
+        "output_tokens": 90863,
+        "core_responses": 100,
+        "cap": 16384,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/haiku45_low_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-haiku-4-5-20251001",
+        "name": "Haiku 4.5",
+        "effort": "none",
+        "raw_effort": "none",
+        "audited_solved": 3,
+        "output_tokens": 51455,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/haiku45_nothinking_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "name": "Claude Haiku 5.5",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 100,
+        "output_tokens": 216717,
+        "core_responses": 100,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/haiku55_high_110mazes_20261017_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "name": "Claude Haiku 5.5",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 97,
+        "output_tokens": 145842,
+        "core_responses": 100,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/haiku55_low_110mazes_20261017_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "name": "Claude Haiku 5.5",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 98,
+        "output_tokens": 169019,
+        "core_responses": 100,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/haiku55_medium_110mazes_20261017_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-4-6",
+        "name": "Opus 4.6",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 4,
+        "output_tokens": 113692,
+        "core_responses": 100,
+        "cap": 16384,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus46_low_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-4-6",
+        "name": "Opus 4.6",
+        "effort": "none",
+        "raw_effort": "none",
+        "audited_solved": 4,
+        "output_tokens": 91273,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus46_nothinking_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-4-7",
+        "name": "Claude Opus 4.7",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 34,
+        "output_tokens": 218380,
+        "core_responses": 100,
+        "cap": 16384,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus47_low_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-4-7",
+        "name": "Claude Opus 4.7",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 30,
+        "output_tokens": 309458,
+        "core_responses": 100,
+        "cap": 16384,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus47_medium_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 100,
+        "output_tokens": 68856,
+        "core_responses": 100,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus55_high_110mazes_20261018_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 95,
+        "output_tokens": 51586,
+        "core_responses": 100,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus55_low_110mazes_20261018_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 100,
+        "output_tokens": 61513,
+        "core_responses": 100,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus55_medium_110mazes_20261018_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "name": "Sonnet 4.6",
+        "effort": "none",
+        "raw_effort": "none",
+        "audited_solved": 6,
+        "output_tokens": 85879,
+        "core_responses": 100,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/sonnet46_nothinking_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "name": "Claude Sonnet 5.5",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 100,
+        "output_tokens": 75951,
+        "core_responses": 100,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/sonnet55_high_110mazes_20261017_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "name": "Claude Sonnet 5.5",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 95,
+        "output_tokens": 60399,
+        "core_responses": 100,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/sonnet55_low_110mazes_20261017_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "name": "Claude Sonnet 5.5",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 95,
+        "output_tokens": 63426,
+        "core_responses": 100,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/sonnet55_medium_110mazes_20261017_32k/summary.jsonl"
+        ]
+      }
+    ],
+    "fig_2d_frontier_ultra": [
+      {
+        "model": "gpt-6-astra",
+        "name": "GPT-6 Astra",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 10,
+        "path_valid": 7,
+        "no_path_valid": 3,
+        "output_tokens": 11004,
+        "mean_latency_seconds": 17.9011,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_astra_low_110mazes_20260905_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 10,
+        "path_valid": 7,
+        "no_path_valid": 3,
+        "output_tokens": 27194,
+        "mean_latency_seconds": 24.757,
+        "ultra_responses": 10,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus55_high_110mazes_20261018_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 8,
+        "path_valid": 5,
+        "no_path_valid": 3,
+        "output_tokens": 15759,
+        "mean_latency_seconds": 15.7662,
+        "ultra_responses": 10,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus55_low_110mazes_20261018_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 9,
+        "path_valid": 6,
+        "no_path_valid": 3,
+        "output_tokens": 22528,
+        "mean_latency_seconds": 19.8082,
+        "ultra_responses": 10,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus55_medium_110mazes_20261018_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gemini-4-argon",
+        "name": "Gemini 4 Argon",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 5,
+        "path_valid": 2,
+        "no_path_valid": 3,
+        "output_tokens": 87166,
+        "mean_latency_seconds": 87.347,
+        "ultra_responses": 10,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gemini4_argon_high_110mazes_20261013_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gemini-4-argon",
+        "name": "Gemini 4 Argon",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 1,
+        "path_valid": 0,
+        "no_path_valid": 1,
+        "output_tokens": 1852,
+        "mean_latency_seconds": 5.2589,
+        "ultra_responses": 10,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gemini4_argon_low_110mazes_20261013_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gemini-4-argon",
+        "name": "Gemini 4 Argon",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 5,
+        "path_valid": 3,
+        "no_path_valid": 2,
+        "output_tokens": 22581,
+        "mean_latency_seconds": 21.6113,
+        "ultra_responses": 10,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gemini4_argon_medium_110mazes_20261013_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 3,
+        "path_valid": 0,
+        "no_path_valid": 3,
+        "output_tokens": 62587,
+        "mean_latency_seconds": 59.4912,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 2,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_high_110mazes_20260923_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 2,
+        "path_valid": 0,
+        "no_path_valid": 2,
+        "output_tokens": 11806,
+        "mean_latency_seconds": 12.7315,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_low_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 2,
+        "path_valid": 0,
+        "no_path_valid": 2,
+        "output_tokens": 53366,
+        "mean_latency_seconds": 52.4309,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_medium_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "none",
+        "raw_effort": "none",
+        "audited_solved": 0,
+        "path_valid": 0,
+        "no_path_valid": 0,
+        "output_tokens": 1173,
+        "mean_latency_seconds": 2.3259,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_none_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "xhigh",
+        "raw_effort": "xhigh",
+        "audited_solved": 4,
+        "path_valid": 1,
+        "no_path_valid": 3,
+        "output_tokens": 72017,
+        "mean_latency_seconds": 69.7228,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 3,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_xhigh_110mazes_20260923_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 7,
+        "path_valid": 4,
+        "no_path_valid": 3,
+        "output_tokens": 37378,
+        "mean_latency_seconds": 45.2393,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_high_110mazes_20260923_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 3,
+        "path_valid": 1,
+        "no_path_valid": 2,
+        "output_tokens": 16901,
+        "mean_latency_seconds": 19.0695,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_low_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 9,
+        "path_valid": 6,
+        "no_path_valid": 3,
+        "output_tokens": 29837,
+        "mean_latency_seconds": 29.235,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_medium_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "none",
+        "raw_effort": "none",
+        "audited_solved": 1,
+        "path_valid": 0,
+        "no_path_valid": 1,
+        "output_tokens": 1127,
+        "mean_latency_seconds": 2.4792,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_none_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "xhigh",
+        "raw_effort": "xhigh",
+        "audited_solved": 7,
+        "path_valid": 4,
+        "no_path_valid": 3,
+        "output_tokens": 47197,
+        "mean_latency_seconds": 55.8917,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_xhigh_110mazes_20260923_live/summary.jsonl"
+        ]
+      }
+    ],
+    "fig_2d_gpt_ultra": [
+      {
+        "model": "gpt-6-astra",
+        "name": "GPT-6 Astra",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 10,
+        "path_valid": 7,
+        "no_path_valid": 3,
+        "output_tokens": 11004,
+        "mean_latency_seconds": 17.9011,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_astra_low_110mazes_20260905_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.4",
+        "name": "GPT-5.4",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 3,
+        "path_valid": 2,
+        "no_path_valid": 1,
+        "output_tokens": 76246,
+        "mean_latency_seconds": 116.5923,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 5,
+        "sources": [
+          "benchmark/outputs/gpt54_medium_ultrahard/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.4-mini",
+        "name": "GPT-5.4 mini",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 0,
+        "path_valid": 0,
+        "no_path_valid": 0,
+        "output_tokens": 10712,
+        "mean_latency_seconds": 6.2131,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt54mini_low_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.4-mini",
+        "name": "GPT-5.4 mini",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 0,
+        "path_valid": 0,
+        "no_path_valid": 0,
+        "output_tokens": 78627,
+        "mean_latency_seconds": 39.2578,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 6,
+        "sources": [
+          "benchmark/outputs/gpt54mini_medium_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.4-mini",
+        "name": "GPT-5.4 mini",
+        "effort": "none",
+        "raw_effort": "none",
+        "audited_solved": 0,
+        "path_valid": 0,
+        "no_path_valid": 0,
+        "output_tokens": 1368,
+        "mean_latency_seconds": 1.3838,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt54mini_none_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.5",
+        "name": "GPT-5.5",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 6,
+        "path_valid": 3,
+        "no_path_valid": 3,
+        "output_tokens": 66469,
+        "mean_latency_seconds": 91.619,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 2,
+        "sources": [
+          "benchmark/outputs/gpt55_medium_ultrahard/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.5",
+        "name": "GPT-5.5",
+        "effort": "none",
+        "raw_effort": "none",
+        "audited_solved": 0,
+        "path_valid": 0,
+        "no_path_valid": 0,
+        "output_tokens": 1337,
+        "mean_latency_seconds": 3.2438,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt55_none_ultrahard/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.6-luna",
+        "name": "GPT-5.6 Luna",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 1,
+        "path_valid": 0,
+        "no_path_valid": 1,
+        "output_tokens": 21042,
+        "mean_latency_seconds": 16.9076,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt56_luna_low_101_110_batch/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.6-luna",
+        "name": "GPT-5.6 Luna",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 2,
+        "path_valid": 0,
+        "no_path_valid": 2,
+        "output_tokens": 49949,
+        "mean_latency_seconds": 35.339999999999996,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt56_luna_medium_101_110_batch/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "name": "GPT-5.6 Sol",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 5,
+        "path_valid": 2,
+        "no_path_valid": 3,
+        "output_tokens": 19351,
+        "mean_latency_seconds": 33.6159,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt56_sol_low_101_110_batch/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "name": "GPT-5.6 Sol",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 7,
+        "path_valid": 4,
+        "no_path_valid": 3,
+        "output_tokens": 35051,
+        "mean_latency_seconds": 60.8735,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt56_sol_medium_101_110_batch/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.6-terra",
+        "name": "GPT-5.6 Terra",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 1,
+        "path_valid": 0,
+        "no_path_valid": 1,
+        "output_tokens": 36329,
+        "mean_latency_seconds": 37.1463,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt56_terra_low_101_110_batch/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-5.6-terra",
+        "name": "GPT-5.6 Terra",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 3,
+        "path_valid": 0,
+        "no_path_valid": 3,
+        "output_tokens": 44413,
+        "mean_latency_seconds": 44.257999999999996,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt56_terra_medium_101_110_batch/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 3,
+        "path_valid": 0,
+        "no_path_valid": 3,
+        "output_tokens": 62587,
+        "mean_latency_seconds": 59.4912,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 2,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_high_110mazes_20260923_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 2,
+        "path_valid": 0,
+        "no_path_valid": 2,
+        "output_tokens": 11806,
+        "mean_latency_seconds": 12.7315,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_low_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 2,
+        "path_valid": 0,
+        "no_path_valid": 2,
+        "output_tokens": 53366,
+        "mean_latency_seconds": 52.4309,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_medium_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "none",
+        "raw_effort": "none",
+        "audited_solved": 0,
+        "path_valid": 0,
+        "no_path_valid": 0,
+        "output_tokens": 1173,
+        "mean_latency_seconds": 2.3259,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_none_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "effort": "xhigh",
+        "raw_effort": "xhigh",
+        "audited_solved": 4,
+        "path_valid": 1,
+        "no_path_valid": 3,
+        "output_tokens": 72017,
+        "mean_latency_seconds": 69.7228,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 3,
+        "sources": [
+          "benchmark/outputs/gpt6_luna_xhigh_110mazes_20260923_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 7,
+        "path_valid": 4,
+        "no_path_valid": 3,
+        "output_tokens": 37378,
+        "mean_latency_seconds": 45.2393,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_high_110mazes_20260923_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 3,
+        "path_valid": 1,
+        "no_path_valid": 2,
+        "output_tokens": 16901,
+        "mean_latency_seconds": 19.0695,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_low_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 9,
+        "path_valid": 6,
+        "no_path_valid": 3,
+        "output_tokens": 29837,
+        "mean_latency_seconds": 29.235,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_medium_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "none",
+        "raw_effort": "none",
+        "audited_solved": 1,
+        "path_valid": 0,
+        "no_path_valid": 1,
+        "output_tokens": 1127,
+        "mean_latency_seconds": 2.4792,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_none_110mazes_20260922_live/summary.jsonl"
+        ]
+      },
+      {
+        "model": "gpt-6-sol",
+        "name": "GPT-6 Sol",
+        "effort": "xhigh",
+        "raw_effort": "xhigh",
+        "audited_solved": 7,
+        "path_valid": 4,
+        "no_path_valid": 3,
+        "output_tokens": 47197,
+        "mean_latency_seconds": 55.8917,
+        "ultra_responses": 10,
+        "cap": 8192,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/gpt6_sol_xhigh_110mazes_20260923_live/summary.jsonl"
+        ]
+      }
+    ],
+    "fig_2d_claude_ultra": [
+      {
+        "model": "claude-haiku-5-5",
+        "name": "Claude Haiku 5.5",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 5,
+        "path_valid": 3,
+        "no_path_valid": 2,
+        "output_tokens": 81774,
+        "mean_latency_seconds": 34.9102,
+        "ultra_responses": 10,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/haiku55_high_110mazes_20261017_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "name": "Claude Haiku 5.5",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 1,
+        "path_valid": 0,
+        "no_path_valid": 1,
+        "output_tokens": 34255,
+        "mean_latency_seconds": 15.9632,
+        "ultra_responses": 10,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/haiku55_low_110mazes_20261017_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "name": "Claude Haiku 5.5",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 5,
+        "path_valid": 3,
+        "no_path_valid": 2,
+        "output_tokens": 50482,
+        "mean_latency_seconds": 22.6264,
+        "ultra_responses": 10,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/haiku55_medium_110mazes_20261017_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-4-7",
+        "name": "Claude Opus 4.7",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 3,
+        "path_valid": 0,
+        "no_path_valid": 3,
+        "output_tokens": 5368,
+        "mean_latency_seconds": 9.6241,
+        "ultra_responses": 10,
+        "cap": 16384,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus47_low_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-4-7",
+        "name": "Claude Opus 4.7",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 2,
+        "path_valid": 0,
+        "no_path_valid": 2,
+        "output_tokens": 6334,
+        "mean_latency_seconds": 10.4201,
+        "ultra_responses": 10,
+        "cap": 16384,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus47_medium_100mazes/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-4-8",
+        "name": "Claude Opus 4.8",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 2,
+        "path_valid": 0,
+        "no_path_valid": 2,
+        "output_tokens": 13116,
+        "mean_latency_seconds": 19.9805,
+        "ultra_responses": 10,
+        "cap": 16384,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus48_low_093_102_batch/summary.jsonl",
+          "benchmark/outputs/opus48_low_103_110_batch/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-5",
+        "name": "Claude Opus 5",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 0,
+        "path_valid": 0,
+        "no_path_valid": 0,
+        "output_tokens": 39607,
+        "mean_latency_seconds": 53.8275,
+        "ultra_responses": 10,
+        "cap": 16384,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus5_medium_101_110_batch/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 10,
+        "path_valid": 7,
+        "no_path_valid": 3,
+        "output_tokens": 27194,
+        "mean_latency_seconds": 24.757,
+        "ultra_responses": 10,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus55_high_110mazes_20261018_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 8,
+        "path_valid": 5,
+        "no_path_valid": 3,
+        "output_tokens": 15759,
+        "mean_latency_seconds": 15.7662,
+        "ultra_responses": 10,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus55_low_110mazes_20261018_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 9,
+        "path_valid": 6,
+        "no_path_valid": 3,
+        "output_tokens": 22528,
+        "mean_latency_seconds": 19.8082,
+        "ultra_responses": 10,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus55_medium_110mazes_20261018_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "name": "Claude Sonnet 5.5",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 9,
+        "path_valid": 6,
+        "no_path_valid": 3,
+        "output_tokens": 36843,
+        "mean_latency_seconds": 24.462,
+        "ultra_responses": 10,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/sonnet55_high_110mazes_20261017_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "name": "Claude Sonnet 5.5",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 3,
+        "path_valid": 0,
+        "no_path_valid": 3,
+        "output_tokens": 5706,
+        "mean_latency_seconds": 4.8798,
+        "ultra_responses": 10,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/sonnet55_low_110mazes_20261017_32k/summary.jsonl"
+        ]
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "name": "Claude Sonnet 5.5",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 7,
+        "path_valid": 4,
+        "no_path_valid": 3,
+        "output_tokens": 25034,
+        "mean_latency_seconds": 19.5636,
+        "ultra_responses": 10,
+        "cap": 32768,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/sonnet55_medium_110mazes_20261017_32k/summary.jsonl"
+        ]
+      }
+    ]
+  },
+  "excluded": {
+    "core": [
+      {
+        "model": "claude-fable-5",
+        "effort": "low",
+        "saved_core": 30,
+        "successful_core": 29
+      },
+      {
+        "model": "claude-opus-4-8",
+        "effort": "low",
+        "saved_core": 100,
+        "successful_core": 58
+      },
+      {
+        "model": "claude-opus-4-8",
+        "effort": "medium",
+        "saved_core": 44,
+        "successful_core": 43
+      },
+      {
+        "model": "claude-opus-5",
+        "effort": "medium",
+        "saved_core": 82,
+        "successful_core": 81
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "effort": "low",
+        "saved_core": 100,
+        "successful_core": 85
+      },
+      {
+        "model": "kimi-k3",
+        "effort": "high",
+        "saved_core": 18,
+        "successful_core": 17
+      },
+      {
+        "model": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 100,
+        "output_tokens": 67452,
+        "core_responses": 100,
+        "cap": 16384,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus55_high_110mazes_20260923_live/summary.jsonl",
+          "benchmark/outputs/opus55_high_recovery_20260923/summary.jsonl"
+        ],
+        "reason": "Historical cap; complete matched 32K Opus sweep selected"
+      },
+      {
+        "model": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 96,
+        "output_tokens": 53937,
+        "core_responses": 100,
+        "cap": 16384,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus55_low_110mazes_20260923_live/summary.jsonl"
+        ],
+        "reason": "Historical cap; complete matched 32K Opus sweep selected"
+      },
+      {
+        "model": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 99,
+        "output_tokens": 60088,
+        "core_responses": 100,
+        "cap": 16384,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus55_medium_110mazes_20260923_live/summary.jsonl",
+          "benchmark/outputs/opus55_medium_recovery_20260923/summary.jsonl"
+        ],
+        "reason": "Historical cap; complete matched 32K Opus sweep selected"
+      }
+    ],
+    "ultra": [
+      {
+        "model": "kimi-k3",
+        "effort": "high",
+        "saved_ultra": 1,
+        "successful_ultra": 0
+      },
+      {
+        "model": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "effort": "high",
+        "raw_effort": "high",
+        "audited_solved": 10,
+        "path_valid": 7,
+        "no_path_valid": 3,
+        "output_tokens": 27385,
+        "mean_latency_seconds": 24.2326,
+        "ultra_responses": 10,
+        "cap": 16384,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus55_high_recovery_20260923/summary.jsonl"
+        ],
+        "reason": "Historical cap; complete matched 32K Opus sweep selected"
+      },
+      {
+        "model": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "effort": "low",
+        "raw_effort": "low",
+        "audited_solved": 7,
+        "path_valid": 4,
+        "no_path_valid": 3,
+        "output_tokens": 16727,
+        "mean_latency_seconds": 17.5563,
+        "ultra_responses": 10,
+        "cap": 16384,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus55_low_recovery_20260923/summary.jsonl"
+        ],
+        "reason": "Historical cap; complete matched 32K Opus sweep selected"
+      },
+      {
+        "model": "claude-opus-5-5",
+        "name": "Claude Opus 5.5",
+        "effort": "medium",
+        "raw_effort": "medium",
+        "audited_solved": 10,
+        "path_valid": 7,
+        "no_path_valid": 3,
+        "output_tokens": 22550,
+        "mean_latency_seconds": 21.2188,
+        "ultra_responses": 10,
+        "cap": 16384,
+        "cap_limited": 0,
+        "sources": [
+          "benchmark/outputs/opus55_medium_recovery_20260923/summary.jsonl"
+        ],
+        "reason": "Historical cap; complete matched 32K Opus sweep selected"
+      }
+    ]
+  },
+  "label_layout": {
+    "fig_2d_frontier_core": [
+      {
+        "model": "gpt-6-astra",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "inside": true
+      },
+      {
+        "model": "gemini-4-argon",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gemini-4-argon",
+        "effort": "high",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "high",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "xhigh",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "claude-opus-5-5",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "xhigh",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "high",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gemini-4-argon",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "none",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "none",
+        "inside": true
+      }
+    ],
+    "fig_2d_gpt_core": [
+      {
+        "model": "gpt-5.4",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.4",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.4-mini",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.4-mini",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.4",
+        "effort": "none",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.4-mini",
+        "effort": "none",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.5",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.5",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.5",
+        "effort": "none",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.6-terra",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.6-terra",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.6-luna",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.6-luna",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "effort": "none",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.6-terra",
+        "effort": "none",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.6-luna",
+        "effort": "none",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-astra",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "high",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "xhigh",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "xhigh",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "high",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "none",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "none",
+        "inside": true
+      }
+    ],
+    "fig_2d_claude_core": [
+      {
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "inside": true
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "effort": "high",
+        "inside": true
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "effort": "high",
+        "inside": true
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "claude-opus-5-5",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "claude-opus-4-7",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "claude-opus-4-7",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "claude-sonnet-4-6",
+        "effort": "none",
+        "inside": true
+      },
+      {
+        "model": "claude-haiku-4-5-20251001",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "claude-opus-4-6",
+        "effort": "none",
+        "inside": true
+      },
+      {
+        "model": "claude-opus-4-6",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "claude-haiku-4-5-20251001",
+        "effort": "none",
+        "inside": true
+      }
+    ],
+    "fig_2d_frontier_ultra": [
+      {
+        "model": "gpt-6-astra",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "inside": true
+      },
+      {
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "claude-opus-5-5",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "high",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "xhigh",
+        "inside": true
+      },
+      {
+        "model": "gemini-4-argon",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gemini-4-argon",
+        "effort": "high",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "xhigh",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "high",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "none",
+        "inside": true
+      },
+      {
+        "model": "gemini-4-argon",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "none",
+        "inside": true
+      }
+    ],
+    "fig_2d_gpt_ultra": [
+      {
+        "model": "gpt-5.4",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.4-mini",
+        "effort": "none",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.4-mini",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.4-mini",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.5",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.5",
+        "effort": "none",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.6-sol",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.6-terra",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.6-luna",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.6-luna",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-5.6-terra",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-astra",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "high",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "xhigh",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "xhigh",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "high",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-sol",
+        "effort": "none",
+        "inside": true
+      },
+      {
+        "model": "gpt-6-luna",
+        "effort": "none",
+        "inside": true
+      }
+    ],
+    "fig_2d_claude_ultra": [
+      {
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "inside": true
+      },
+      {
+        "model": "claude-opus-5-5",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "effort": "high",
+        "inside": true
+      },
+      {
+        "model": "claude-opus-5-5",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "effort": "high",
+        "inside": true
+      },
+      {
+        "model": "claude-opus-4-7",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "claude-sonnet-5-5",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "claude-opus-4-7",
+        "effort": "medium",
+        "inside": true
+      },
+      {
+        "model": "claude-opus-4-8",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "effort": "low",
+        "inside": true
+      },
+      {
+        "model": "claude-opus-5",
+        "effort": "medium",
+        "inside": true
+      }
+    ]
+  }
+}
