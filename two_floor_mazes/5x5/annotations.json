@@ -1,0 +1,1182 @@
+{
+  "maze_3d_5x5_001": {
+    "id": "maze_3d_5x5_001",
+    "dimensions": {
+      "floors": 2,
+      "rows": 5,
+      "columns": 5
+    },
+    "grids": [
+      [
+        "..SB.",
+        ".....",
+        ".....",
+        ".....",
+        ".A..."
+      ],
+      [
+        "...B.",
+        ".....",
+        ".....",
+        ".....",
+        ".AG.."
+      ]
+    ],
+    "coordinate_base": 1,
+    "coordinate_order": [
+      "floor",
+      "row",
+      "column"
+    ],
+    "start": [
+      1,
+      1,
+      3
+    ],
+    "goal": [
+      2,
+      5,
+      3
+    ],
+    "ladders": {
+      "A": [
+        [
+          1,
+          5,
+          2
+        ],
+        [
+          2,
+          5,
+          2
+        ]
+      ],
+      "B": [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          2,
+          1,
+          4
+        ]
+      ]
+    },
+    "reachable": true,
+    "example_path": [
+      "R",
+      "ASCEND",
+      "D",
+      "D",
+      "D",
+      "D",
+      "L"
+    ],
+    "example_route": [
+      [
+        1,
+        1,
+        3
+      ],
+      [
+        1,
+        1,
+        4
+      ],
+      [
+        2,
+        1,
+        4
+      ],
+      [
+        2,
+        2,
+        4
+      ],
+      [
+        2,
+        3,
+        4
+      ],
+      [
+        2,
+        4,
+        4
+      ],
+      [
+        2,
+        5,
+        4
+      ],
+      [
+        2,
+        5,
+        3
+      ]
+    ],
+    "minimum_floor_transitions": 1,
+    "path_policy": "Any legal route; shortest not required",
+    "category": "open_diagnostic",
+    "original_counterpart": "gen_maze_001",
+    "original_spec": {
+      "name": "gen_maze_001",
+      "rows": 5,
+      "cols": 5,
+      "wall_density": 0.0,
+      "trap_count": 0,
+      "force_unreachable": false,
+      "palette": "forest",
+      "border_walls": false,
+      "seed": 1001,
+      "start_pos": [
+        0,
+        2
+      ],
+      "goal_pos": [
+        4,
+        2
+      ],
+      "reachable": true
+    },
+    "approved_prototype": false,
+    "negative_type": null,
+    "surface": {
+      "kind": "grass",
+      "colors": [
+        "#d6e3ad",
+        "#cedda3"
+      ],
+      "mark": "#8fa56c",
+      "seed": 1101
+    },
+    "surface_affects_movement": false
+  },
+  "maze_3d_5x5_002": {
+    "id": "maze_3d_5x5_002",
+    "dimensions": {
+      "floors": 2,
+      "rows": 5,
+      "columns": 5
+    },
+    "grids": [
+      [
+        ".....",
+        "....B",
+        "S....",
+        "A....",
+        "....."
+      ],
+      [
+        ".....",
+        "....B",
+        "....G",
+        "A....",
+        "....."
+      ]
+    ],
+    "coordinate_base": 1,
+    "coordinate_order": [
+      "floor",
+      "row",
+      "column"
+    ],
+    "start": [
+      1,
+      3,
+      1
+    ],
+    "goal": [
+      2,
+      3,
+      5
+    ],
+    "ladders": {
+      "A": [
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "B": [
+        [
+          1,
+          2,
+          5
+        ],
+        [
+          2,
+          2,
+          5
+        ]
+      ]
+    },
+    "reachable": true,
+    "example_path": [
+      "U",
+      "R",
+      "R",
+      "R",
+      "R",
+      "ASCEND",
+      "D"
+    ],
+    "example_route": [
+      [
+        1,
+        3,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        1,
+        2,
+        5
+      ],
+      [
+        2,
+        2,
+        5
+      ],
+      [
+        2,
+        3,
+        5
+      ]
+    ],
+    "minimum_floor_transitions": 1,
+    "path_policy": "Any legal route; shortest not required",
+    "category": "open_diagnostic",
+    "original_counterpart": "gen_maze_002",
+    "original_spec": {
+      "name": "gen_maze_002",
+      "rows": 5,
+      "cols": 5,
+      "wall_density": 0.0,
+      "trap_count": 0,
+      "force_unreachable": false,
+      "palette": "desert",
+      "border_walls": false,
+      "seed": 1002,
+      "start_pos": [
+        2,
+        0
+      ],
+      "goal_pos": [
+        2,
+        4
+      ],
+      "reachable": true
+    },
+    "approved_prototype": false,
+    "negative_type": null,
+    "surface": {
+      "kind": "sand",
+      "colors": [
+        "#efdfb2",
+        "#e9d8a8"
+      ],
+      "mark": "#c1a578",
+      "seed": 1102
+    },
+    "surface_affects_movement": false
+  },
+  "maze_3d_5x5_003": {
+    "id": "maze_3d_5x5_003",
+    "dimensions": {
+      "floors": 2,
+      "rows": 5,
+      "columns": 5
+    },
+    "grids": [
+      [
+        "....B",
+        ".....",
+        ".....",
+        ".....",
+        ".A..G"
+      ],
+      [
+        "S...B",
+        ".....",
+        ".....",
+        ".....",
+        ".A..."
+      ]
+    ],
+    "coordinate_base": 1,
+    "coordinate_order": [
+      "floor",
+      "row",
+      "column"
+    ],
+    "start": [
+      2,
+      1,
+      1
+    ],
+    "goal": [
+      1,
+      5,
+      5
+    ],
+    "ladders": {
+      "A": [
+        [
+          1,
+          5,
+          2
+        ],
+        [
+          2,
+          5,
+          2
+        ]
+      ],
+      "B": [
+        [
+          1,
+          1,
+          5
+        ],
+        [
+          2,
+          1,
+          5
+        ]
+      ]
+    },
+    "reachable": true,
+    "example_path": [
+      "R",
+      "R",
+      "R",
+      "R",
+      "DESCEND",
+      "D",
+      "D",
+      "D",
+      "D"
+    ],
+    "example_route": [
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        3
+      ],
+      [
+        2,
+        1,
+        4
+      ],
+      [
+        2,
+        1,
+        5
+      ],
+      [
+        1,
+        1,
+        5
+      ],
+      [
+        1,
+        2,
+        5
+      ],
+      [
+        1,
+        3,
+        5
+      ],
+      [
+        1,
+        4,
+        5
+      ],
+      [
+        1,
+        5,
+        5
+      ]
+    ],
+    "minimum_floor_transitions": 1,
+    "path_policy": "Any legal route; shortest not required",
+    "category": "open_diagnostic",
+    "original_counterpart": "gen_maze_003",
+    "original_spec": {
+      "name": "gen_maze_003",
+      "rows": 5,
+      "cols": 5,
+      "wall_density": 0.0,
+      "trap_count": 0,
+      "force_unreachable": false,
+      "palette": "dungeon",
+      "border_walls": false,
+      "seed": 1003,
+      "start_pos": [
+        0,
+        0
+      ],
+      "goal_pos": [
+        4,
+        4
+      ],
+      "reachable": true
+    },
+    "approved_prototype": false,
+    "negative_type": null,
+    "surface": {
+      "kind": "moss",
+      "colors": [
+        "#c6d6b8",
+        "#becfb0"
+      ],
+      "mark": "#88a078",
+      "seed": 1103
+    },
+    "surface_affects_movement": false
+  },
+  "maze_3d_5x5_004": {
+    "id": "maze_3d_5x5_004",
+    "dimensions": {
+      "floors": 2,
+      "rows": 5,
+      "columns": 5
+    },
+    "grids": [
+      [
+        "....G",
+        "....B",
+        ".....",
+        "A....",
+        "....."
+      ],
+      [
+        ".....",
+        "....B",
+        ".....",
+        "A....",
+        "S...."
+      ]
+    ],
+    "coordinate_base": 1,
+    "coordinate_order": [
+      "floor",
+      "row",
+      "column"
+    ],
+    "start": [
+      2,
+      5,
+      1
+    ],
+    "goal": [
+      1,
+      1,
+      5
+    ],
+    "ladders": {
+      "A": [
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ],
+      "B": [
+        [
+          1,
+          2,
+          5
+        ],
+        [
+          2,
+          2,
+          5
+        ]
+      ]
+    },
+    "reachable": true,
+    "example_path": [
+      "U",
+      "U",
+      "U",
+      "R",
+      "R",
+      "R",
+      "R",
+      "DESCEND",
+      "U"
+    ],
+    "example_route": [
+      [
+        2,
+        5,
+        1
+      ],
+      [
+        2,
+        4,
+        1
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        3
+      ],
+      [
+        2,
+        2,
+        4
+      ],
+      [
+        2,
+        2,
+        5
+      ],
+      [
+        1,
+        2,
+        5
+      ],
+      [
+        1,
+        1,
+        5
+      ]
+    ],
+    "minimum_floor_transitions": 1,
+    "path_policy": "Any legal route; shortest not required",
+    "category": "open_diagnostic",
+    "original_counterpart": "gen_maze_004",
+    "original_spec": {
+      "name": "gen_maze_004",
+      "rows": 5,
+      "cols": 5,
+      "wall_density": 0.0,
+      "trap_count": 0,
+      "force_unreachable": false,
+      "palette": "meadow",
+      "border_walls": false,
+      "seed": 1004,
+      "start_pos": [
+        4,
+        0
+      ],
+      "goal_pos": [
+        0,
+        4
+      ],
+      "reachable": true
+    },
+    "approved_prototype": false,
+    "negative_type": null,
+    "surface": {
+      "kind": "gravel",
+      "colors": [
+        "#dfddd4",
+        "#d7d6cc"
+      ],
+      "mark": "#a0a298",
+      "seed": 1104
+    },
+    "surface_affects_movement": false
+  },
+  "maze_3d_5x5_005": {
+    "id": "maze_3d_5x5_005",
+    "dimensions": {
+      "floors": 2,
+      "rows": 5,
+      "columns": 5
+    },
+    "grids": [
+      [
+        "..#BG",
+        ".###.",
+        "..#..",
+        "#.#.#",
+        "SA#.."
+      ],
+      [
+        "#..B#",
+        "..#..",
+        ".##.#",
+        ".....",
+        "#A#.#"
+      ]
+    ],
+    "coordinate_base": 1,
+    "coordinate_order": [
+      "floor",
+      "row",
+      "column"
+    ],
+    "start": [
+      1,
+      5,
+      1
+    ],
+    "goal": [
+      1,
+      1,
+      5
+    ],
+    "ladders": {
+      "A": [
+        [
+          1,
+          5,
+          2
+        ],
+        [
+          2,
+          5,
+          2
+        ]
+      ],
+      "B": [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          2,
+          1,
+          4
+        ]
+      ]
+    },
+    "reachable": true,
+    "example_path": [
+      "R",
+      "ASCEND",
+      "U",
+      "R",
+      "R",
+      "U",
+      "U",
+      "U",
+      "DESCEND",
+      "R"
+    ],
+    "example_route": [
+      [
+        1,
+        5,
+        1
+      ],
+      [
+        1,
+        5,
+        2
+      ],
+      [
+        2,
+        5,
+        2
+      ],
+      [
+        2,
+        4,
+        2
+      ],
+      [
+        2,
+        4,
+        3
+      ],
+      [
+        2,
+        4,
+        4
+      ],
+      [
+        2,
+        3,
+        4
+      ],
+      [
+        2,
+        2,
+        4
+      ],
+      [
+        2,
+        1,
+        4
+      ],
+      [
+        1,
+        1,
+        4
+      ],
+      [
+        1,
+        1,
+        5
+      ]
+    ],
+    "minimum_floor_transitions": 2,
+    "path_policy": "Any legal route; shortest not required",
+    "category": "solvable_obstacles",
+    "original_counterpart": "gen_maze_009",
+    "original_spec": {
+      "name": "gen_maze_009",
+      "rows": 5,
+      "cols": 5,
+      "wall_density": 0.25,
+      "trap_count": 0,
+      "force_unreachable": false,
+      "palette": "forest",
+      "border_walls": false,
+      "seed": 2001,
+      "reachable": true
+    },
+    "approved_prototype": true,
+    "negative_type": null,
+    "surface": {
+      "kind": "clay",
+      "colors": [
+        "#e7c6ae",
+        "#debea7"
+      ],
+      "mark": "#b58e76",
+      "seed": 1105
+    },
+    "surface_affects_movement": false
+  },
+  "maze_3d_5x5_006": {
+    "id": "maze_3d_5x5_006",
+    "dimensions": {
+      "floors": 2,
+      "rows": 5,
+      "columns": 5
+    },
+    "grids": [
+      [
+        "..#B.",
+        "#.#.#",
+        ".....",
+        ".###.",
+        ".A..."
+      ],
+      [
+        "..#B.",
+        "#.#.G",
+        "..##.",
+        "..#..",
+        "SA#.."
+      ]
+    ],
+    "coordinate_base": 1,
+    "coordinate_order": [
+      "floor",
+      "row",
+      "column"
+    ],
+    "start": [
+      2,
+      5,
+      1
+    ],
+    "goal": [
+      2,
+      2,
+      5
+    ],
+    "ladders": {
+      "A": [
+        [
+          1,
+          5,
+          2
+        ],
+        [
+          2,
+          5,
+          2
+        ]
+      ],
+      "B": [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          2,
+          1,
+          4
+        ]
+      ]
+    },
+    "reachable": true,
+    "example_path": [
+      "R",
+      "DESCEND",
+      "R",
+      "R",
+      "R",
+      "U",
+      "U",
+      "L",
+      "U",
+      "U",
+      "ASCEND",
+      "R",
+      "D"
+    ],
+    "example_route": [
+      [
+        2,
+        5,
+        1
+      ],
+      [
+        2,
+        5,
+        2
+      ],
+      [
+        1,
+        5,
+        2
+      ],
+      [
+        1,
+        5,
+        3
+      ],
+      [
+        1,
+        5,
+        4
+      ],
+      [
+        1,
+        5,
+        5
+      ],
+      [
+        1,
+        4,
+        5
+      ],
+      [
+        1,
+        3,
+        5
+      ],
+      [
+        1,
+        3,
+        4
+      ],
+      [
+        1,
+        2,
+        4
+      ],
+      [
+        1,
+        1,
+        4
+      ],
+      [
+        2,
+        1,
+        4
+      ],
+      [
+        2,
+        1,
+        5
+      ],
+      [
+        2,
+        2,
+        5
+      ]
+    ],
+    "minimum_floor_transitions": 2,
+    "path_policy": "Any legal route; shortest not required",
+    "category": "solvable_obstacles",
+    "original_counterpart": "gen_maze_010",
+    "original_spec": {
+      "name": "gen_maze_010",
+      "rows": 5,
+      "cols": 5,
+      "wall_density": 0.25,
+      "trap_count": 0,
+      "force_unreachable": false,
+      "palette": "desert",
+      "border_walls": false,
+      "seed": 2002,
+      "reachable": true
+    },
+    "approved_prototype": false,
+    "negative_type": null,
+    "surface": {
+      "kind": "snow",
+      "colors": [
+        "#edf1ee",
+        "#e4edeb"
+      ],
+      "mark": "#adbfbd",
+      "seed": 1106
+    },
+    "surface_affects_movement": false
+  },
+  "maze_3d_5x5_007": {
+    "id": "maze_3d_5x5_007",
+    "dimensions": {
+      "floors": 2,
+      "rows": 5,
+      "columns": 5
+    },
+    "grids": [
+      [
+        "..#BG",
+        ".###.",
+        "..#..",
+        "#.#.#",
+        "SA#.."
+      ],
+      [
+        "#.#B#",
+        "..#..",
+        ".##.#",
+        "..#..",
+        "#A#.#"
+      ]
+    ],
+    "coordinate_base": 1,
+    "coordinate_order": [
+      "floor",
+      "row",
+      "column"
+    ],
+    "start": [
+      1,
+      5,
+      1
+    ],
+    "goal": [
+      1,
+      1,
+      5
+    ],
+    "ladders": {
+      "A": [
+        [
+          1,
+          5,
+          2
+        ],
+        [
+          2,
+          5,
+          2
+        ]
+      ],
+      "B": [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          2,
+          1,
+          4
+        ]
+      ]
+    },
+    "reachable": false,
+    "example_path": [],
+    "example_route": [],
+    "minimum_floor_transitions": null,
+    "path_policy": "Any legal route; shortest not required",
+    "category": "unreachable",
+    "original_counterpart": "gen_maze_051",
+    "original_spec": {
+      "name": "gen_maze_051",
+      "rows": 5,
+      "cols": 5,
+      "wall_density": 0.3,
+      "trap_count": 0,
+      "force_unreachable": true,
+      "palette": "forest",
+      "border_walls": false,
+      "seed": 5001,
+      "reachable": false
+    },
+    "approved_prototype": false,
+    "negative_type": "partition across both floors",
+    "surface": {
+      "kind": "slate",
+      "colors": [
+        "#c4d1d3",
+        "#bdcacc"
+      ],
+      "mark": "#8fabad",
+      "seed": 1107
+    },
+    "surface_affects_movement": false
+  },
+  "maze_3d_5x5_008": {
+    "id": "maze_3d_5x5_008",
+    "dimensions": {
+      "floors": 2,
+      "rows": 5,
+      "columns": 5
+    },
+    "grids": [
+      [
+        "..#B.",
+        "#....",
+        "..#..",
+        ".#..#",
+        ".A.#G"
+      ],
+      [
+        "S.#B.",
+        "..#..",
+        ".....",
+        ".#.#.",
+        ".A..."
+      ]
+    ],
+    "coordinate_base": 1,
+    "coordinate_order": [
+      "floor",
+      "row",
+      "column"
+    ],
+    "start": [
+      2,
+      1,
+      1
+    ],
+    "goal": [
+      1,
+      5,
+      5
+    ],
+    "ladders": {
+      "A": [
+        [
+          1,
+          5,
+          2
+        ],
+        [
+          2,
+          5,
+          2
+        ]
+      ],
+      "B": [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          2,
+          1,
+          4
+        ]
+      ]
+    },
+    "reachable": false,
+    "example_path": [],
+    "example_route": [],
+    "minimum_floor_transitions": null,
+    "path_policy": "Any legal route; shortest not required",
+    "category": "unreachable",
+    "original_counterpart": "gen_maze_052",
+    "original_spec": {
+      "name": "gen_maze_052",
+      "rows": 5,
+      "cols": 5,
+      "wall_density": 0.4,
+      "trap_count": 0,
+      "force_unreachable": true,
+      "palette": "desert",
+      "border_walls": false,
+      "seed": 5002,
+      "reachable": false
+    },
+    "approved_prototype": false,
+    "negative_type": "isolated treasure",
+    "surface": {
+      "kind": "paving",
+      "colors": [
+        "#e3d9bf",
+        "#dcd2b9"
+      ],
+      "mark": "#b3aa94",
+      "seed": 1108
+    },
+    "surface_affects_movement": false
+  }
+}
