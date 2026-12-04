@@ -30,7 +30,7 @@ def main() -> None:
     # A grid, not lines: most models sit at 100% for small mazes and lines would hide each other.
     grid = [[100 * int(r[f"size_{k}_solved"]) / int(r[f"size_{k}_n"]) for k, _ in SIZES] for r in picked]
     counts = [[f"{r[f'size_{k}_solved']}/{r[f'size_{k}_n']}" for k, _ in SIZES] for r in picked]
-    fig, ax = plt.subplots(figsize=(11, .62 * len(picked) + 2.3))
+    fig, ax = plt.subplots(figsize=(12, .66 * len(picked) + 2.4))
     ax.imshow(grid, cmap="Blues", vmin=-15, vmax=115, aspect="auto")
     ax.set_xticks([x - .5 for x in range(1, len(SIZES))], minor=True)
     ax.set_yticks([y - .5 for y in range(1, len(picked))], minor=True)
@@ -38,15 +38,15 @@ def main() -> None:
     ax.tick_params(which="minor", length=0)
     for i, row in enumerate(grid):
         for j, v in enumerate(row):
-            ax.text(j, i, counts[i][j], ha="center", va="center", fontsize=10.5, fontweight="bold" if v == 100 else "normal", color="white" if v >= 60 else "#1f2937")
-    ax.set_xticks(range(len(SIZES)), [lab for _, lab in SIZES], fontsize=10.5)
-    ax.set_yticks(range(len(picked)), [f"{r['model']} ({r['effort']})" for r in picked], fontsize=10.5)
+            ax.text(j, i, counts[i][j], ha="center", va="center", fontsize=12.5, fontweight="bold" if v == 100 else "normal", color="white" if v >= 60 else "#1f2937")
+    ax.set_xticks(range(len(SIZES)), [lab for _, lab in SIZES], fontsize=12.5)
+    ax.set_yticks(range(len(picked)), [f"{r['model']} ({r['effort']})" for r in picked], fontsize=12.5)
     for t, r in zip(ax.get_yticklabels(), picked):
         t.set_color(COLORS[r["family"]])
     ax.tick_params(length=0)
     ax.xaxis.set_ticks_position("top")
     ax2 = ax.secondary_yaxis("right")
-    ax2.set_yticks(range(len(picked)), [f"{int(r['core_solved']) + int(r['ultra_solved'])}/110" for r in picked], fontsize=10.5, fontweight="bold")
+    ax2.set_yticks(range(len(picked)), [f"{int(r['core_solved']) + int(r['ultra_solved'])}/110" for r in picked], fontsize=12.5, fontweight="bold")
     ax2.tick_params(length=0)
     for spine in (*ax.spines.values(), *ax2.spines.values()):
         spine.set_visible(False)

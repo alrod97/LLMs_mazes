@@ -1,7 +1,12 @@
 # MazeBench: Visual Maze Reasoning for Multimodal LLMs
 
 <p align="center">
-  <b>MazeBench has two parts.</b> Both give a model one maze image and one fixed prompt, with no tools.
+  <img src="paper/fig_header.png" alt="MazeBench in two parts. Left: 2D MazeBench, three flat maze examples and mazes solved against output tokens per maze, where most frontier models reach near 100%. Right: two-floor MazeBench (3D), three two-floor maze examples and the same plot, where only Claude Fable 5.2 reaches 100% and the other models spread out" width="100%">
+</p>
+
+<p align="center">
+  <b>MazeBench has two parts.</b> Both give a model one maze image and one fixed prompt, with no tools.<br>
+  Both plots use the same axes: each line is one model from low to high thinking, labelled at its best setting.
 </p>
 
 | | [**2D MazeBench**](#2d-mazebench) | [**Two-floor MazeBench (3D)**](#two-floor-mazebench-3d) |
@@ -252,6 +257,7 @@ paper/
   references.bib
   fig_2d_*.png/svg/pdf   # 2D README figures
   fig_3d_*.png/svg/pdf   # two-floor README figures
+  fig_header.png         # README header (generate_header.py)
   generate_*.py          # figure scripts
 results/
   mazebench_2d_results.csv
