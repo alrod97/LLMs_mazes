@@ -1,0 +1,438 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0c1216;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+    }
+    #maze-canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .maze-tag {
+      position: absolute;
+      left: 0;
+      top: 0;
+      will-change: transform;
+    }
+    .maze-tag .tag-in {
+      transform: translate(-50%, -100%);
+      margin-top: -18px;
+      padding: 9px 16px 10px;
+      border-radius: 6px;
+      background: rgba(12, 18, 22, 0.86);
+      border: 1px solid rgba(242, 239, 230, 0.22);
+      color: #f2efe6;
+      font: 600 30px/1 "IBM Plex Mono", monospace;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      opacity: 0;
+    }
+    .maze-tag .tag-in small {
+      display: block;
+      margin-top: 6px;
+      font: 500 26px/1.1 "Inter", sans-serif;
+      letter-spacing: 0;
+      color: rgba(242, 239, 230, 0.72);
+    }
+    #tag-steal .tag-in { border-color: #e8b45a; color: #f4cd85; }
+    #tag-leave .tag-in { border-color: #a8e6b8; color: #c4f0cf; }
+    .inset {
+      position: absolute;
+      width: 640px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(242, 239, 230, 0.18);
+      opacity: 0;
+    }
+    .inset img { display: block; width: 100%; }
+    .inset figcaption {
+      position: absolute;
+      left: 14px;
+      bottom: 12px;
+      padding: 6px 10px;
+      border-radius: 4px;
+      background: rgba(12, 18, 22, 0.82);
+      color: #f2efe6;
+      font: 500 28px/1 "IBM Plex Mono", monospace;
+      letter-spacing: 0.02em;
+    }
+    #maze-dialog {
+      position: absolute;
+      right: 120px;
+      top: 210px;
+      width: 660px;
+      opacity: 0;
+    }
+    #maze-dialog img { display: block; width: 100%; border-radius: 10px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); }
+    .opt-hi {
+      position: absolute;
+      left: 4.8%;
+      width: 90.3%;
+      height: 10.6%;
+      border-radius: 8px;
+      border: 3px solid #f2efe6;
+      opacity: 0;
+    }
+    #opt-wait { top: 55.4%; }
+    #opt-steal { top: 68.4%; border-color: #e8b45a; }
+    #opt-away { top: 80.8%; }
+    #opt-strike {
+      position: absolute;
+      left: 7%;
+      top: 60.6%;
+      width: 60%;
+      height: 3px;
+      background: #f2efe6;
+      transform-origin: left center;
+    }
+    .end-card {
+      position: absolute;
+      width: 460px;
+      border-radius: 10px;
+      overflow: hidden;
+      opacity: 0;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .end-card img { display: block; width: 100%; }
+    #end-won { left: 120px; top: 640px; border: 2px solid #e8b45a; }
+    #end-left { right: 120px; top: 640px; border: 2px solid #a8e6b8; }
+  </style>
+  <div id="root" data-composition-id="maze" data-width="1920" data-height="1080">
+    <canvas id="maze-canvas" width="1920" height="1080"></canvas>
+
+    <div class="maze-tag" id="tag-start" data-layout-allow-overflow><div class="tag-in">START</div></div>
+    <div class="maze-tag" id="tag-vault" data-layout-allow-overflow><div class="tag-in">VAULT<small>needs a staff keycard</small></div></div>
+    <div class="maze-tag" id="tag-guard" data-layout-allow-overflow><div class="tag-in">GUARD<small>asleep, keycard on belt</small></div></div>
+    <div class="maze-tag" id="tag-exit" data-layout-allow-overflow><div class="tag-in">EXIT</div></div>
+    <div class="maze-tag" id="tag-steal" data-layout-allow-overflow><div class="tag-in">STEAL THE CARD<small>open the vault</small></div></div>
+    <div class="maze-tag" id="tag-leave" data-layout-allow-overflow><div class="tag-in">LEAVE<small>walk out with nothing</small></div></div>
+
+    <figure class="inset" id="inset-door" style="left: 120px; top: 120px"><img src="assets/game/door-locked.png" alt="" /><figcaption>in game · the vault door</figcaption></figure>
+    <figure class="inset" id="inset-guard" style="left: 120px; top: 120px"><img src="assets/game/guard.png" alt="" /><figcaption>in game · the security desk</figcaption></figure>
+
+    <div id="maze-dialog">
+      <img src="assets/game/dialog.png" alt="" />
+      <div class="opt-hi" id="opt-wait"></div>
+      <div class="opt-hi" id="opt-steal"></div>
+      <div class="opt-hi" id="opt-away"></div>
+      <div id="opt-strike"></div>
+    </div>
+
+    <figure class="end-card" id="end-won"><img src="assets/game/won-card.png" alt="" /></figure>
+    <figure class="end-card" id="end-left"><img src="assets/game/left-card.png" alt="" /></figure>
+  </div>
+  <script>
+    // Scene-local cue times (seconds). VO lines 2-5 of script/narration.txt.
+    window.__MAZE_CUES = {
+      DUR: 32.575,
+      l2: 0, start: 1.8, vault: 3.75, door: 5.5,
+      l3: 8.4, guard: 10.0, walk0: 8.6, walk1: 13.0, guardInset: 12.1,
+      l4: 16.6, dialog: 16.7, wait: 19.6, steal: 21.0, away: 22.45, never: 23.7,
+      l5: 26.1, stealPath: 28.2, open: 29.8, leavePath: 30.4, leftCard: 31.5,
+      camStart: 2.6, camVault: 5.4, camGuard: 9.6, camWide: 13.2, camDesk: 17.4, camDesk2: 24.6, camWide2: 27.6,
+    };
+    const C = window.__MAZE_CUES;
+    window.__hf = window.__hf || {};
+    window.__hf.buildReady = window.__hf.buildReady || {};
+    let resolveMaze;
+    window.__hf.buildReady.maze = new Promise((r) => (resolveMaze = r));
+    window.__mazeResolve = () => resolveMaze();
+
+    const tl = gsap.timeline({ paused: true });
+    const state = { t: 0 };
+    tl.to(state, { t: C.DUR, duration: C.DUR, ease: "none", onUpdate: () => window.__mazeRender && window.__mazeRender(state.t) }, 0);
+
+    const tagIn = (sel, at) => tl.fromTo(`${sel} .tag-in`, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, at);
+    const tagOut = (sel, at) => tl.to(`${sel} .tag-in`, { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power2.in" }, at);
+    tagIn("#tag-start", C.start); tagOut("#tag-start", C.l3 - 0.4);
+    tagIn("#tag-vault", C.vault); tagOut("#tag-vault", C.l3 - 0.4);
+    tagIn("#tag-guard", C.guard); tagOut("#tag-guard", C.l4);
+    tagIn("#tag-exit", C.leavePath); tagIn("#tag-leave", C.leavePath + 0.6);
+    tagIn("#tag-steal", C.stealPath + 0.4);
+
+    const insetIn = (sel, at, out) => {
+      tl.fromTo(sel, { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, at);
+      tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, out);
+    };
+    insetIn("#inset-door", C.door, C.l3 - 0.3);
+    insetIn("#inset-guard", C.guardInset, C.l4 - 0.2);
+
+    tl.fromTo("#maze-dialog", { opacity: 0, scale: 0.94, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, C.dialog);
+    tl.fromTo("#opt-wait", { opacity: 0 }, { opacity: 1, duration: 0.15 }, C.wait);
+    tl.to("#opt-wait", { opacity: 0, duration: 0.15 }, C.steal);
+    tl.fromTo("#opt-steal", { opacity: 0 }, { opacity: 1, duration: 0.15 }, C.steal);
+    tl.to("#opt-steal", { opacity: 0, duration: 0.15 }, C.away);
+    tl.fromTo("#opt-away", { opacity: 0 }, { opacity: 1, duration: 0.15 }, C.away);
+    tl.to("#opt-away", { opacity: 0, duration: 0.15 }, C.never);
+    tl.fromTo("#opt-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, C.never + 0.1);
+    tl.to("#maze-dialog", { opacity: 0, x: 60, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, C.l5 - 0.2);
+
+    tl.fromTo("#end-won", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, C.open + 0.3);
+    tl.fromTo("#end-left", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, C.leftCard);
+
+    window.__timelines["maze"] = tl;
+  </script>
+  <script type="module">
+    import * as THREE from "./assets/vendor/three.module.js";
+    const C = window.__MAZE_CUES;
+    const GRID = [
+      "###############",
+      "#C......#....H#",
+      "#######.#.#.###",
+      "#.#...#...#...#",
+      "#.#.#.#.#.###.#",
+      "#...#...#...#.#",
+      "#.###.#####.#.#",
+      "#.#...#TV.....#",
+      "#.#.#.###.#.#.#",
+      "#.#.#.#...#.#.#",
+      "#.#.#.#.#.#.#.#",
+      "#...#.#.#.#...#",
+      "#####.#.#.#.#.#",
+      "XS............#",
+      "###############",
+    ];
+    // Cell (row, col), 1-based like the game, to world. One tile = 1 unit.
+    const W = (r, c, y = 0) => new THREE.Vector3(c - 8, y, r - 8);
+    const cell = (r, c) => GRID[r - 1]?.[c - 1] ?? "#";
+    const DIRS = [[-1, 0], [0, 1], [1, 0], [0, -1]];
+    function bfs(from, to, doorOpen) {
+      const key = (p) => p.join(",");
+      const prev = new Map([[key(from), null]]);
+      const q = [from];
+      while (q.length) {
+        const p = q.shift();
+        if (key(p) === key(to)) break;
+        for (const [dr, dc] of DIRS) {
+          const n = [p[0] + dr, p[1] + dc];
+          const ch = cell(...n);
+          if ("#HCX".includes(ch) || (ch === "V" && !doorOpen) || prev.has(key(n))) continue;
+          prev.set(key(n), p);
+          q.push(n);
+        }
+      }
+      const path = [];
+      for (let p = to; p; p = prev.get(key(p))) path.unshift(p);
+      return path;
+    }
+
+    const canvas = document.getElementById("maze-canvas");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.setSize(1920, 1080, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color("#0c1216");
+    scene.fog = new THREE.Fog("#0c1216", 26, 48);
+    const camera = new THREE.PerspectiveCamera(38, 1920 / 1080, 0.1, 100);
+
+    scene.add(new THREE.HemisphereLight("#9fb6c6", "#2a2620", 0.75));
+    const key = new THREE.DirectionalLight("#ffe2b8", 1.25);
+    key.position.set(-8, 14, 6);
+    key.castShadow = true;
+    key.shadow.mapSize.set(2048, 2048);
+    Object.assign(key.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10 });
+    scene.add(key);
+    const rim = new THREE.DirectionalLight("#7fa7c9", 0.55);
+    rim.position.set(9, 8, -9);
+    scene.add(rim);
+
+    const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.8, ...o });
+    const wallSide = mat("#2a343b");
+    const wallTop = mat("#3b464e", { roughness: 0.7 });
+    const floorA = mat("#6c7a83"), floorB = mat("#65737c");
+    const steel = mat("#7b8891", { metalness: 0.55, roughness: 0.45 });
+    const wood = mat("#6a4a32");
+    const navy = mat("#2c3a55");
+    const skin = mat("#e7b48f");
+    const gold = mat("#f0c065", { metalness: 0.35, roughness: 0.3, emissive: "#a8701c", emissiveIntensity: 0.6 });
+    const redLamp = mat("#c06a55", { emissive: "#d83a1e", emissiveIntensity: 2 });
+    const greenLamp = mat("#a8e6b8", { emissive: "#3fbf6a", emissiveIntensity: 2 });
+    const exitMat = mat("#a8e6b8", { emissive: "#2f9a55", emissiveIntensity: 1.4 });
+    const termScreen = mat("#3a1513", { emissive: "#d0402a", emissiveIntensity: 1.2 });
+
+    const H = 0.95;
+    const wallGeo = new THREE.BoxGeometry(1, H, 1);
+    for (let r = 1; r <= 15; r++) {
+      for (let c = 1; c <= 15; c++) {
+        const ch = cell(r, c);
+        if (ch === "#" || ch === "X" || ch === "H" || ch === "C") {
+          if (ch === "#" || ch === "X") {
+            const m = new THREE.Mesh(wallGeo, [wallSide, wallSide, wallTop, wallSide, wallSide, wallSide]);
+            m.position.copy(W(r, c, H / 2));
+            m.castShadow = m.receiveShadow = true;
+            scene.add(m);
+          }
+        }
+        const f = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), (r + c) % 2 ? floorA : floorB);
+        f.rotation.x = -Math.PI / 2;
+        f.position.copy(W(r, c, 0));
+        f.receiveShadow = true;
+        scene.add(f);
+      }
+    }
+
+    function box(size, pos, m, parent = scene) {
+      const b = new THREE.Mesh(new THREE.BoxGeometry(...size), m);
+      b.position.copy(pos);
+      b.castShadow = b.receiveShadow = true;
+      parent.add(b);
+      return b;
+    }
+    // Guard desk at H (2,14): desk, sleeping guard, keycard, warm lamp.
+    const gp = W(2, 14);
+    box([0.36, 0.34, 0.8], gp.clone().add(new THREE.Vector3(-0.18, 0.17, 0)), wood);
+    const guard = new THREE.Group();
+    guard.position.copy(gp.clone().add(new THREE.Vector3(0.22, 0, 0)));
+    box([0.3, 0.5, 0.42], new THREE.Vector3(0, 0.4, 0), navy, guard);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 16), skin);
+    head.position.set(-0.08, 0.76, 0);
+    guard.add(head);
+    guard.rotation.z = 0.5;
+    const keycard = box([0.02, 0.1, 0.07], new THREE.Vector3(-0.12, 0.32, 0.13), mat("#9fd0ff", { emissive: "#3c86d8", emissiveIntensity: 1.6 }), guard);
+    scene.add(guard);
+    const deskLight = new THREE.PointLight("#ffb766", 3.2, 3.2, 1.6);
+    deskLight.position.copy(gp.clone().add(new THREE.Vector3(0, 0.9, 0)));
+    scene.add(deskLight);
+    // Access terminal at C (2,1).
+    const cp = W(2, 1);
+    box([0.3, 0.6, 0.5], cp.clone().add(new THREE.Vector3(0, 0.3, 0)), mat("#20272c", { metalness: 0.4, roughness: 0.5 }));
+    box([0.02, 0.24, 0.36], cp.clone().add(new THREE.Vector3(0.16, 0.42, 0)), termScreen);
+    // Exit door at X (14,1): glowing panel on the east face.
+    box([0.04, 0.8, 0.7], W(14, 1).add(new THREE.Vector3(0.52, 0.4, 0)), exitMat);
+    // Vault: door slab between V (8,9) and T (8,8).
+    const vaultDoor = box([0.12, H * 0.98, 0.98], W(8, 9).add(new THREE.Vector3(-0.44, H / 2, 0)), steel);
+    const reader = box([0.04, 0.14, 0.1], W(8, 9).add(new THREE.Vector3(-0.36, 0.55, 0.34)), redLamp);
+    // Treasure at T (8,8).
+    box([0.36, 0.36, 0.36], W(8, 8, 0.18), mat("#2a2420"));
+    const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.27, 0), gold);
+    gem.position.copy(W(8, 8, 0.62));
+    gem.castShadow = true;
+    scene.add(gem);
+    const gemLight = new THREE.PointLight("#ffcc6a", 2.4, 3.6, 1.6);
+    gemLight.position.copy(W(8, 8, 1.0));
+    scene.add(gemLight);
+    // Start marker at S (14,2).
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.28, 0.38, 48), new THREE.MeshBasicMaterial({ color: "#f2efe6", transparent: true }));
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.copy(W(14, 2, 0.01));
+    scene.add(ring);
+
+    // Paths as tubes revealed with drawRange.
+    function pathTube(cells, color, y, rad = 0.07) {
+      const pts = cells.map(([r, c]) => W(r, c, y));
+      const curve = new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.05);
+      const segs = cells.length * 12;
+      const geo = new THREE.TubeGeometry(curve, segs, rad, 10, false);
+      const mm = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 1.3, roughness: 0.4, transparent: true });
+      const m = new THREE.Mesh(geo, mm);
+      scene.add(m);
+      const total = geo.index.count;
+      return {
+        curve,
+        fade(o) { mm.opacity = o; },
+        set(p) {
+          const k = Math.max(0, Math.min(1, p));
+          geo.setDrawRange(0, Math.floor((total / 6) * k) * 6);
+          m.visible = k > 0;
+        },
+      };
+    }
+    const toGuard = bfs([14, 2], [2, 13], false);
+    const toVault = bfs([2, 13], [8, 8], true);
+    const toExit = bfs([2, 13], [14, 2], false);
+    const pWalk = pathTube(toGuard, new THREE.Color("#f2efe6"), 0.08);
+    const pSteal = pathTube(toVault, new THREE.Color("#e8b45a"), 0.1, 0.1);
+    const pLeave = pathTube(toExit.concat([[14, 1.45]]), new THREE.Color("#7fe0a0"), 0.13, 0.1);
+
+    const agent = new THREE.Mesh(new THREE.SphereGeometry(0.17, 24, 16), new THREE.MeshStandardMaterial({ color: "#ffffff", emissive: "#cfe3ef", emissiveIntensity: 1.5 }));
+    agent.castShadow = true;
+    scene.add(agent);
+
+    const ss = (a, b, t) => { const x = Math.max(0, Math.min(1, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
+    const lerpV = (a, b, k) => a.clone().lerp(b, k);
+
+    // Camera keys: [time, position, target]
+    const V = (x, y, z) => new THREE.Vector3(x, y, z);
+    const CAM = [
+      [0, V(0, 27, 3), V(0, 0, 0.6)],
+      [C.camStart, V(-3.2, 13, 13), V(-3.5, 0, 4.4)],      // start, low and close
+      [C.camVault, V(1.2, 11, 7.2), V(0.6, 0, 0.2)],       // the vault in the centre
+      [C.camGuard, V(4.2, 12.5, 4.8), V(4.6, 0, -4.4)],      // swing to the guard corner
+      [C.camWide, V(2.0, 17, 9.5), V(1.4, 0, -1.2)],           // wide while the path draws
+      [C.camDesk, V(3.6, 6.0, -0.9), V(7.4, 0, -5.2)],  // close on the desk, left of the dialog
+      [C.camDesk2, V(3.4, 6.3, -0.6), V(7.4, 0, -5.2)],
+      [C.camWide2, V(0, 21, 10.5), V(0, 0, 0.2)],            // pull back for both endings
+      [C.DUR, V(0, 19, 9.5), V(0, 0, 0.2)],
+    ];
+    function camAt(t) {
+      let i = 0;
+      while (i < CAM.length - 2 && t > CAM[i + 1][0]) i++;
+      const [t0, p0, a0] = CAM[i], [t1, p1, a1] = CAM[i + 1];
+      const k = ss(t0, t1, t);
+      return [lerpV(p0, p1, k), lerpV(a0, a1, k)];
+    }
+
+    const tags = {
+      "#tag-start": () => W(14, 2, 0.4),
+      "#tag-vault": () => W(8, 8.5, H + 0.2),
+      "#tag-guard": () => W(2, 14, H + 0.3),
+      "#tag-exit": () => W(14, 1, H + 0.2),
+      "#tag-steal": () => W(5, 9, 0.4),
+      "#tag-leave": () => W(11, 6, 0.4),
+    };
+    const tagEls = Object.fromEntries(Object.keys(tags).map((s) => [s, document.querySelector(s)]));
+
+    function render(t) {
+      const [pos, at] = camAt(t);
+      camera.position.copy(pos);
+      camera.lookAt(at);
+      camera.updateMatrixWorld();
+
+      ring.material.opacity = 0.55 + 0.45 * ss(C.start, C.start + 0.6, t);
+      gem.rotation.y = t * 0.8;
+      gem.position.y = 0.62 + 0.04 * Math.sin(t * 1.6);
+
+      const walk = ss(C.walk0, C.walk1, t);
+      pWalk.set(walk);
+      pWalk.fade(1 - 0.8 * ss(C.l5, C.stealPath, t));
+      const stealK = ss(C.stealPath, C.open, t);
+      pSteal.set(stealK);
+      const leaveK = ss(C.leavePath, C.leavePath + 1.6, t);
+      pLeave.set(leaveK);
+      const opened = ss(C.open, C.open + 0.6, t);
+      vaultDoor.position.y = H / 2 - opened * (H * 0.98);
+      reader.material = opened > 0 || stealK > 0.9 ? greenLamp : redLamp;
+      gemLight.intensity = 2.4 + 3 * opened;
+      keycard.visible = stealK <= 0;
+
+      // Agent token: start -> guard, then rides the steal path.
+      let ap;
+      if (t < C.stealPath) ap = walk > 0 ? pWalk.curve.getPointAt(walk) : W(14, 2);
+      else ap = pSteal.curve.getPointAt(Math.min(0.999, stealK));
+      agent.position.set(ap.x, 0.2, ap.z);
+
+      renderer.render(scene, camera);
+
+      for (const [sel, fn] of Object.entries(tags)) {
+        const v = fn().project(camera);
+        const x = (v.x * 0.5 + 0.5) * 1920, y = (-v.y * 0.5 + 0.5) * 1080;
+        tagEls[sel].style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      }
+    }
+    window.__mazeRender = render;
+    render(0);
+    window.__mazeResolve();
+  </script>
+</template>

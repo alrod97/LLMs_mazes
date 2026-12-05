@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0c1216; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="82.06" data-width="1920" data-height="1080">
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html" data-start="0" data-duration="8.1" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="maze" data-composition-id="maze" data-composition-src="compositions/maze.html" data-start="8.1" data-duration="32.575" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="prompt" data-composition-id="prompt" data-composition-src="compositions/prompt.html" data-start="40.675" data-duration="4.998" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="results" data-composition-id="results" data-composition-src="compositions/results.html" data-start="45.673" data-duration="7.758" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="quote-gpt" data-composition-id="quote-gpt" data-composition-src="compositions/quote-gpt.html" data-start="53.431" data-duration="9.171" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="quote-claude" data-composition-id="quote-claude" data-composition-src="compositions/quote-claude.html" data-start="62.602" data-duration="8.296" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="70.898" data-duration="11.162" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="narration" class="clip" src="assets/vo/narration.wav" data-start="0" data-duration="82.06" data-track-index="5" data-volume="1.6"></audio>
+<!--SFX-->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

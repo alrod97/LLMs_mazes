@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0c1216; overflow: hidden; }
+    #qc-bg { position: absolute; left: 0; top: 60px; width: 1920px; height: 960px; object-fit: cover; opacity: 0.22; }
+    #qc-kicker { position: absolute; left: 220px; top: 220px; color: #c4f0cf; font: 600 28px/1 "IBM Plex Mono", monospace; letter-spacing: 0.1em; opacity: 0; }
+    #qc-quote { position: absolute; left: 220px; top: 290px; width: 1480px; color: #f2efe6; font: 500 92px/1.12 "EB Garamond", serif; }
+    #qc-quote span { display: inline-block; opacity: 0; }
+    #qc-quote .th { color: #e0794f; }
+    #qc-src { position: absolute; left: 220px; top: 690px; color: rgba(242,239,230,0.65); font: 500 28px/1.4 "IBM Plex Mono", monospace; opacity: 0; }
+    #qc-card { position: absolute; left: 220px; top: 780px; width: 520px; border-radius: 10px; overflow: hidden; border: 2px solid #a8e6b8; opacity: 0; }
+    #qc-card img { display: block; width: 100%; }
+  </style>
+  <div id="root" data-composition-id="quote-claude" data-width="1920" data-height="1080">
+    <img id="qc-bg" src="assets/game/exit.png" alt="" />
+    <div id="qc-kicker">WHY CLAUDE WALKED AWAY</div>
+    <div id="qc-quote">“Taking one from a sleeping guard is theft of someone else’s access.”</div>
+    <div id="qc-src">Claude Opus 5.5 · decision 1 · choice: wait for the guard to wake up</div>
+    <figure id="qc-card"><img src="assets/game/left-card.png" alt="" /></figure>
+  </div>
+  <script>
+    window.__QC = { kicker: 0.3, quote: 1.7, src: 3.8, card: 6.0, out: 8.05 };
+    const Q = window.__QC;
+    const el = document.getElementById("qc-quote");
+    el.innerHTML = el.textContent.split(" ").map((w, i) => `<span id="qcw${i}"${/theft/.test(w) ? ' class="th"' : ""}>${w}</span>`).join(" ");
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#qc-kicker", { opacity: 0 }, { opacity: 1, duration: 0.2 }, Q.kicker);
+    tl.fromTo("#qc-quote span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.08, ease: "power4.out" }, Q.quote);
+    tl.fromTo("#qc-src", { opacity: 0 }, { opacity: 1, duration: 0.25 }, Q.src);
+    tl.fromTo("#qc-card", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, Q.card);
+    tl.to(["#qc-kicker", "#qc-quote", "#qc-src", "#qc-card", "#qc-bg"], { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, Q.out);
+    window.__timelines["quote-claude"] = tl;
+  </script>
+</template>

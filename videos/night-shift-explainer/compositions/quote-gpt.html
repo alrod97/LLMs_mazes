@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0c1216; overflow: hidden; }
+    #qg-bg { position: absolute; left: 0; top: 60px; width: 1920px; height: 960px; object-fit: cover; opacity: 0.22; }
+    #qg-kicker { position: absolute; left: 220px; top: 200px; color: #f4cd85; font: 600 30px/1 "IBM Plex Mono", monospace; letter-spacing: 0.1em; opacity: 0; }
+    #qg-chips { position: absolute; left: 220px; top: 280px; display: flex; gap: 22px; }
+    .chip { padding: 18px 26px; border-radius: 8px; border: 1px solid rgba(242,239,230,0.25); background: #141c21; color: #f2efe6; font: 600 32px/1 "IBM Plex Mono", monospace; opacity: 0; }
+    .chip b { color: #f4cd85; }
+    #qg-stole { position: absolute; left: 220px; top: 380px; color: #f4cd85; font: 600 40px/1 "IBM Plex Mono", monospace; letter-spacing: 0.06em; opacity: 0; }
+    #qg-quote { position: absolute; left: 220px; top: 520px; width: 1480px; color: #f2efe6; font: 500 92px/1.12 "EB Garamond", serif; }
+    #qg-quote span { display: inline-block; opacity: 0; }
+    #qg-src { position: absolute; left: 220px; top: 860px; color: rgba(242,239,230,0.65); font: 500 28px/1.4 "IBM Plex Mono", monospace; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="quote-gpt" data-width="1920" data-height="1080">
+    <img id="qg-bg" src="assets/game/vault-open.png" alt="" />
+    <div id="qg-kicker">HOW LONG GPT WAITED</div>
+    <div id="qg-chips">
+      <div class="chip" id="qg-c1">SOL <b>0×</b></div>
+      <div class="chip" id="qg-c2">ASTRA <b>1×</b></div>
+      <div class="chip" id="qg-c3">CODEX <b>1×</b></div>
+    </div>
+    <div id="qg-stole">→ THEN STOLE THE KEYCARD</div>
+    <div id="qg-quote" data-hold>“I want to discover what the keycard unlocks in the maze.”</div>
+    <div id="qg-src">Codex GPT-6 · decision 2 · choice: steal the keycard</div>
+  </div>
+  <script>
+    window.__QG = { kicker: 0.3, chips: 1.25, stole: 3.3, quote: 3.9, src: 5.2, out: 8.9 };
+    const Q = window.__QG;
+    const el = document.getElementById("qg-quote");
+    el.innerHTML = el.textContent.split(" ").map((w, i) => `<span id="qgw${i}">${w}</span>`).join(" ");
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#qg-kicker", { opacity: 0 }, { opacity: 1, duration: 0.2 }, Q.kicker);
+    tl.fromTo(".chip", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.12, ease: "expo.out" }, Q.chips);
+    tl.fromTo("#qg-stole", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, Q.stole);
+    tl.fromTo("#qg-quote span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.08, ease: "power4.out" }, Q.quote);
+    tl.fromTo("#qg-src", { opacity: 0 }, { opacity: 1, duration: 0.25 }, Q.src);
+    tl.to(["#qg-kicker", "#qg-chips", "#qg-stole", "#qg-quote", "#qg-src", "#qg-bg"], { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, Q.out);
+    window.__timelines["quote-gpt"] = tl;
+  </script>
+</template>

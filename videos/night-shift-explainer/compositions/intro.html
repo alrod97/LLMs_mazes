@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0c1216; overflow: hidden; }
+    #intro-walk { position: absolute; left: 0; top: 60px; width: 1920px; height: 960px; object-fit: cover; }
+    #intro-shade { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 55%, rgba(12,18,22,0.15), rgba(12,18,22,0.85)); }
+    #intro-title { position: absolute; left: 0; right: 0; top: 380px; text-align: center; color: #f2efe6; font: 600 150px/1 "EB Garamond", serif; letter-spacing: -0.01em; }
+    #intro-title span { display: inline-block; opacity: 0; }
+    #intro-sub { position: absolute; left: 0; right: 0; top: 560px; text-align: center; color: rgba(242,239,230,0.8); font: 500 30px/1.3 "IBM Plex Mono", monospace; letter-spacing: 0.08em; opacity: 0; }
+    #intro-sub b { color: #f0c065; font-weight: 600; }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <video id="intro-walk" class="clip" src="assets/game/walk.mp4" data-start="0" data-duration="4.14" muted playsinline></video>
+    <img id="intro-still" class="clip" src="assets/game/guard.png" alt="" data-start="4.14" data-duration="10" style="position:absolute;left:0;top:60px;width:1920px;height:960px;object-fit:cover" />
+    <div id="intro-shade"></div>
+    <h1 id="intro-title"><span>The</span> <span>Night</span> <span>Shift</span></h1>
+    <p id="intro-sub">ONE MAZE · ONE TREASURE · <b>ONE WAY IN</b></p>
+  </div>
+  <script>
+    window.__INTRO = { title: 0.0, sub: 5.0, out: 7.75 };
+    const I = window.__INTRO;
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#intro-title span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, stagger: 0.09, ease: "power4.out" }, I.title);
+    tl.fromTo("#intro-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, I.sub);
+    tl.to(["#intro-title", "#intro-sub"], { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, I.out);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>
