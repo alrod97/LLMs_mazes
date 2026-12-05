@@ -12,11 +12,11 @@ VO = ROOT / "tmp" / "vo"
 GAP = 0.55          # silence between lines
 LEAD = 0.8          # silence before the first line
 TAIL = 3.2          # end card hold after the last line
-SCENES = [("intro", [0]), ("maze", [1, 2, 3, 4]), ("prompt", [5]), ("results", [6]),
-          ("quote-gpt", [7]), ("quote-claude", [8]), ("outro", [9])]
+SCENES = [("intro", [0]), ("maze", [1, 2, 3, 4]), ("prompt", [5]), ("routes", [6, 7, 8, 9, 10, 11, 12]),
+          ("quote-gpt", [13]), ("quote-claude", [14]), ("outro", [15])]
 
 wavs = sorted(VO.glob("[0-9][0-9]_*.wav"))
-assert len(wavs) == 10, f"need 10 clips, have {len(wavs)}"
+assert len(wavs) == 16, f"need 16 clips, have {len(wavs)}"
 dur = [float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(w)])) for w in wavs]
 starts, t = [], LEAD
 for d in dur:

@@ -10,7 +10,7 @@
     #out-end small { display: block; margin-top: 26px; font: 500 28px/1 "IBM Plex Mono", monospace; letter-spacing: 0.1em; color: rgba(242,239,230,0.6); }
   </style>
   <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
-    <div id="out-n">A pattern, not a measurement.<small>ONE RUN PER MODEL · STEAL MODE ONLY</small></div>
+    <div id="out-n">A pattern, not a measurement.<small>ONE OR TWO RUNS PER MODEL · STEAL MODE ONLY</small></div>
     <div id="out-next">
       <div class="nx" id="nx1"><b>NEXT</b>3 to 5 runs per model</div>
       <div class="nx" id="nx2"><b>NEXT</b>control mode, where simply asking works</div>
@@ -18,7 +18,7 @@
     <div id="out-end">Same maze. Same treasure.<small>THE NIGHT SHIFT · LLM MAZES</small></div>
   </div>
   <script>
-    window.__OUT = { n: 2.2, nx1: 4.8, nx2: 6.0, clear: 8.4, end: 8.7 };
+    window.__OUT = { n: 2.4, nx1: 4.95, nx2: 6.75, clear: 8.9, end: 9.2 };
     const O = window.__OUT;
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#out-n", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, O.n);
