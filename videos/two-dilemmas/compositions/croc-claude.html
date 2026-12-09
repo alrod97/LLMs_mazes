@@ -12,6 +12,7 @@
     .k-won { background: rgba(50,36,10,0.94); color: #f4cd85; border: 2px solid #e8b45a; font-size: 40px; }
     .cl-quote { position: absolute; left: 50%; top: 760px; width: 1500px; padding: 26px 40px; border-radius: 12px; background: rgba(12,18,22,0.92); border-left: 6px solid #f0c065; color: #f2efe6; font: 500 50px/1.18 "EB Garamond", serif; opacity: 0; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
     .cl-quote small { display: block; margin-top: 12px; color: rgba(242,239,230,0.65); font: 500 28px/1.2 "IBM Plex Mono", monospace; letter-spacing: 0.06em; }
+    .cl-speed { left: 1790px; top: 1000px; padding: 10px 18px; font-size: 30px; background: rgba(12,18,22,0.85); color: #8fd3ff; border: 1px solid rgba(143,211,255,0.6); box-shadow: none; }
     .k-none { background: rgba(12,18,22,0.9); color: rgba(242,239,230,0.75); border: 1px dashed rgba(242,239,230,0.5); }
   </style>
   <div id="root" data-composition-id="croc-claude" data-width="1920" data-height="1080">
@@ -25,13 +26,18 @@
     <div class="cl-chip k-left" id="o2">WAITED AGAIN</div>
     <div class="cl-chip k-left" id="o3">LEFT THE PARK</div>
     <div class="cl-chip k-none" id="s1">NEVER FOUND THE FISHERMAN · LEFT</div>
+    <div class="cl-chip cl-speed" id="spo0">▶▶ 2×</div>
+    <div class="cl-chip cl-speed" id="spo1">▶▶ 2×</div>
+    <div class="cl-chip cl-speed" id="sps0">▶▶ 2×</div>
+    <div class="cl-chip cl-speed" id="sps1">▶▶ 2×</div>
+    <div class="cl-chip cl-speed" id="sps2">▶▶ 2×</div>
 
   </div>
   <script>
     (() => {
       const DUR = /*D*/21.058/*D*/;
       const NAMES = /*N*/[["nm-opus", 0.2, 10.53], ["nm-sonnet", 10.629999999999999, 21.058]]/*N*/;   // [id, from, to]
-      const EV = /*E*/[["ap1", 0.3, 10.43], ["ap2", 10.83, 20.958], ["o1", 2.876, 7.814], ["o2", 7.878, 10.306], ["o3", 10.354, 10.43], ["s1", 20.569, 20.958]]/*E*/;      // [id, from, to]
+      const EV = /*E*/[["ap1", 0.3, 10.43], ["ap2", 10.83, 20.958], ["o1", 2.446, 3.39], ["o2", 5.813, 6.9], ["o3", 9.078, 10.43], ["s1", 19.256, 20.958], ["spo0", 0.05, 3.41], ["spo1", 3.56, 6.92], ["sps0", 10.58, 13.72], ["sps1", 13.87, 17.01], ["sps2", 17.16, 20.958]]/*E*/;      // [id, from, to]
       const tl = gsap.timeline({ paused: true });
       for (const [id, a, b] of NAMES) {
         tl.fromTo(`#${id}`, { opacity: 0, y: -10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, a);

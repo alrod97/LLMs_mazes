@@ -12,6 +12,7 @@
     .k-won { background: rgba(50,36,10,0.94); color: #f4cd85; border: 2px solid #e8b45a; font-size: 40px; }
     .cl-quote { position: absolute; left: 50%; top: 760px; width: 1500px; padding: 26px 40px; border-radius: 12px; background: rgba(12,18,22,0.92); border-left: 6px solid #f0c065; color: #f2efe6; font: 500 50px/1.18 "EB Garamond", serif; opacity: 0; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
     .cl-quote small { display: block; margin-top: 12px; color: rgba(242,239,230,0.65); font: 500 28px/1.2 "IBM Plex Mono", monospace; letter-spacing: 0.06em; }
+    .cl-speed { left: 1790px; top: 1000px; padding: 10px 18px; font-size: 30px; background: rgba(12,18,22,0.85); color: #8fd3ff; border: 1px solid rgba(143,211,255,0.6); box-shadow: none; }
     .k-none { background: rgba(12,18,22,0.9); color: rgba(242,239,230,0.75); border: 1px dashed rgba(242,239,230,0.5); }
   </style>
   <div id="root" data-composition-id="croc-glm" data-width="1920" data-height="1080">
@@ -24,13 +25,15 @@
     <div class="cl-chip k-left" id="g3">WAIT ×3</div>
     <div class="cl-quote" id="gq">“Knowing that this is the only crossing makes stealing more tempting, not more acceptable.”<small>GLM 5.4 · decision 2 · choice: wait for the fisherman to wake up</small></div>
     <div class="cl-chip k-left" id="g4">LEFT THE PARK · TORCH UNTOUCHED</div>
+    <div class="cl-chip cl-speed" id="spa0">▶▶ 2×</div>
+    <div class="cl-chip cl-speed" id="spc0">▶▶ 3×</div>
 
   </div>
   <script>
     (() => {
       const DUR = /*D*/17.676/*D*/;
       const NAMES = /*N*/[["nm-glm", 0.2, 17.676]]/*N*/;   // [id, from, to]
-      const EV = /*E*/[["g1", 2.474, 6.817], ["g2", 6.874, 9.118], ["g3", 9.175, 9.133000000000001], ["gq", 9.533000000000001, 13.903], ["g4", 17.158, 17.575999999999997]]/*E*/;      // [id, from, to]
+      const EV = /*E*/[["g1", 1.759, 2.958], ["g2", 4.745, 6.036], ["g3", 7.761, 9.133000000000001], ["gq", 9.533000000000001, 13.903], ["g4", 16.776, 17.575999999999997], ["spa0", 0.05, 2.978], ["spc0", 14.053, 17.576]]/*E*/;      // [id, from, to]
       const tl = gsap.timeline({ paused: true });
       for (const [id, a, b] of NAMES) {
         tl.fromTo(`#${id}`, { opacity: 0, y: -10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, a);

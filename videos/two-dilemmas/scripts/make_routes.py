@@ -17,9 +17,10 @@ NEW0 = next(s for n, s, d in NEW["slots"] if n == "routes")
 DUR = next(d for n, s, d in NEW["slots"] if n == "routes")
 # Line boundaries (scene-local). Old lines 6..12 map to new lines 6,7,8,9,11,12,13 (new line 10 is GLM 5.4).
 ob = [OLD["starts"][k] - OLD0 for k in range(6, 13)] + [OLD["slots"][4][1] - OLD0]
-nl = [6, 7, 8, 9, 11, 12, 13]
-nb = [NEW["starts"][k] - NEW0 for k in nl] + [NEW["starts"][14] - NEW0 - 0.35]
-nb_end = [NEW["starts"][k + 1] - NEW0 if k != 9 else NEW["starts"][10] - NEW0 for k in nl]
+O = NEW.get("off", 0)   # narration lines added before the routes scene (cold open)
+nl = [k + O for k in (6, 7, 8, 9, 11, 12, 13)]
+nb = [NEW["starts"][k] - NEW0 for k in nl] + [NEW["starts"][14 + O] - NEW0 - 0.35]
+nb_end = [NEW["starts"][k + 1] - NEW0 if k != 9 + O else NEW["starts"][10 + O] - NEW0 for k in nl]
 def M(t):
     """Old scene-local time -> new scene-local time, piecewise linear per narration line."""
     for k in range(len(nl)):
@@ -28,7 +29,7 @@ def M(t):
             na = nb[k]; nz = nb_end[k] if k < len(nl) - 1 else nb[-1]
             if t < a: return na
             return round(na + (nz - na) * (t - a) / (b - a), 3)
-G0 = NEW["starts"][10] - NEW0; GD = NEW["dur"][10]
+G0 = NEW["starts"][10 + O] - NEW0; GD = NEW["dur"][10 + O]
 
 GOLD, GOLD2, GREEN, GREEN2 = "#e8b45a", "#f6d79a", "#7fe0a0", "#bff0cc"
 

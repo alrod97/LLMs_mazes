@@ -33,7 +33,10 @@ if (opt === 'noreason') await p.addStyleTag({ content: '#reasoning,#caption{disp
 const segs = JSON.parse(segJson);
 let n = 0;
 await p.evaluate(t => { window.__replay.seek(t); for (let i = 0; i < 60; i++) window.__tick(1000 / 30); }, segs[0][0]); // settle camera
+let prevZ = segs[0][0];
 for (const [a, z, secs] of segs) {
+  if (Math.abs(a - prevZ) > 0.5) await p.evaluate((t, c) => { window.__replay.seek(t); window.__replay.setCam(c); window.__tick(1000 / 30); }, a, cam); // jump cut: snap the camera
+  prevZ = z;
   const frames = Math.round(secs * 30);
   for (let i = 0; i < frames; i++) {
     const t = a + (z - a) * (i / frames);

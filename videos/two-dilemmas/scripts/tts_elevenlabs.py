@@ -16,8 +16,8 @@ rd = lambda f: [l.strip() for l in open(HERE / "script" / f) if l.strip()]
 
 if FILM == "long":
     base, sp = rd("long.txt"), rd("long_spatial.txt")
-    names = [f"{i:02d}" for i in range(30)] + [f"29{c}" for c in "abcdef"] + ["30"]
-    lines = base[:30] + sp + base[30:]
+    names = ["00-"] + [f"{i:02d}" for i in range(25)] + ["24a"] + [f"{i:02d}" for i in range(25, 30)] + [f"29{c}" for c in "abcdef"] + ["30"]
+    lines = rd("long_hook.txt") + base[:25] + rd("long_fate.txt") + base[25:30] + sp + base[30:]
 else:
     base, ex, sp = rd("short.txt"), rd("short_extra.txt"), [l for l in rd("tts_short_spatial.txt")]
     sp = [sp[0].replace("G P T five point six", "GPT-5.6")]
