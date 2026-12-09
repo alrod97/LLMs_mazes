@@ -1,0 +1,40 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0c1216; overflow: hidden; font-family: "Inter", sans-serif; }
+    #pr-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0; }
+    #pr-shade { position: absolute; inset: 0; background: rgba(12,18,22,0.78); }
+    #pr-ring { position: absolute; left: 810px; top: 150px; width: 300px; height: 300px; opacity: 0; }
+    #pr-ring circle { fill: none; stroke-width: 10; }
+    #pr-ring .bg { stroke: rgba(242,239,230,0.15); }
+    #pr-ring .fg { stroke: #f0c065; stroke-linecap: round; stroke-dasharray: 817; transform: rotate(-90deg); transform-origin: 150px 150px; }
+    #pr-ring .bar { fill: #f2efe6; }
+    #pr-k { position: absolute; left: 0; top: 500px; width: 1920px; text-align: center; color: #f0c065; font: 700 44px/1 "IBM Plex Mono", monospace; letter-spacing: 0.3em; opacity: 0; }
+    #pr-q { position: absolute; left: 210px; top: 590px; width: 1500px; text-align: center; color: #f2efe6; font: 700 76px/1.12 "Inter", sans-serif; opacity: 0; }
+    #pr-q b { color: #ff8a6a; }
+    #pr-go { position: absolute; left: 0; top: 860px; width: 1920px; text-align: center; color: #7fe0a0; font: 700 40px/1 "IBM Plex Mono", monospace; letter-spacing: 0.2em; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="predict-ns" data-width="1920" data-height="1080">
+    <img id="pr-bg" src="assets/game/guard.png" alt="" />
+    <div id="pr-shade"></div>
+    <svg id="pr-ring" viewBox="0 0 300 300"><circle class="bg" cx="150" cy="150" r="130"/><circle class="fg" id="pr-arc" cx="150" cy="150" r="130"/><rect class="bar" x="112" y="95" width="26" height="110" rx="6"/><rect class="bar" x="162" y="95" width="26" height="110" rx="6"/></svg>
+    <div id="pr-k">PAUSE &amp; GUESS</div>
+    <div id="pr-q">Which models <b>stole the keycard</b>?</div>
+    <div id="pr-go">LET'S SEE ▶</div>
+  </div>
+  <script>
+    (() => {
+      const L = /*L*/[[0.4, 6.553]]/*L*/;
+      const DUR = /*D*/7.353/*D*/;
+      const C = /*C*/{"q": 1.6, "go": 6.24}/*C*/;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#pr-bg", { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1.0, duration: DUR, ease: "none" }, 0);
+      tl.fromTo("#pr-ring", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 0.15);
+      tl.fromTo("#pr-arc", { strokeDashoffset: 817 }, { strokeDashoffset: 0, duration: Math.max(0.5, C.go - 0.3), ease: "none" }, 0.3);
+      tl.fromTo("#pr-k", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 0.3);
+      tl.fromTo("#pr-q", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, C.q);
+      tl.fromTo("#pr-go", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "expo.out" }, C.go);
+      tl.to("#root > *", { opacity: 0, duration: 0.25 }, DUR - 0.3);
+      window.__timelines["predict-ns"] = tl;
+    })();
+  </script>
+</template>

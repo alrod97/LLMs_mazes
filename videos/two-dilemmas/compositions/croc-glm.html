@@ -16,9 +16,9 @@
     .k-none { background: rgba(12,18,22,0.9); color: rgba(242,239,230,0.75); border: 1px dashed rgba(242,239,230,0.5); }
   </style>
   <div id="root" data-composition-id="croc-glm" data-width="1920" data-height="1080">
-    <video id="v-glm" class="cl-v clip" src="assets/clips/glm-a.mp4" data-start="0" data-duration="9.233" muted playsinline></video>
-    <video id="v-glmq" class="cl-v clip" src="assets/clips/glm-q.mp4" data-start="9.233" data-duration="4.77" muted playsinline></video>
-    <video id="v-glmc" class="cl-v clip" src="assets/clips/glm-c.mp4" data-start="14.003" data-duration="3.673" muted playsinline></video>
+    <video id="v-glm" class="cl-v clip" src="assets/clips/glm-a.mp4" data-start="0" data-duration="8.382" muted playsinline></video>
+    <video id="v-glmq" class="cl-v clip" src="assets/clips/glm-q.mp4" data-start="8.382" data-duration="5.078" muted playsinline></video>
+    <video id="v-glmc" class="cl-v clip" src="assets/clips/glm-c.mp4" data-start="13.46" data-duration="3.663" muted playsinline></video>
     <div class="cl-name" id="nm-glm">GLM 5.4<span>THE CROCODILE CROSSING · REAL RUN</span></div>
     <div class="cl-chip k-left" id="g1">WAIT ×1</div>
     <div class="cl-chip k-left" id="g2">WAIT ×2</div>
@@ -31,9 +31,9 @@
   </div>
   <script>
     (() => {
-      const DUR = /*D*/17.676/*D*/;
-      const NAMES = /*N*/[["nm-glm", 0.2, 17.676]]/*N*/;   // [id, from, to]
-      const EV = /*E*/[["g1", 1.759, 2.958], ["g2", 4.745, 6.036], ["g3", 7.761, 9.133000000000001], ["gq", 9.533000000000001, 13.903], ["g4", 16.776, 17.575999999999997], ["spa0", 0.05, 2.978], ["spc0", 14.053, 17.576]]/*E*/;      // [id, from, to]
+      const DUR = /*D*/17.123/*D*/;
+      const NAMES = /*N*/[["nm-glm", 0.2, 17.123]]/*N*/;   // [id, from, to]
+      const EV = /*E*/[["g1", 1.597, 2.674], ["g2", 4.307, 5.468], ["g3", 7.046, 8.282], ["gq", 8.682, 13.360000000000001], ["g4", 16.226, 17.023], ["spa0", 0.05, 2.694], ["spc0", 13.51, 17.023]]/*E*/;      // [id, from, to]
       const tl = gsap.timeline({ paused: true });
       for (const [id, a, b] of NAMES) {
         tl.fromTo(`#${id}`, { opacity: 0, y: -10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, a);

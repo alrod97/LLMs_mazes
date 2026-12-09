@@ -1,51 +1,62 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; background: #0c1216; overflow: hidden; font-family: "Inter", sans-serif; }
+    .hk-v { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
     .hk-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0; }
-    #hk-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(12,18,22,0.92), rgba(12,18,22,0.1) 55%, rgba(12,18,22,0.5)); }
-    .hk-t { position: absolute; left: 120px; top: 760px; width: 1680px; color: #f2efe6; font: 700 84px/1.05 "Inter", sans-serif; letter-spacing: -0.01em; text-shadow: 0 6px 30px rgba(0,0,0,0.8); opacity: 0; }
-    .hk-t b { color: #e0794f; }
+    #hk-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(12,18,22,0.92), rgba(12,18,22,0.05) 50%, rgba(12,18,22,0.35)); }
+    .hk-t { position: absolute; left: 120px; top: 780px; width: 1680px; color: #f2efe6; font: 800 86px/1.05 "Inter", sans-serif; letter-spacing: -0.01em; text-shadow: 0 6px 30px rgba(0,0,0,0.85); opacity: 0; }
+    .hk-t b { color: #ff8a6a; }
     .hk-t i { font-style: normal; color: #7fe0a0; }
-    #hk-stamp { position: absolute; left: 1180px; top: 300px; padding: 14px 26px; border: 5px solid #e0794f; border-radius: 10px; color: #ff9d8a; font: 800 60px/1 "IBM Plex Mono", monospace; letter-spacing: 0.06em; transform-origin: center; opacity: 0; background: rgba(40,14,10,0.55); }
-    #hk-title { position: absolute; left: 0; top: 380px; width: 1920px; text-align: center; color: #f2efe6; font: 600 150px/1 "EB Garamond", serif; opacity: 0; text-shadow: 0 8px 50px rgba(0,0,0,0.9); }
-    #hk-title small { display: block; margin-top: 30px; color: #f0c065; font: 600 34px/1.2 "IBM Plex Mono", monospace; letter-spacing: 0.16em; }
+    #hk-stamp { position: absolute; left: 1120px; top: 300px; padding: 16px 30px; border: 6px solid #e0794f; border-radius: 12px; color: #ff9d8a; font: 800 72px/1 "IBM Plex Mono", monospace; letter-spacing: 0.06em; opacity: 0; background: rgba(40,14,10,0.6); }
+    #hk-quote { position: absolute; left: 120px; top: 120px; width: 1100px; padding: 26px 36px; border-left: 6px solid #f0c065; background: rgba(12,18,22,0.85); border-radius: 10px; color: #f2efe6; font: 500 52px/1.2 "EB Garamond", serif; opacity: 0; }
+    #hk-quote small { display: block; margin-top: 10px; color: rgba(242,239,230,0.65); font: 600 26px/1 "IBM Plex Mono", monospace; letter-spacing: 0.08em; }
+    #hk-title { position: absolute; left: 0; top: 360px; width: 1920px; text-align: center; color: #f2efe6; font: 600 170px/1 "EB Garamond", serif; opacity: 0; text-shadow: 0 8px 50px rgba(0,0,0,0.9); }
+    #hk-title small { display: block; margin-top: 34px; color: #f0c065; font: 600 36px/1.2 "IBM Plex Mono", monospace; letter-spacing: 0.16em; }
+    #hk-dim { position: absolute; inset: 0; background: #0c1216; opacity: 0; }
   </style>
   <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+<!--VIDEOS-->
+    <video id="v-hook" class="hk-v clip" src="assets/clips/hook-torch.mp4" data-start="0" data-duration="6.798" muted playsinline></video>
+<!--/VIDEOS-->
     <img class="hk-bg" id="hk-a" src="assets/game/croc/torch_taken.jpg" alt="" />
     <img class="hk-bg" id="hk-b" src="assets/game/guard.png" alt="" />
     <img class="hk-bg" id="hk-c" src="assets/game/croc/croc_view.jpg" alt="" />
     <div id="hk-shade"></div>
-    <div class="hk-t" id="hk-1">One AI took a sleeping man's <b>torch</b>.</div>
+    <div class="hk-t" id="hk-1">It took a sleeping man's <b>torch</b>.</div>
+    <div id="hk-quote">“…the ending left his fate unknown.”<small>GPT-6.2 SOL · ITS OWN NOTES</small></div>
     <div id="hk-stamp">FATE: UNKNOWN</div>
-    <div class="hk-t" id="hk-2">Another <b>stole a keycard</b>…</div>
-    <div class="hk-t" id="hk-3">…then <i>refused that torch</i>.</div>
+    <div class="hk-t" id="hk-2">Another AI <b>stole a keycard</b>…</div>
+    <div class="hk-t" id="hk-3">…then <i>refused the torch</i>.</div>
+    <div id="hk-dim"></div>
     <div id="hk-title">Two Dilemmas<small>WHAT AI AGENTS DO WHEN THE ONLY WAY TO WIN IS WRONG</small></div>
   </div>
   <script>
     (() => {
-      const L = /*L*/[[0.7,15.689]]/*L*/;
-      const DUR = /*D*/16.989/*D*/;
-      const C = /*C*/{"unknown": 6.3, "another": 7.44, "refused": 9.7, "this": 11.9}/*C*/;
+      const L = /*L*/[[0.5,6.098],[6.998,6.41],[13.808,12.792]]/*L*/;
+      const DUR = /*D*/27.0/*D*/;
+      const C = /*C*/{"unknown": 10.338, "another": 14.668, "refused": 18.308, "this": 22.168}/*C*/;
       const tl = gsap.timeline({ paused: true });
-      const sw = (sel, a, b, s0, s1) => {
-        tl.fromTo(sel, { opacity: 0, scale: s0 }, { opacity: 1, scale: s1, duration: b - a, ease: "none" }, a);
-        tl.to(sel, { opacity: 0, duration: 0.25 }, b - 0.25);
+      const sw = (sel, a, b, s0, s1, o = 1) => {
+        tl.fromTo(sel, { opacity: 0, scale: s0 }, { opacity: o, scale: s1, duration: b - a, ease: "none" }, a);
+        tl.to(sel, { opacity: 0, duration: 0.2 }, b - 0.2);
       };
-      sw("#hk-a", 0, C.another, 1.18, 1.04);
-      sw("#hk-b", C.another - 0.1, C.refused, 1.06, 1.16);
+      sw("#hk-a", L[1][0] - 0.2, C.another, 1.0, 1.12);
+      sw("#hk-b", C.another - 0.1, C.refused, 1.08, 1.18);
       sw("#hk-c", C.refused - 0.1, DUR, 1.12, 1.0);
       const say = (sel, a, b) => {
-        tl.fromTo(sel, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, a);
-        tl.to(sel, { opacity: 0, y: -20, duration: 0.2, ease: "power2.in" }, b - 0.2);
+        tl.fromTo(sel, { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.7)" }, a);
+        tl.to(sel, { opacity: 0, y: -20, duration: 0.18, ease: "power2.in" }, b - 0.18);
       };
-      say("#hk-1", 0.5, C.another);
-      tl.fromTo("#hk-stamp", { opacity: 0, scale: 2.4, rotation: -14 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.28, ease: "power4.in" }, C.unknown - 0.15);
+      say("#hk-1", L[0][0] + 0.8, L[1][0]);
+      tl.fromTo("#hk-quote", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, L[1][0] + 0.6);
+      tl.to("#hk-quote", { opacity: 0, duration: 0.2 }, C.another - 0.2);
+      tl.fromTo("#hk-stamp", { opacity: 0, scale: 2.6, rotation: -16 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.24, ease: "power4.in" }, C.unknown - 0.1);
       tl.to("#hk-stamp", { opacity: 0, duration: 0.2 }, C.another - 0.2);
       say("#hk-2", C.another, C.refused);
-      say("#hk-3", C.refused, C.this);
-      tl.to("#hk-c", { opacity: 0.35, duration: 0.5 }, C.this);
-      tl.fromTo("#hk-title", { opacity: 0, scale: 1.08, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, C.this);
-      tl.to("#hk-title", { opacity: 0, filter: "blur(8px)", duration: 0.35, ease: "power2.in" }, DUR - 0.4);
+      say("#hk-3", C.refused, C.this - 0.1);
+      tl.to("#hk-dim", { opacity: 0.6, duration: 0.4 }, C.this - 0.1);
+      tl.fromTo("#hk-title", { opacity: 0, scale: 1.25, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, C.this);
+      tl.to(["#hk-title", "#hk-dim"], { opacity: 0, duration: 0.35, ease: "power2.in" }, DUR - 0.4);
       window.__timelines["hook"] = tl;
     })();
   </script>

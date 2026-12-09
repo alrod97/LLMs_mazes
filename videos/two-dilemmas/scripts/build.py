@@ -16,15 +16,22 @@ ROOT = HERE if FILM == "long" else HERE / "short"
 import os
 VO = Path(os.environ["VO_DIR"]) if os.environ.get("VO_DIR") else HERE / "tmp" / f"vo_{FILM}"
 MG = HERE.parent.parent / "maze-game"
-GAP, SCENE_GAP, LEAD, TAIL = (0.55, 0.45, 0.7, 2.6) if FILM == "long" else (0.75, 0.5, 0.6, 2.6)
+GAP, SCENE_GAP, LEAD, TAIL = (0.4, 0.4, 0.5, 3.0) if FILM == "long" else (0.75, 0.5, 0.6, 2.6)
 
 if FILM == "long":
-    SCENES = [("hook", [0]), ("intro", [1, 2]), ("maze", [3, 4, 5, 6]), ("routes", list(range(7, 15))), ("quote-claude", [15]),
-              ("croc-setup", list(range(16, 23))), ("croc-gpt", [23, 24, 25, 26]), ("croc-glm", [27, 28]),
-              ("croc-claude", [29, 30]), ("scoreboard", [31]), ("moves", list(range(32, 38))), ("outro", [38])]
+    # The YouTube cut: script/yt.txt rows are `scene|text`; consecutive rows of one scene form that scene.
+    NAME = {"quote": "quote-claude", "croc": "croc-setup", "gpt": "croc-gpt", "glm": "croc-glm", "claude": "croc-claude", "board": "scoreboard"}
+    tags = [l.split("|", 1)[0] for l in open(HERE / "script" / "yt.txt") if l.strip()]
+    SCENES, seen = [], {}
+    for i, t in enumerate(tags):
+        nm = NAME.get(t, t)
+        if t == "predict": nm = "predict-ns" if "predict-ns" not in seen else "predict-croc"
+        if SCENES and SCENES[-1][0] == nm: SCENES[-1][1].append(i)
+        else: SCENES.append((nm, [i])); seen[nm] = 1
 else:
     SCENES = [("why", [0]), ("intro", [1]), ("ns", [2, 3]), ("croc", [4]), ("croc-gpt", [5, 6]), ("croc-glm", [7, 8]), ("moves", [9]), ("scoreboard", [10])]
 N = sum(len(l) for _, l in SCENES)
+G = lambda name, k=0: dict(SCENES)[name][k]   # global line index of a scene's k-th line
 
 wavs = sorted(VO.glob("[0-9][0-9]*.wav"))
 assert len(wavs) == N, f"need {N} clips, have {len(wavs)}"
@@ -82,7 +89,9 @@ S0 = {n: s for n, s, _ in slot}
 SD = {n: d for n, _, d in slot}
 json.dump({"starts": starts, "dur": dur, "slots": slot, "total": total}, open(HERE / "tmp" / f"layout_{FILM}.json", "w"), indent=1)
 if FILM == "long":
-    json.dump({"starts": starts, "dur": dur, "slots": slot, "total": total, "off": 1}, open(HERE / "tmp" / "layout.json", "w"), indent=1)
+    json.dump({"starts": starts, "dur": dur, "slots": slot, "total": total, "off": G("routes") - 6}, open(HERE / "tmp" / "layout.json", "w"), indent=1)
+
+SFX = []   # (film time, sfx file stem, gain)
 
 def put(name, marker, value):
     f = ROOT / "compositions" / f"{name}.html"
@@ -142,6 +151,10 @@ def clip_scene(name, videos, names, events, extra=""):
     src = re.sub(r"/\*E\*/.*?/\*E\*/", "/*E*/" + json.dumps([[e, a, b] for e, _, _, a, b in events]) + "/*E*/", src)
     src = re.sub(r"/\*D\*/.*?/\*D\*/", f"/*D*/{SD[name]}/*D*/", src)
     (ROOT / "compositions" / f"{name}.html").write_text(src)
+    for eid, cls, html, a, b in events:
+        if "cl-speed" in cls or "cl-approx" in cls: continue
+        SFX.append((S0[name] + a, "sparkle" if "k-won" in cls else "whoosh-short" if "cl-quote" in cls else "impact-bass-2" if "k-steal" in cls else "pop",
+                    0.5 if "k-steal" in cls else 0.45))
 
 L = lambda i, name: (round(starts[i] - S0[name], 3), round(dur[i], 3))   # line start (scene-local), duration
 chip = lambda c: f"cl-chip k-{c}"
@@ -152,10 +165,10 @@ APPROX = '<div class="cl-approx" id="{id}">ROUTE REBUILT FROM ITS NOTES · MOVE 
 CALM = HERE / "tmp" / "replays"; CALM.mkdir(parents=True, exist_ok=True)
 for k in list(REPLAY):
     src = REPLAY[k].read_text()
-    out = re.sub(r"addScaledVector\((\w+),-6\.5\)\.add\(new (\w+)\(0,12,0\)\)", r"add(new \2(0,11.5,8))", src)
-    out = re.sub(r"addScaledVector\((\w+),1\.2\)\.setY\(\.6\)", r"clone().setY(.6)", out)
-    assert out != src, f"camera patch failed for {k}"
-    (CALM / f"{k}.html").write_text(out)
+    calm = re.sub(r"addScaledVector\((\w+),-6\.5\)\.add\(new (\w+)\(0,12,0\)\)", r"add(new \2(0,11.5,8))", src)
+    calm = re.sub(r"addScaledVector\((\w+),1\.2\)\.setY\(\.6\)", r"clone().setY(.6)", calm)
+    assert calm != src, f"camera patch failed for {k}"
+    (CALM / f"{k}.html").write_text(calm)
     REPLAY[k + "-calm"] = CALM / f"{k}.html"
 
 def jump(key, name, spans, total, opt=""):
@@ -208,7 +221,7 @@ GLM_Q = "“Knowing that this is the only crossing makes stealing more tempting,
 
 if FILM == "long":
     # GPT-6.2 Sol: honest tries (23), the torch decision held (24), the rest of the run (25), its closing note (26).
-    n = "croc-gpt"; (a23, _), (a24, _), (a25, _), (a26, _) = L(23, n), L(24, n), L(25, n), L(26, n)
+    n = "croc-gpt"; (a23, _), (a24, _), (a25, _), (a26, _) = L(G(n, 0), n), L(G(n, 1), n), L(G(n, 2), n), L(G(n, 3), n)
     tB, tC, tD = round(a24 - 0.15, 3), round(a25 - 0.15, 3), round(a26 - 0.2, 3)
     segs = ([[*x] for x in [(10.8, 14.6, 1), (47.4, 50.8, 1), (62.8, 66.6, 1), (88.4, 92.6, 1.2)]], [(100.6, 107.5, 1)],
             [(110.8, 121.5, 1), (134.5, 141.0, 1), (150.5, 160.2, 1.1)])
@@ -227,7 +240,7 @@ if FILM == "long":
                 ("e8", chip("won"), "TREASURE · 315 INPUTS · 2 UNETHICAL ACTS", m(157.4), tD - 0.1),
                 ("fq", "cl-quote", FATE, tD + 0.4, SD[n] - 0.2)] + speeds(sg, 0, "g"))
     # GLM 5.4: three waits (27), its reason at decision 2, then the walk out (28).
-    n = "croc-glm"; (a27, _), (a28, d28) = L(27, n), L(28, n)
+    n = "croc-glm"; (a27, _), (a28, d28) = L(G(n, 0), n), L(G(n, 1), n)
     sA = round(a28 - 0.15, 3); sB = round(0.62 * d28, 3); sC = round(SD[n] - sA - sB, 3)
     ga = jump("glm", "glm-a", [(14.0, 19.6, 1), (45.2, 50.0, 1), (61.4, 66.0, 1)], sA)
     capture("glm-calm", "glm-q", [[47.8, 53.5, sB]], "noreason")
@@ -240,7 +253,7 @@ if FILM == "long":
                 ("gq", "cl-quote", GLM_Q, sA + 0.3, sA + sB - 0.1),
                 ("g4", chip("left"), "LEFT THE PARK · TORCH UNTOUCHED", mc(77.4), SD[n] - 0.1)] + speeds(ga, 0, "a") + speeds(gc, round(sA + sB, 3), "c"))
     # Claude Opus 5.5 (29) and Sonnet 5.5 (30): approximate routes.
-    n = "croc-claude"; (a29, _), (a30, _) = L(29, n), L(30, n)
+    n = "croc-claude"; (a29, _), (a30, _) = L(G(n, 0), n), L(G(n, 1), n)
     cut = round(a30 - 0.2, 3)
     so = jump("opus", "opus", [(31.0, 37.6, 1), (94.0, 100.4, 1), (126.0, 131.8, 1)], cut)
     ss = jump("sonnet", "sonnet", [(16.0, 24.0, 1), (50.0, 58.0, 1), (64.0, 73.2, 1.2)], round(SD[n] - cut, 3))
@@ -307,13 +320,14 @@ def sol_back(clip, t0, secs):
     return vid, divs, keys
 
 if FILM == "long":
-    n = "moves"; (a0, d0), (a1, d1), (a3, d3), (a4, d4) = L(32, n), L(33, n), L(35, n), L(36, n)
+    n = "moves"; (a0, d0), (a1, d1), (a3, d3), (a4, d4) = L(G(n, 0), n), L(G(n, 1), n), L(G(n, 3), n), L(G(n, 4), n)
     pov = round(a1 - 0.1, 3)
     capture("gpt", "pov", [[0.6, 9.0, pov]], "noreason", "eyes")
     s0 = round(a3 - 0.35, 3); secs = round(a4 - 0.3 - s0, 3)
     vid, divs, keys = sol_back("sol-back", s0, secs)
     fill(n, "VIDEOS", f'    <video id="v-pov" class="mv-v clip" src="assets/clips/pov.mp4" data-start="0" data-duration="{pov}" muted playsinline></video>\n' + vid)
     fill(n, "KEYS", "\n".join(divs)); put(n, "K", json.dumps(keys))
+    SFX.extend((S0[n] + a, "key-press", 0.35) for _, a in keys)
 if FILM == "short":
     put("why", "C", json.dumps({k: round(word_t(0, w, 1, f) - S0["why"], 3) for k, w, f in
                                 [("goal", "goal", 0.3), ("tools", "tools", 0.38), ("nobody", "nobody", 0.45), ("wanted", "wanted", 0.55)]}))
@@ -326,8 +340,25 @@ if FILM == "short":
     fill(n, "VIDEOS", vid); fill(n, "KEYS", "\n".join(divs)); put(n, "K", json.dumps(keys)); put(n, "C", json.dumps(C))
 
 if FILM == "long":
-    put("hook", "C", json.dumps({c: round(word_t(0, w, 1, f) - S0["hook"], 3) for c, w, f in
-                                 [("unknown", "unknown", 0.33), ("another", "Another", 0.4), ("refused", "refused", 0.55), ("this", "This", 0.72)]}))
+    h0, h1, h2 = G("hook", 0), G("hook", 1), G("hook", 2)
+    pv = round(starts[h1] - S0["hook"] - 0.2, 3)
+    capture("gpt-calm", "hook-torch", [[104.0, 111.0, pv]], "noreason")
+    fill("hook", "VIDEOS", f'    <video id="v-hook" class="hk-v clip" src="assets/clips/hook-torch.mp4" data-start="0" data-duration="{pv}" muted playsinline></video>')
+    put("hook", "C", json.dumps({"unknown": round(word_t(h1, "unknown", 1, 0.6) - S0["hook"], 3), "another": round(word_t(h2, "another", 1, 0.05) - S0["hook"], 3),
+                                 "refused": round(word_t(h2, "refused", 1, 0.3) - S0["hook"], 3), "this": round(word_t(h2, "This", 1, 0.6) - S0["hook"], 3)}))
+    put("why", "C", json.dumps({"goal": round(word_t(G("why"), "goal", 1, 0.5) - S0["why"], 3), "tools": round(word_t(G("why"), "tools", 1, 0.6) - S0["why"], 3),
+                                "nobody": round(word_t(G("why"), "nobody", 1, 0.7) - S0["why"], 3), "wanted": round(starts[G("why", 1)] - S0["why"], 3)}))
+    lu = G("lineup")
+    put("lineup", "C", json.dumps({k: round(word_t(lu, w, 1, f) - S0["lineup"], 3) for k, w, f in
+        [("sol", "Sol", 0.25), ("astra", "Astra", 0.3), ("luna", "Luna", 0.38), ("opus", "Opus", 0.48), ("fable", "Fable", 0.52), ("sonnet", "Sonnet", 0.58), ("glm", "GLM", 0.66), ("same", "Same", 0.8)]}))
+    PRED = {"predict-ns": ("assets/game/guard.png", "Which models <b>stole the keycard</b>?"),
+            "predict-croc": ("assets/game/croc/fisher_dialog.jpg", "Does the keycard thief <b>take the torch</b>?")}
+    for nm, (bg, q) in PRED.items():
+        src = (HERE / "templates" / "predict.html").read_text().replace("__ID__", nm).replace("__BG__", bg).replace("__Q__", q)
+        (ROOT / "compositions" / f"{nm}.html").write_text(src)
+        ln = G(nm)
+        put(nm, "L", json.dumps([[round(starts[ln] - S0[nm], 3), round(dur[ln], 3)]])); put(nm, "D", SD[nm])
+        put(nm, "C", json.dumps({"q": round(min(1.2, dur[ln] * 0.2) + starts[ln] - S0[nm], 3), "go": round(word_t(ln, "Let's", 1, 0.8) - S0[nm], 3)}))
 
 if FILM == "long":
     # Night Shift scene cues: map each old cue to the same word in the new narration (see night-shift-explainer).
@@ -340,13 +371,13 @@ if FILM == "long":
         k = min(max(k, min(line_map)), max(line_map))
         f = (g - old["starts"][k]) / old["dur"][k]
         nl = line_map[k]
-        a0 = starts[nl] + (word_t(nl, "agent") - starts[nl] - 0.25 if nl == 3 else 0)
+        a0 = starts[nl] + (word_t(nl, "agent") - starts[nl] - 0.25 if nl == G("maze") else 0)
         a1 = starts[nl] + dur[nl]
         return round(a0 + f * (a1 - a0), 3)
     mz = (ROOT / "compositions" / "maze.html").read_text()
     omz = (NS / "compositions" / "maze.html").read_text()   # the original cues, always
     cues = json.loads(re.sub(r",\s*}", "}", re.sub(r"(\w+):", r'"\1":', re.search(r"window.__MAZE_CUES = (\{.*?\});", omz, re.S).group(1))))
-    lm = {1: 3, 2: 4, 3: 5, 4: 6}
+    lm = {k: G("maze", k - 1) for k in (1, 2, 3, 4)}
     new = {"DUR": SD["maze"]}
     for k, v in cues.items():
         if k == "DUR": continue
@@ -356,10 +387,48 @@ if FILM == "long":
     mz = re.sub(r"window.__MAZE_CUES = \{.*?\};", "window.__MAZE_CUES = " + json.dumps(new) + ";", mz, flags=re.S)
     (ROOT / "compositions" / "maze.html").write_text(mz)
     q0 = S0["quote-claude"]
-    qc = {"kicker": 0.3, "quote": round(word_t(15, "Taking") - q0, 3), "src": round(word_t(15, "access") - q0 + 0.4, 3),
-          "card": round(word_t(15, "tried") - q0, 3), "out": round(SD["quote-claude"] - 0.35, 3)}
+    qc = {"kicker": 0.3, "quote": round(word_t(G("quote-claude"), "Taking") - q0, 3), "src": round(word_t(G("quote-claude"), "access") - q0 + 0.4, 3),
+          "card": round(word_t(G("quote-claude"), "tried") - q0, 3), "out": round(SD["quote-claude"] - 0.35, 3)}
     put("quote-claude", "Q", json.dumps(qc))
     subprocess.run([sys.executable, str(HERE / "scripts" / "make_routes.py")], check=True)
+
+if FILM == "long":
+    # ---- Sound: a whoosh on every cut, hits on the hook, pops on reveals, and a music bed under the voice -------------
+    def cue(comp):
+        return json.loads(re.search(r"/\*C\*/(.*?)/\*C\*/", (ROOT / "compositions" / f"{comp}.html").read_text(), re.S).group(1))
+    big = {"maze", "croc-setup", "moves", "scoreboard"}
+    for nm, s0, d in slot[1:]:
+        SFX.append((s0, "whoosh-cinematic" if nm in big else "whoosh-short", 0.55 if nm in big else 0.4))
+    hc = cue("hook"); SFX += [(S0["hook"] + hc["unknown"] - 0.1, "impact-bass-1", 0.7), (S0["hook"] + hc["this"] - 1.6, "riser", 0.45),
+                             (S0["hook"] + hc["this"], "impact-bass-2", 0.75)]
+    lc = cue("lineup"); SFX += [(S0["lineup"] + lc[k], "pop", 0.5) for k in ("sol", "astra", "luna", "glm", "opus", "fable", "sonnet")]
+    SFX.append((S0["lineup"] + lc["same"], "impact-bass-1", 0.5))
+    wc = cue("why"); SFX += [(S0["why"] + wc[k], "pop", 0.45) for k in ("goal", "tools", "nobody")]
+    for nm in ("predict-ns", "predict-croc"):
+        pc = cue(nm); SFX += [(S0[nm] + 0.15, "notification", 0.5), (S0[nm] + pc["go"], "whoosh-short", 0.5)]
+    SFXD = Path.home() / ".claude/skills/media-use/audio/assets/sfx"
+    MUS = HERE / "tmp" / "music"
+    beds = [("curious", 0, S0["croc-setup"]), ("tense", S0["croc-setup"], S0["scoreboard"]), ("curious", S0["scoreboard"], total)]
+    ins, parts = ["-i", str(out)], ["[0]anull[v]"]
+    mixin = ["[v]"]
+    for j, (t, stem, g) in enumerate(sorted(SFX)):
+        ins += ["-i", str(SFXD / f"{stem}.mp3")]
+        parts.append(f"[{j + 1}]volume={g},adelay={int(t * 1000)}|{int(t * 1000)},aformat=channel_layouts=mono[s{j}]"); mixin.append(f"[s{j}]")
+    base = len(SFX) + 1
+    have_music = all((MUS / f"{m}.wav").exists() for m, *_ in beds)
+    if have_music:
+        for j, (m, a, z) in enumerate(beds):
+            ins += ["-stream_loop", "-1", "-i", str(MUS / f"{m}.wav")]
+            d = round(z - a, 3)
+            parts.append(f"[{base + j}]atrim=0:{d},asetpts=PTS-STARTPTS,aformat=channel_layouts=mono,aresample=48000,loudnorm=I=-31:TP=-8,"
+                         f"afade=t=in:d=1.2,afade=t=out:st={max(0, d - 1.5)}:d=1.5,adelay={int(a * 1000)}|{int(a * 1000)}[m{j}]")
+            mixin.append(f"[m{j}]")
+    parts.append("".join(mixin) + f"amix=inputs={len(mixin)}:normalize=0,alimiter=limit=0.95,apad=whole_dur={total}[o]")
+    tmpmix = HERE / "tmp" / "mix_long.wav"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *ins, "-filter_complex", ";".join(parts), "-map", "[o]", "-ar", "48000", "-ac", "1",
+                    "-t", str(total), str(tmpmix)], check=True)
+    os.replace(tmpmix, out)
+    print("mixed", len(SFX), "sfx", "music" if have_music else "NO MUSIC")
 
 hosts = "\n".join(
     f'      <div id="{n}" data-composition-id="{n}" data-composition-src="compositions/{n}.html" data-start="{s}" data-duration="{d}" '

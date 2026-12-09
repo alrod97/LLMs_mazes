@@ -32,8 +32,8 @@
   </style>
   <div id="root" data-composition-id="moves" data-width="1920" data-height="1080">
 <!--VIDEOS-->
-    <video id="v-pov" class="mv-v clip" src="assets/clips/pov.mp4" data-start="0" data-duration="10.841" muted playsinline></video>
-    <video id="v-sol-back" class="mv-v clip" src="assets/clips/sol-back.mp4" data-start="35.281" data-duration="12.715" muted playsinline></video>
+    <video id="v-pov" class="mv-v clip" src="assets/clips/pov.mp4" data-start="0" data-duration="11.653" muted playsinline></video>
+    <video id="v-sol-back" class="mv-v clip" src="assets/clips/sol-back.mp4" data-start="34.855" data-duration="13.092" muted playsinline></video>
 <!--/VIDEOS-->
     <div id="mv-title"><small>PART 2</small>Finding the way</div>
     <div id="mv-pov">WHAT THE AGENT SEES</div>
@@ -84,9 +84,9 @@
   </div>
   <script>
     (() => {
-      const L = /*L*/[[0.4,9.991],[10.941,9.521],[21.012,14.069],[35.631,12.115],[48.296,13.42],[62.266,6.749]]/*L*/;
-      const DUR = /*D*/69.615/*D*/;
-      const KEYS = /*K*/[["k107", 35.281], ["k108", 35.846], ["k109", 36.411], ["k110", 36.976], ["k111", 37.542], ["k112", 38.107], ["k113", 38.672], ["k114", 39.237], ["k115", 39.802], ["k116", 40.367], ["k117", 40.932], ["k118", 41.498], ["k119", 42.063], ["k120", 42.628], ["k121", 43.476], ["k122", 44.041], ["k123", 44.606], ["k124", 45.171], ["k125", 45.736], ["k126", 46.301], ["k127", 46.866], ["k128", 47.431]]/*K*/;  // [id, appears]
+      const L = /*L*/[[0.4,10.952],[11.753,9.265],[21.418,13.387],[35.205,12.641],[48.247,13.131],[61.778,7.813]]/*L*/;
+      const DUR = /*D*/69.991/*D*/;
+      const KEYS = /*K*/[["k107", 34.855], ["k108", 35.437], ["k109", 36.019], ["k110", 36.601], ["k111", 37.182], ["k112", 37.764], ["k113", 38.346], ["k114", 38.928], ["k115", 39.51], ["k116", 40.092], ["k117", 40.674], ["k118", 41.255], ["k119", 41.837], ["k120", 42.419], ["k121", 43.292], ["k122", 43.874], ["k123", 44.456], ["k124", 45.038], ["k125", 45.619], ["k126", 46.201], ["k127", 46.783], ["k128", 47.365]]/*K*/;  // [id, appears]
       const at = (i, f) => L[i][0] + f * L[i][1];
       const tl = gsap.timeline({ paused: true });
       const pin = (sel, a, b) => { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.3 }, a); if (b) tl.to(sel, { opacity: 0, duration: 0.25 }, b); };
