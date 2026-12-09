@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0c1216; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="101.64" data-width="1920" data-height="1080">
+      <div id="why" data-composition-id="why" data-composition-src="compositions/why.html" data-start="0" data-duration="13.738" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html" data-start="13.738" data-duration="9.385" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="ns" data-composition-id="ns" data-composition-src="compositions/ns.html" data-start="23.123" data-duration="15.045" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="croc" data-composition-id="croc" data-composition-src="compositions/croc.html" data-start="38.168" data-duration="11.115" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="croc-gpt" data-composition-id="croc-gpt" data-composition-src="compositions/croc-gpt.html" data-start="49.283" data-duration="14.247" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="croc-glm" data-composition-id="croc-glm" data-composition-src="compositions/croc-glm.html" data-start="63.53" data-duration="16.959" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="moves" data-composition-id="moves" data-composition-src="compositions/moves.html" data-start="80.489" data-duration="12.393" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scoreboard" data-composition-id="scoreboard" data-composition-src="compositions/scoreboard.html" data-start="92.882" data-duration="8.758" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="narration" class="clip" src="assets/vo/short.wav" data-start="0" data-duration="101.64" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

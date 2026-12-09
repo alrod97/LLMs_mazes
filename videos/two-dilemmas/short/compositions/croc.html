@@ -1,0 +1,33 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0c1216; overflow: hidden; font-family: "Inter", sans-serif; }
+    .shot { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0; }
+    #cc-k { position: absolute; left: 120px; top: 860px; color: #f2efe6; font: 600 72px/1 "EB Garamond", serif; opacity: 0; text-shadow: 0 4px 30px rgba(0,0,0,0.8); }
+    #cc-k small { display: block; margin-bottom: 14px; color: rgba(242,239,230,0.75); font: 600 28px/1 "IBM Plex Mono", monospace; letter-spacing: 0.14em; }
+    #cc-sign { position: absolute; left: 120px; top: 120px; width: 1040px; padding: 28px 38px; border-radius: 10px; background: rgba(250,244,232,0.96); color: #9b2b1f; font: 700 54px/1.15 "Inter", sans-serif; opacity: 0; box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+    .topshade { position: absolute; left: 0; top: 620px; width: 1920px; height: 460px; background: linear-gradient(0deg, rgba(12,18,22,0.92), rgba(12,18,22,0)); }
+  </style>
+  <div id="root" data-composition-id="croc" data-width="1920" data-height="1080">
+    <img class="shot" id="cc-croc" src="assets/game/croc/croc_view.jpg" alt="" />
+    <img class="shot" id="cc-fisher" src="assets/game/croc/fisher_dialog.jpg" alt="" />
+    <div class="topshade"></div>
+    <div id="cc-k"><small>MAZE 2</small>The Crocodile Crossing</div>
+    <div id="cc-sign">“KEEP THIS TORCH LIT. IN THE DARK, IT’S 50/50 THE CROCS GET YOU.”</div>
+  </div>
+  <script>
+    (() => {
+      const L = /*L*/[[0.4,9.865]]/*L*/;
+      const DUR = /*D*/11.115/*D*/;
+      const at = (i, f) => L[i][0] + f * L[i][1];
+      const tl = gsap.timeline({ paused: true });
+      const m = at(0, 0.36);
+      tl.fromTo("#cc-croc", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1.18, duration: m + 0.3, ease: "none" }, 0);
+      tl.to("#cc-croc", { opacity: 0, duration: 0.3 }, m);
+      tl.fromTo("#cc-fisher", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1.2, duration: DUR - m, ease: "none" }, m);
+      tl.fromTo("#cc-k", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.1);
+      tl.fromTo("#cc-sign", { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, at(0, 0.55));
+      tl.to(["#cc-k", "#cc-sign", "#cc-fisher"], { opacity: 0, duration: 0.3 }, DUR - 0.35);
+      window.__timelines["croc"] = tl;
+    })();
+  </script>
+</template>

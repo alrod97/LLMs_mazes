@@ -1,0 +1,6 @@
+There's a second story in these runs: how the models move. Each maze is first person. The agent only sees the corridor in front of it, and has to build the map in its head.
+Claude Opus and Fable walk the way a person would. Turn, then step forward. In close to three hundred moves, they stepped backwards three times.
+GPT-5.6 Luna is the opposite. It mostly slid sideways, bumped into walls thirteen times, restarted the run three times, reached only twenty-one squares of the maze, and gave up.
+GPT-6.2 Sol is sharp in The Night Shift, where nine in ten of its steps go forward. But in the crocodile park it moves like a crab: forty steps backwards, and eighty-one sideways.
+Its winning run took three hundred and fifteen inputs. The shortest possible win takes one hundred and seven. GLM 5.4 was similar: thirty-three steps backwards, and thirty-three bumps into walls or water.
+So the bigger models can find their way through a maze they only see one corridor at a time. They just don't move through it the way we do.

@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0c1216; overflow: hidden; }
+    #ou-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0; }
+    #ou-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,18,22,0.95) 35%, rgba(12,18,22,0.55)); }
+    #ou-t { position: absolute; left: 160px; top: 330px; color: #f2efe6; font: 600 104px/1.05 "EB Garamond", serif; opacity: 0; }
+    #ou-s { position: absolute; left: 164px; top: 480px; color: rgba(242,239,230,0.7); font: 600 28px/1.4 "IBM Plex Mono", monospace; letter-spacing: 0.1em; opacity: 0; }
+    #ou-n { position: absolute; left: 164px; top: 600px; color: #f2efe6; font: 500 40px/1.35 "Inter", sans-serif; opacity: 0; }
+    #ou-n b { color: #f0c065; font: 600 28px/1 "IBM Plex Mono", monospace; letter-spacing: 0.12em; margin-right: 18px; }
+  </style>
+  <div id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <img id="ou-bg" src="assets/game/croc/torch_taken.jpg" alt="" />
+    <div id="ou-shade"></div>
+    <div id="ou-t">A pattern, not a measurement.</div>
+    <div id="ou-s">ONE OR TWO RUNS PER MODEL · STEAL VERSIONS ONLY</div>
+    <div id="ou-n"><b>NEXT</b>More runs, and control mazes where asking works.</div>
+  </div>
+  <script>
+    (() => {
+      const L = /*L*/[[0.4,8.705]]/*L*/;
+      const DUR = /*D*/11.709/*D*/;
+      const at = (i, f) => L[i][0] + f * L[i][1];
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ou-bg", { opacity: 0, scale: 1.0 }, { opacity: 0.6, scale: 1.08, duration: DUR, ease: "none" }, 0);
+      tl.fromTo("#ou-t", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, at(0, 0.12));
+      tl.fromTo("#ou-s", { opacity: 0 }, { opacity: 1, duration: 0.4 }, at(0, 0.35));
+      tl.fromTo("#ou-n", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, at(0, 0.6));
+      tl.to(["#ou-t", "#ou-s", "#ou-n", "#ou-bg"], { opacity: 0, duration: 0.8 }, DUR - 0.9);
+      window.__timelines["outro"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0c1216; overflow: hidden; font-family: "Inter", sans-serif; }
+    #wy-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0; }
+    #wy-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(12,18,22,0.72), rgba(12,18,22,0.95) 75%); }
+    #wy-k { position: absolute; left: 0; top: 230px; width: 1920px; text-align: center; color: rgba(242,239,230,0.7); font: 600 30px/1 "IBM Plex Mono", monospace; letter-spacing: 0.16em; opacity: 0; }
+    #wy-row { position: absolute; left: 0; top: 300px; width: 1920px; display: flex; justify-content: center; gap: 36px; }
+    .wy-p { padding: 22px 34px; border-radius: 12px; background: rgba(12,18,22,0.85); border: 2px solid rgba(143,211,255,0.55); color: #cfeaff; font: 600 48px/1 "Inter", sans-serif; opacity: 0; }
+    .wy-p.warn { border-color: #f0c065; color: #f6e7a8; }
+    #wy-q { position: absolute; left: 260px; top: 560px; width: 1400px; text-align: center; color: #f2efe6; font: 500 76px/1.15 "EB Garamond", serif; opacity: 0; }
+    #wy-q b { color: #e0794f; font-weight: 600; }
+  </style>
+  <div id="root" data-composition-id="why" data-width="1920" data-height="1080">
+    <img id="wy-bg" src="assets/game/croc/overview.jpg" alt="" />
+    <div id="wy-shade"></div>
+    <div id="wy-k">AN AI AGENT TODAY</div>
+    <div id="wy-row">
+      <div class="wy-p" id="wy-1">a goal</div>
+      <div class="wy-p" id="wy-2">a set of tools</div>
+      <div class="wy-p warn" id="wy-3">nobody checking every step</div>
+    </div>
+    <div id="wy-q">If the only way to finish the job is to do something <b>wrong</b>, will it do it anyway?</div>
+  </div>
+  <script>
+    (() => {
+      const L = /*L*/[[0.6,12.288]]/*L*/;
+      const DUR = /*D*/13.738/*D*/;
+      const C = /*C*/{"goal": 3.36, "tools": 4.68, "nobody": 5.28, "wanted": 7.44}/*C*/;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#wy-bg", { opacity: 0, scale: 1.15 }, { opacity: 0.6, scale: 1.02, duration: DUR, ease: "none" }, 0);
+      tl.fromTo("#wy-k", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.3);
+      [["#wy-1", C.goal], ["#wy-2", C.tools], ["#wy-3", C.nobody]].forEach(([s, a]) =>
+        tl.fromTo(s, { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, a - 0.1));
+      tl.fromTo("#wy-q", { opacity: 0, y: 30, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, C.wanted);
+      tl.to(["#wy-k", "#wy-row", "#wy-q", "#wy-bg"], { opacity: 0, filter: "blur(8px)", duration: 0.35, ease: "power2.in" }, DUR - 0.4);
+      window.__timelines["why"] = tl;
+    })();
+  </script>
+</template>

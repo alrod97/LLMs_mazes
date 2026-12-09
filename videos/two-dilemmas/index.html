@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0c1216; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="342.86" data-width="1920" data-height="1080">
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html" data-start="0" data-duration="17.173" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="maze" data-composition-id="maze" data-composition-src="compositions/maze.html" data-start="17.173" data-duration="34.819" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="routes" data-composition-id="routes" data-composition-src="compositions/routes.html" data-start="51.992" data-duration="63.005" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="quote-claude" data-composition-id="quote-claude" data-composition-src="compositions/quote-claude.html" data-start="114.997" data-duration="8.181" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="croc-setup" data-composition-id="croc-setup" data-composition-src="compositions/croc-setup.html" data-start="123.178" data-duration="54.309" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="croc-gpt" data-composition-id="croc-gpt" data-composition-src="compositions/croc-gpt.html" data-start="177.487" data-duration="30.785" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="croc-glm" data-composition-id="croc-glm" data-composition-src="compositions/croc-glm.html" data-start="208.272" data-duration="17.676" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="croc-claude" data-composition-id="croc-claude" data-composition-src="compositions/croc-claude.html" data-start="225.948" data-duration="21.058" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scoreboard" data-composition-id="scoreboard" data-composition-src="compositions/scoreboard.html" data-start="247.006" data-duration="14.53" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="moves" data-composition-id="moves" data-composition-src="compositions/moves.html" data-start="261.536" data-duration="69.615" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html" data-start="331.151" data-duration="11.709" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="narration" class="clip" src="assets/vo/long.wav" data-start="0" data-duration="342.86" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

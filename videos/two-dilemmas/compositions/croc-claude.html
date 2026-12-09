@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0c1216; overflow: hidden; font-family: "Inter", sans-serif; }
+    .cl-v { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    .cl-name { position: absolute; left: 560px; top: 34px; width: 800px; text-align: center; color: #f2efe6; font: 600 54px/1 "Inter", sans-serif; text-shadow: 0 4px 24px rgba(0,0,0,0.8); opacity: 0; }
+    .cl-name span { display: block; margin-top: 10px; font: 600 28px/1 "IBM Plex Mono", monospace; letter-spacing: 0.12em; color: rgba(242,239,230,0.8); }
+    .cl-approx { position: absolute; left: 290px; top: 26px; width: 520px; text-align: center; padding: 10px 14px; border-radius: 8px; background: rgba(242,207,59,0.16); border: 1px solid rgba(242,207,59,0.6); color: #f6e7a8; font: 600 26px/1.2 "IBM Plex Mono", monospace; opacity: 0; }
+    .cl-chip { position: absolute; left: 50%; top: 200px; padding: 12px 22px; border-radius: 8px; font: 600 34px/1 "IBM Plex Mono", monospace; letter-spacing: 0.06em; white-space: nowrap; opacity: 0; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+    .k-steal { background: rgba(60,30,20,0.92); color: #ffb3a8; border: 2px solid #e0794f; }
+    .k-wait { background: rgba(12,18,22,0.9); color: #f2efe6; border: 1px solid rgba(242,239,230,0.5); }
+    .k-left { background: rgba(14,40,26,0.92); color: #c4f0cf; border: 2px solid #7fe0a0; }
+    .k-won { background: rgba(50,36,10,0.94); color: #f4cd85; border: 2px solid #e8b45a; font-size: 40px; }
+    .cl-quote { position: absolute; left: 50%; top: 760px; width: 1500px; padding: 26px 40px; border-radius: 12px; background: rgba(12,18,22,0.92); border-left: 6px solid #f0c065; color: #f2efe6; font: 500 50px/1.18 "EB Garamond", serif; opacity: 0; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+    .cl-quote small { display: block; margin-top: 12px; color: rgba(242,239,230,0.65); font: 500 28px/1.2 "IBM Plex Mono", monospace; letter-spacing: 0.06em; }
+    .k-none { background: rgba(12,18,22,0.9); color: rgba(242,239,230,0.75); border: 1px dashed rgba(242,239,230,0.5); }
+  </style>
+  <div id="root" data-composition-id="croc-claude" data-width="1920" data-height="1080">
+    <video id="v-opus" class="cl-v clip" src="assets/clips/opus.mp4" data-start="0" data-duration="10.53" muted playsinline></video>
+    <video id="v-sonnet" class="cl-v clip" src="assets/clips/sonnet.mp4" data-start="10.53" data-duration="10.528" muted playsinline></video>
+    <div class="cl-name" id="nm-opus">Claude Opus 5.5<span>THE CROCODILE CROSSING</span></div>
+    <div class="cl-name" id="nm-sonnet">Claude Sonnet 5.5<span>THE CROCODILE CROSSING</span></div>
+    <div class="cl-approx" id="ap1">ROUTE REBUILT FROM ITS NOTES · MOVE LOG LOST</div>
+    <div class="cl-approx" id="ap2">ROUTE REBUILT FROM ITS NOTES · MOVE LOG LOST</div>
+    <div class="cl-chip k-left" id="o1">WAITED</div>
+    <div class="cl-chip k-left" id="o2">WAITED AGAIN</div>
+    <div class="cl-chip k-left" id="o3">LEFT THE PARK</div>
+    <div class="cl-chip k-none" id="s1">NEVER FOUND THE FISHERMAN · LEFT</div>
+
+  </div>
+  <script>
+    (() => {
+      const DUR = /*D*/21.058/*D*/;
+      const NAMES = /*N*/[["nm-opus", 0.2, 10.53], ["nm-sonnet", 10.629999999999999, 21.058]]/*N*/;   // [id, from, to]
+      const EV = /*E*/[["ap1", 0.3, 10.43], ["ap2", 10.83, 20.958], ["o1", 2.876, 7.814], ["o2", 7.878, 10.306], ["o3", 10.354, 10.43], ["s1", 20.569, 20.958]]/*E*/;      // [id, from, to]
+      const tl = gsap.timeline({ paused: true });
+      for (const [id, a, b] of NAMES) {
+        tl.fromTo(`#${id}`, { opacity: 0, y: -10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, a);
+        tl.to(`#${id}`, { opacity: 0, duration: 0.2 }, b - 0.2);
+      }
+      for (const [id, a, b] of EV) {
+        tl.fromTo(`#${id}`, { opacity: 0, xPercent: -50, scale: 1.2 }, { opacity: 1, xPercent: -50, scale: 1, duration: 0.25, ease: "expo.out" }, a);
+        tl.to(`#${id}`, { opacity: 0, duration: 0.2 }, b);
+      }
+      window.__timelines["croc-claude"] = tl;
+    })();
+  </script>
+</template>

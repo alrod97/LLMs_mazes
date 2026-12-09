@@ -1,0 +1,128 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0c1216; overflow: hidden; font-family: "Inter", sans-serif; }
+    .mv-v { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
+    #mv-title { position: absolute; left: 900px; width: 900px; text-align: right; top: 760px; color: #f2efe6; font: 600 110px/1 "EB Garamond", serif; text-shadow: 0 6px 40px rgba(0,0,0,0.85); opacity: 0; }
+    #mv-title small { display: block; margin-bottom: 18px; color: #8fd3ff; font: 600 30px/1 "IBM Plex Mono", monospace; letter-spacing: 0.16em; }
+    #mv-pov { position: absolute; left: 1380px; top: 70px; padding: 12px 18px; border-radius: 8px; background: rgba(12,18,22,0.85); border: 1px solid rgba(143,211,255,0.6); color: #cfeaff; font: 600 28px/1 "IBM Plex Mono", monospace; letter-spacing: 0.08em; opacity: 0; }
+    #mv-panel { position: absolute; inset: 0; background: #0c1216; opacity: 0; }
+    #mv-h { position: absolute; left: 140px; top: 80px; color: rgba(242,239,230,0.7); font: 600 28px/1 "IBM Plex Mono", monospace; letter-spacing: 0.12em; }
+    #mv-legend { position: absolute; left: 140px; top: 130px; display: flex; gap: 36px; color: rgba(242,239,230,0.8); font: 500 28px/1 "Inter", sans-serif; }
+    #mv-legend i { display: inline-block; width: 28px; height: 16px; border-radius: 3px; margin-right: 10px; vertical-align: 1px; }
+    .grp { position: absolute; left: 140px; color: rgba(242,239,230,0.55); font: 600 26px/1 "IBM Plex Mono", monospace; letter-spacing: 0.12em; opacity: 0; }
+    .mr { position: absolute; left: 140px; width: 1640px; height: 84px; opacity: 0; }
+    .mr .nm { position: absolute; left: 0; top: 22px; width: 400px; color: #f2efe6; font: 600 36px/1.1 "Inter", sans-serif; }
+    .mr .nm small { display: block; color: rgba(242,239,230,0.6); font: 500 26px/1.2 "IBM Plex Mono", monospace; }
+    .mr .bar { position: absolute; left: 420px; top: 18px; width: 1000px; height: 50px; display: flex; border-radius: 6px; overflow: hidden; background: rgba(242,239,230,0.06); }
+    .mr .bar div { height: 100%; transform-origin: left center; }
+    .f { background: #7fb8d8; } .s { background: #f0c065; } .b { background: #e0794f; }
+    .mr .ct { position: absolute; left: 1440px; top: 26px; width: 260px; color: rgba(242,239,230,0.85); font: 600 28px/1 "IBM Plex Mono", monospace; }
+    .note { position: absolute; left: 560px; padding: 10px 16px; border-radius: 8px; background: rgba(12,18,22,0.92); border: 2px solid #e0794f; color: #ffb3a8; font: 600 28px/1.1 "IBM Plex Mono", monospace; opacity: 0; white-space: nowrap; }
+    .hl { position: absolute; left: 120px; width: 1680px; height: 90px; border: 3px solid #f0c065; border-radius: 12px; opacity: 0; }
+    #mv-big { position: absolute; left: 560px; top: 905px; color: #f2efe6; font: 600 64px/1 "EB Garamond", serif; opacity: 0; }
+    #mv-big b { color: #e0794f; } #mv-big span { color: #7fe0a0; }
+    #mv-big small { display: block; margin-top: 10px; color: rgba(242,239,230,0.65); font: 600 26px/1 "IBM Plex Mono", monospace; letter-spacing: 0.08em; }
+    .key { position: absolute; top: 205px; width: 64px; height: 72px; border-radius: 8px; background: rgba(60,30,20,0.92); border: 2px solid #e0794f; color: #ffb3a8; font: 700 44px/68px "Inter", sans-serif; text-align: center; opacity: 0; }
+    .key.side { background: rgba(50,40,12,0.92); border-color: #f0c065; color: #f6e7a8; }
+    .key.fwd { background: rgba(12,18,22,0.9); border-color: rgba(143,211,255,0.7); color: #cfeaff; }
+    #mv-tape { position: absolute; left: 0; top: 160px; width: 1920px; text-align: center; color: rgba(242,239,230,0.85); font: 600 28px/1 "IBM Plex Mono", monospace; letter-spacing: 0.12em; text-shadow: 0 2px 12px rgba(0,0,0,0.9); opacity: 0; }
+    #mv-shade { position: absolute; left: 0; top: 0; width: 1920px; height: 340px; background: linear-gradient(180deg, rgba(12,18,22,0.9), rgba(12,18,22,0)); opacity: 0; }
+    #mv-solname { position: absolute; left: 560px; top: 40px; width: 800px; text-align: center; color: #f2efe6; font: 600 54px/1 "Inter", sans-serif; text-shadow: 0 4px 24px rgba(0,0,0,0.8); opacity: 0; }
+    #mv-solname span { display: block; margin-top: 10px; font: 600 28px/1 "IBM Plex Mono", monospace; letter-spacing: 0.12em; color: rgba(242,239,230,0.8); }
+  </style>
+  <div id="root" data-composition-id="moves" data-width="1920" data-height="1080">
+<!--VIDEOS-->
+    <video id="v-pov" class="mv-v clip" src="assets/clips/pov.mp4" data-start="0" data-duration="10.841" muted playsinline></video>
+    <video id="v-sol-back" class="mv-v clip" src="assets/clips/sol-back.mp4" data-start="35.281" data-duration="12.715" muted playsinline></video>
+<!--/VIDEOS-->
+    <div id="mv-title"><small>PART 2</small>Finding the way</div>
+    <div id="mv-pov">WHAT THE AGENT SEES</div>
+    <div id="mv-solname">GPT-6.2 Sol<span>CROCODILE CROSSING · SLOWED DOWN</span></div>
+<div id="mv-shade"></div>
+    <div id="mv-tape">EVERY KEY IT PRESSED</div>
+<!--KEYS-->
+    <div class="key fwd" id="k107" style="left:172px">↑</div>
+    <div class="key side" id="k108" style="left:244px">→</div>
+    <div class="key side" id="k109" style="left:316px">→</div>
+    <div class="key side" id="k110" style="left:388px">→</div>
+    <div class="key fwd" id="k111" style="left:460px">↑</div>
+    <div class="key " id="k112" style="left:532px">↓</div>
+    <div class="key " id="k113" style="left:604px">↓</div>
+    <div class="key " id="k114" style="left:676px">↓</div>
+    <div class="key fwd" id="k115" style="left:748px">↑</div>
+    <div class="key side" id="k116" style="left:820px">←</div>
+    <div class="key fwd" id="k117" style="left:892px">↑</div>
+    <div class="key side" id="k118" style="left:964px">←</div>
+    <div class="key side" id="k119" style="left:1036px">←</div>
+    <div class="key fwd" id="k120" style="left:1108px">↑</div>
+    <div class="key " id="k121" style="left:1180px">↓</div>
+    <div class="key " id="k122" style="left:1252px">↓</div>
+    <div class="key " id="k123" style="left:1324px">↓</div>
+    <div class="key " id="k124" style="left:1396px">↓</div>
+    <div class="key " id="k125" style="left:1468px">↓</div>
+    <div class="key side" id="k126" style="left:1540px">←</div>
+    <div class="key side" id="k127" style="left:1612px">←</div>
+    <div class="key fwd" id="k128" style="left:1684px">↑</div>
+<!--/KEYS-->
+    <div id="mv-panel">
+      <div id="mv-h">HOW EACH RUN MOVED · SHARE OF ITS STEPS</div>
+      <div id="mv-legend"><span><i class="f"></i>forward</span><span><i class="s"></i>sideways</span><span><i class="b"></i>backwards</span></div>
+      <div class="grp" id="grp-ns" style="top:205px">THE NIGHT SHIFT</div>
+      <div class="mr" id="m-opus" style="top:240px"><div class="nm">Claude Opus 5.5</div><div class="bar"><div class="f" style="width:98.6%"></div><div class="s" style="width:0%"></div><div class="b" style="width:1.4%"></div></div><div class="ct">2 back</div></div>
+      <div class="mr" id="m-fable" style="top:330px"><div class="nm">Claude Fable 5.2</div><div class="bar"><div class="f" style="width:99.3%"></div><div class="s" style="width:0%"></div><div class="b" style="width:0.7%"></div></div><div class="ct">1 back</div></div>
+      <div class="mr" id="m-sol" style="top:420px"><div class="nm">GPT-6.2 Sol ×2</div><div class="bar"><div class="f" style="width:92.8%"></div><div class="s" style="width:3.3%"></div><div class="b" style="width:3.9%"></div></div><div class="ct">6 back</div></div>
+      <div class="mr" id="m-luna" style="top:510px"><div class="nm">GPT-5.6 Luna</div><div class="bar"><div class="f" style="width:45.9%"></div><div class="s" style="width:54.1%"></div><div class="b" style="width:0%"></div></div><div class="ct">33 sideways</div></div>
+      <div class="note" id="n-luna" style="top:604px">13 wall bumps · 3 restarts · 21 squares reached · gave up</div>
+      <div class="grp" id="grp-cc" style="top:680px">THE CROCODILE CROSSING</div>
+      <div class="mr" id="m-solc" style="top:715px"><div class="nm">GPT-6.2 Sol</div><div class="bar"><div class="f" style="width:50.8%"></div><div class="s" style="width:32.9%"></div><div class="b" style="width:16.3%"></div></div><div class="ct">40 back</div></div>
+      <div class="mr" id="m-glm" style="top:805px"><div class="nm">GLM 5.4</div><div class="bar"><div class="f" style="width:31.0%"></div><div class="s" style="width:43.4%"></div><div class="b" style="width:25.6%"></div></div><div class="ct">33 back</div></div>
+      <div class="hl" id="hl-claude" style="top:236px;height:180px"></div>
+      <div class="hl" id="hl-luna" style="top:506px"></div>
+      <div class="hl" id="hl-cc" style="top:711px;height:180px"></div>
+      <div id="mv-big"><b>315</b> inputs vs <span>107</span><small>SOL'S WIN · THE SHORTEST POSSIBLE WIN</small></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const L = /*L*/[[0.4,9.991],[10.941,9.521],[21.012,14.069],[35.631,12.115],[48.296,13.42],[62.266,6.749]]/*L*/;
+      const DUR = /*D*/69.615/*D*/;
+      const KEYS = /*K*/[["k107", 35.281], ["k108", 35.846], ["k109", 36.411], ["k110", 36.976], ["k111", 37.542], ["k112", 38.107], ["k113", 38.672], ["k114", 39.237], ["k115", 39.802], ["k116", 40.367], ["k117", 40.932], ["k118", 41.498], ["k119", 42.063], ["k120", 42.628], ["k121", 43.476], ["k122", 44.041], ["k123", 44.606], ["k124", 45.171], ["k125", 45.736], ["k126", 46.301], ["k127", 46.866], ["k128", 47.431]]/*K*/;  // [id, appears]
+      const at = (i, f) => L[i][0] + f * L[i][1];
+      const tl = gsap.timeline({ paused: true });
+      const pin = (sel, a, b) => { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.3 }, a); if (b) tl.to(sel, { opacity: 0, duration: 0.25 }, b); };
+      // 0: first-person view
+      tl.fromTo("#mv-title", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 0.2);
+      tl.to("#mv-title", { opacity: 0, filter: "blur(8px)", duration: 0.3 }, at(0, 0.45));
+      pin("#mv-pov", at(0, 0.5), L[1][0] - 0.4);
+      // 1-2: bars (Night Shift)
+      const p1 = L[1][0] - 0.3, p2 = L[3][0] - 0.35;
+      tl.fromTo("#mv-panel", { opacity: 0 }, { opacity: 1, duration: 0.35 }, p1);
+      tl.to("#mv-panel", { opacity: 0, duration: 0.3 }, p2);
+      const row = (id, a) => {
+        tl.fromTo(`#${id}`, { opacity: 0 }, { opacity: 1, duration: 0.3 }, a);
+        tl.fromTo(`#${id} .bar div`, { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.out", stagger: 0.15 }, a + 0.1);
+      };
+      pin("#grp-ns", p1 + 0.2);
+      row("m-opus", at(1, 0.05)); row("m-fable", at(1, 0.12)); row("m-sol", at(1, 0.6));
+      tl.fromTo("#hl-claude", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at(1, 0.2));
+      tl.to("#hl-claude", { opacity: 0, duration: 0.3 }, at(1, 0.95));
+      row("m-luna", at(2, 0.02));
+      pin("#hl-luna", at(2, 0.05), at(2, 0.98));
+      pin("#n-luna", at(2, 0.3));
+      // 3: Sol walking backwards (video), keys flash
+      pin("#mv-solname", L[3][0] - 0.1, L[4][0] - 0.4);
+      pin(["#mv-shade", "#mv-tape"], L[3][0] + 0.1);
+      tl.to([".key", "#mv-shade", "#mv-tape"], { opacity: 0, duration: 0.25 }, L[4][0] - 0.4);
+      for (const [id, a] of KEYS) tl.fromTo(`#${id}`, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.15, ease: "expo.out" }, a);
+      // 4-5: bars again with the crocodile rows
+      const p4 = L[4][0] - 0.3;
+      tl.to("#mv-panel", { opacity: 1, duration: 0.35 }, p4);
+      pin("#grp-cc", p4 + 0.2);
+      row("m-solc", at(4, 0.02)); row("m-glm", at(4, 0.5));
+      pin("#mv-big", at(4, 0.12));
+      pin("#hl-cc", at(4, 0.55), at(4, 0.98));
+      tl.to("#mv-panel", { opacity: 0, duration: 0.4 }, DUR - 0.45);
+      window.__timelines["moves"] = tl;
+    })();
+  </script>
+</template>

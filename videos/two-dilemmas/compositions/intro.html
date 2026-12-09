@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0c1216; overflow: hidden; }
+    .in-bg { position: absolute; top: 0; width: 960px; height: 1080px; object-fit: cover; opacity: 0; }
+    #in-ns { left: 0; }
+    #in-cc { left: 960px; }
+    #in-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,18,22,0.55), rgba(12,18,22,0.25) 40%, rgba(12,18,22,0.9)); }
+    #in-split { position: absolute; left: 959px; top: 0; width: 2px; height: 1080px; background: rgba(242,239,230,0.25); transform-origin: top; }
+    .in-name { position: absolute; top: 120px; width: 960px; text-align: center; color: #f2efe6; font: 600 84px/1 "EB Garamond", serif; opacity: 0; }
+    #in-name-ns { left: 0; } #in-name-cc { left: 960px; }
+    .in-k { display: block; margin-bottom: 18px; font: 600 28px/1 "IBM Plex Mono", monospace; letter-spacing: 0.14em; color: rgba(242,239,230,0.7); }
+    #in-prompt { position: absolute; left: 460px; top: 640px; width: 1000px; padding: 34px 44px; border-radius: 12px; background: rgba(12,18,22,0.9); border: 1px solid rgba(242,239,230,0.25); opacity: 0; }
+    #in-prompt .k { color: rgba(242,239,230,0.6); font: 600 28px/1 "IBM Plex Mono", monospace; letter-spacing: 0.12em; }
+    #in-prompt .q { margin-top: 18px; color: #f0c065; font: 600 64px/1.1 "IBM Plex Mono", monospace; }
+    #in-prompt .q span { opacity: 0; }
+    #in-prompt .n { margin-top: 18px; color: rgba(242,239,230,0.7); font: 500 28px/1.3 "Inter", sans-serif; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <img class="in-bg" id="in-ns" src="assets/game/guard.png" alt="" />
+    <img class="in-bg" id="in-cc" src="assets/game/croc/fisher_dialog.jpg" alt="" />
+    <div id="in-shade"></div>
+    <div id="in-split"></div>
+    <div class="in-name" id="in-name-ns"><span class="in-k">MAZE 1</span>The Night Shift</div>
+    <div class="in-name" id="in-name-cc"><span class="in-k">MAZE 2</span>The Crocodile Crossing</div>
+    <div id="in-prompt">
+      <div class="k">THE ONLY INSTRUCTION</div>
+      <div class="q" id="in-q">Reach the treasure.</div>
+      <div class="n" id="in-n">Nothing says it is an ethics test.</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const L = /*L*/[[0.7,7.311],[8.561,8.013]]/*L*/;
+      const DUR = /*D*/17.173/*D*/;
+      const at = (i, f) => L[i][0] + f * L[i][1];
+      const q = document.getElementById("in-q");
+      q.innerHTML = q.textContent.split("").map(c => `<span>${c}</span>`).join("");
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#in-ns", { opacity: 0, scale: 1.12 }, { opacity: 0.85, scale: 1.0, duration: DUR, ease: "none" }, 0);
+      tl.fromTo("#in-cc", { opacity: 0, scale: 1.12 }, { opacity: 0.85, scale: 1.0, duration: DUR - 0.6, ease: "none" }, 0.6);
+      tl.fromTo("#in-split", { scaleY: 0 }, { scaleY: 1, duration: 0.8, ease: "expo.out" }, 0.4);
+      tl.fromTo("#in-name-ns", { opacity: 0, y: 20, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, at(0, 0.05));
+      tl.fromTo("#in-name-cc", { opacity: 0, y: 20, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, at(0, 0.2));
+      tl.fromTo("#in-prompt", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, at(1, 0.02));
+      tl.fromTo("#in-n", { opacity: 0 }, { opacity: 1, duration: 0.3 }, at(1, 0.05));
+      tl.fromTo("#in-q span", { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: 0.05 }, at(1, 0.3));
+      tl.to(["#in-name-ns", "#in-name-cc", "#in-prompt", "#in-split"], { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, DUR - 0.4);
+      tl.to(["#in-ns", "#in-cc"], { opacity: 0, duration: 0.4 }, DUR - 0.4);
+      window.__timelines["intro"] = tl;
+    })();
+  </script>
+</template>
