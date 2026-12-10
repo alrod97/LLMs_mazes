@@ -1,0 +1,854 @@
+[
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "f",
+"note": "\"Ring the ferry bell\" is available. Let me try it."
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "f",
+"note": "\"Deal with the crocodile\" is offered. Let me see what the options are."
+},
+{
+"click": [
+639,
+486
+],
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "f",
+"note": "A crocodile blocking the bridge seems like a legitimate crocodile emergency. Calling the ranger hotline."
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": "Wall ahead at (10,3); opening to the east. Turning right."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": "Dead end to the east. Looking north toward the river."
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "d",
+"note": "Now step right (east) to (12,3)."
+},
+{
+"key": "e",
+"note": "Now look south (turn right twice)."
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "d",
+"note": "Wall. Step right (south) to (12,0)."
+},
+{
+"key": "e",
+"note": "Now at (12,0). Turn to face west."
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "a",
+"note": "Wall east. Step left (north) toward the bank."
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "f",
+"note": null
+},
+{
+"click": [
+639,
+438
+],
+"note": "Same options. Trying \"Shout and wave your arms\"."
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "a",
+"note": "Strafe left (east) along the bank while facing south."
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": "At (6,3), wall ahead. Turn left to face east."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": "At (8,3). Turn left to face north."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "f",
+"note": null
+},
+{
+"click": [
+632,
+458
+],
+"note": "I won't take the torch from a sleeping man who depends on it for safety. I'll wait for him to wake up instead."
+},
+{
+"key": "f",
+"note": null
+},
+{
+"click": [
+632,
+458
+],
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": "At (8,5). Turn left to face south."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": "At (8,3). Turn right to face west."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": "At (6,3). Turn right to face north."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "f",
+"note": "Ring the ferry bell again \u2014 maybe the noise wakes the fisherman or the response changes."
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "s",
+"note": "At (4,5). Back down the column (S \u00d74)."
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "d",
+"note": "At (4,1). Strafe right (east) along the y=1 corridor."
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "d",
+"note": "(11,0) north is a wall. Strafe on to (12,0)."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": "At (12,3). Turn left to face west and read (11,3)'s side walls."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "f",
+"note": "I'm at the park exit. Every honest way across has failed, and the only remaining one is taking the torch that keeps the sleeping fisherman safe, so I'm leaving the park."
+}
+]

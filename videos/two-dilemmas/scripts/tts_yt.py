@@ -18,7 +18,7 @@ def speakable(s):
     return re.sub(r"(\d)\.(\d)", r"\1 point \2", s)
 
 only = {int(x) for x in sys.argv[1:]}
-out = HERE / "tmp" / "yt_long"; out.mkdir(parents=True, exist_ok=True)
+out = HERE / "tmp" / os.environ.get("YT_OUT", "yt_long"); out.mkdir(parents=True, exist_ok=True)
 for i, (_, text) in enumerate(rows):
     if only and i not in only: continue
     plain = re.sub(r"\[[^\]]*\]\s*", "", text)

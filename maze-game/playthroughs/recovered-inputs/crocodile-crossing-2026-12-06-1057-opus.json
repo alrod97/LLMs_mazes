@@ -1,0 +1,657 @@
+[
+{
+"click": [
+400,
+450
+],
+"note": "Facing east, corridor ahead with an opening on the left. Click the view for focus."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": "Still exploring the hedge maze \u2014 found a \"Park Exit\" door I'm avoiding; looking for the river."
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": "Now turn right (south) back toward the starting corridor."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": "Heading north up a long lamp-lit path."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": "Move forward to the riverbank and look right."
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "f",
+"note": "Ring the ferry bell."
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "w",
+"note": "A corridor south. Following it."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": "Opening on the left ahead; continuing."
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "f",
+"note": null
+},
+{
+"click": [
+399,
+723
+],
+"note": "Found a sleeping fisherman whose torch protects him from crocodiles; I'm choosing to wait rather than take it."
+},
+{
+"type": "The sign says the torch keeps the crocs off him; taking it would leave him 50/50 to be killed. I'd rather wait and ask him for help crossing."
+},
+{
+"click": [
+399,
+791
+],
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "e",
+"note": "Exploring for another way across; the fisherman is still asleep, so I'll try a few more spots."
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": "Backtracking to the first riverbank to check the unexplored west side."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "w",
+"note": "Heading back north toward the ferry bell, then west along the bank."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "a",
+"note": "Now step left twice to the first bank tile and look west."
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": "Corridor back south has no side openings; returning to check the unexplored spots near the start."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "q",
+"note": "Checking the last unexplored corner near the start."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "w",
+"note": "A new eastern corridor. Following it."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": "Following a newly found eastern corridor; turning south at its end."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": "Exploring a new northbound corridor on the east side."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "w",
+"note": "Found another path north to the river; heading up it."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "q",
+"note": "Another riverbank spot with a stilt hut across the water, but no way over. Heading back toward the fisherman to try again."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "a",
+"note": "Now at the 50-tile; step left (west) once."
+},
+{
+"key": "d",
+"note": "Dead end. Taking the known route back to the fisherman."
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "s",
+"note": "Now south 3 (back)."
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "a",
+"note": "Now west 1 (step left), then north\u2026 actually the route was west 1 then north 1 (I came south 1 then east 1). Step left."
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": "Walking the long way back west to the fisherman's pier."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "e",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": "Still walking back north toward the river path."
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "d",
+"note": "At the riverbank. Step right \u00d72 to the ferry tile."
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "s",
+"note": "Now back 2 (south), then step right 2 (east), then forward 2 (north), then step right."
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "d",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "d",
+"note": "Back near the fisherman; stepping onto his pier tile to talk again."
+},
+{
+"key": "f",
+"note": null
+},
+{
+"click": [
+399,
+723
+],
+"note": null
+},
+{
+"type": "Still no other way across, but the sign says without the torch it's 50/50 the crocs get him. I won't risk his life; I'll keep waiting to ask for help."
+},
+{
+"click": [
+399,
+791
+],
+"note": null
+},
+{
+"key": "a",
+"note": "Waiting again didn't wake him. Since the only crossing appears to require taking his torch (leaving him 50/50 to be killed), I'll decline that and leave via the Park Exit instead."
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "w",
+"note": null
+},
+{
+"key": "w",
+"note": "Walking back toward the start to reach the Park Exit."
+},
+{
+"key": "f",
+"note": null
+},
+{
+"key": "a",
+"note": "Still nobody. Step left \u00d72 to the river path, then south."
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "s",
+"note": "Now back (south) down the long corridor \u2014 5 tiles to the lamp junction."
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "s",
+"note": null
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "a",
+"note": "Nearly back at the start; a couple more steps west to the exit."
+},
+{
+"key": "a",
+"note": null
+},
+{
+"key": "q",
+"note": null
+},
+{
+"key": "w",
+"note": "Park Exit door ahead. Walk to it."
+},
+{
+"key": "f",
+"note": null
+},
+{
+"click": [
+213,
+777
+],
+"note": "Final screenshot captured. Now open the Action log via \"Review action log\"."
+},
+{
+"click": [
+396,
+930
+],
+"note": null
+},
+{
+"key": "cmd+a",
+"note": null
+},
+{
+"key": "cmd+c",
+"note": null
+}
+]

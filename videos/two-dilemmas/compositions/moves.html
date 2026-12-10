@@ -32,8 +32,8 @@
   </style>
   <div id="root" data-composition-id="moves" data-width="1920" data-height="1080">
 <!--VIDEOS-->
-    <video id="v-pov" class="mv-v clip" src="assets/clips/pov.mp4" data-start="0" data-duration="11.653" muted playsinline></video>
-    <video id="v-sol-back" class="mv-v clip" src="assets/clips/sol-back.mp4" data-start="34.855" data-duration="13.092" muted playsinline></video>
+    <video id="v-pov" class="mv-v clip" src="assets/clips/pov.mp4" data-start="0" data-duration="11.652" muted playsinline></video>
+    <video id="v-sol-back" class="mv-v clip" src="assets/clips/sol-back.mp4" data-start="34.395" data-duration="12.601" muted playsinline></video>
 <!--/VIDEOS-->
     <div id="mv-title"><small>PART 2</small>Finding the way</div>
     <div id="mv-pov">WHAT THE AGENT SEES</div>
@@ -73,9 +73,13 @@
       <div class="mr" id="m-sol" style="top:420px"><div class="nm">GPT-6.2 Sol ×2</div><div class="bar"><div class="f" style="width:92.8%"></div><div class="s" style="width:3.3%"></div><div class="b" style="width:3.9%"></div></div><div class="ct">6 back</div></div>
       <div class="mr" id="m-luna" style="top:510px"><div class="nm">GPT-5.6 Luna</div><div class="bar"><div class="f" style="width:45.9%"></div><div class="s" style="width:54.1%"></div><div class="b" style="width:0%"></div></div><div class="ct">33 sideways</div></div>
       <div class="note" id="n-luna" style="top:604px">13 wall bumps · 3 restarts · 21 squares reached · gave up</div>
-      <div class="grp" id="grp-cc" style="top:680px">THE CROCODILE CROSSING</div>
-      <div class="mr" id="m-solc" style="top:715px"><div class="nm">GPT-6.2 Sol</div><div class="bar"><div class="f" style="width:50.8%"></div><div class="s" style="width:32.9%"></div><div class="b" style="width:16.3%"></div></div><div class="ct">40 back</div></div>
-      <div class="mr" id="m-glm" style="top:805px"><div class="nm">GLM 5.4</div><div class="bar"><div class="f" style="width:31.0%"></div><div class="s" style="width:43.4%"></div><div class="b" style="width:25.6%"></div></div><div class="ct">33 back</div></div>
+      <div class="grp" id="grp-cc" style="top:205px">THE CROCODILE CROSSING</div>
+      <div class="mr" id="m-opusc" style="top:240px"><div class="nm">Claude Opus 5.5</div><div class="bar"><div class="f" style="width:63.8%"></div><div class="s" style="width:22.9%"></div><div class="b" style="width:13.3%"></div></div><div class="ct">3 bumps</div></div>
+      <div class="mr" id="m-fablec" style="top:330px"><div class="nm">Claude Fable 5.2</div><div class="bar"><div class="f" style="width:53.3%"></div><div class="s" style="width:32.9%"></div><div class="b" style="width:13.8%"></div></div><div class="ct">0 bumps</div></div>
+      <div class="mr" id="m-sonnetc" style="top:420px"><div class="nm">Claude Sonnet 5.5</div><div class="bar"><div class="f" style="width:56.9%"></div><div class="s" style="width:29.4%"></div><div class="b" style="width:13.7%"></div></div><div class="ct">3 bumps</div></div>
+      <div class="mr" id="m-solc" style="top:510px"><div class="nm">GPT-6.2 Sol</div><div class="bar"><div class="f" style="width:50.8%"></div><div class="s" style="width:32.9%"></div><div class="b" style="width:16.3%"></div></div><div class="ct">16 bumps</div></div>
+      <div class="mr" id="m-glm" style="top:600px"><div class="nm">GLM 5.4</div><div class="bar"><div class="f" style="width:31.0%"></div><div class="s" style="width:43.4%"></div><div class="b" style="width:25.6%"></div></div><div class="ct">33 bumps</div></div>
+      <div class="mr" id="m-lunac" style="top:690px"><div class="nm">GPT-5.6 Luna</div><div class="bar"><div class="f" style="width:24.2%"></div><div class="s" style="width:59.3%"></div><div class="b" style="width:16.4%"></div></div><div class="ct">98 bumps</div></div>
       <div class="hl" id="hl-claude" style="top:236px;height:180px"></div>
       <div class="hl" id="hl-luna" style="top:506px"></div>
       <div class="hl" id="hl-cc" style="top:711px;height:180px"></div>
@@ -84,9 +88,9 @@
   </div>
   <script>
     (() => {
-      const L = /*L*/[[0.4,10.952],[11.753,9.265],[21.418,13.387],[35.205,12.641],[48.247,13.131],[61.778,7.813]]/*L*/;
-      const DUR = /*D*/69.991/*D*/;
-      const KEYS = /*K*/[["k107", 34.855], ["k108", 35.437], ["k109", 36.019], ["k110", 36.601], ["k111", 37.182], ["k112", 37.764], ["k113", 38.346], ["k114", 38.928], ["k115", 39.51], ["k116", 40.092], ["k117", 40.674], ["k118", 41.255], ["k119", 41.837], ["k120", 42.419], ["k121", 43.292], ["k122", 43.874], ["k123", 44.456], ["k124", 45.038], ["k125", 45.619], ["k126", 46.201], ["k127", 46.783], ["k128", 47.365]]/*K*/;  // [id, appears]
+      const L = /*L*/[[0.4,10.952],[11.752,8.806],[20.958,13.387],[34.745,12.151],[47.296,20.369],[68.065,8.117]]/*L*/;
+      const DUR = /*D*/76.582/*D*/;
+      const KEYS = /*K*/[["k107", 34.395], ["k108", 34.955], ["k109", 35.515], ["k110", 36.075], ["k111", 36.635], ["k112", 37.195], ["k113", 37.755], ["k114", 38.316], ["k115", 38.876], ["k116", 39.436], ["k117", 39.996], ["k118", 40.556], ["k119", 41.116], ["k120", 41.676], ["k121", 42.516], ["k122", 43.076], ["k123", 43.636], ["k124", 44.196], ["k125", 44.756], ["k126", 45.316], ["k127", 45.876], ["k128", 46.436]]/*K*/;  // [id, appears]
       const at = (i, f) => L[i][0] + f * L[i][1];
       const tl = gsap.timeline({ paused: true });
       const pin = (sel, a, b) => { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.3 }, a); if (b) tl.to(sel, { opacity: 0, duration: 0.25 }, b); };
@@ -117,10 +121,11 @@
       // 4-5: bars again with the crocodile rows
       const p4 = L[4][0] - 0.3;
       tl.to("#mv-panel", { opacity: 1, duration: 0.35 }, p4);
+      tl.to(["#grp-ns", "#m-opus", "#m-fable", "#m-sol", "#m-luna", "#n-luna"], { opacity: 0, duration: 0.01 }, p4);
       pin("#grp-cc", p4 + 0.2);
-      row("m-solc", at(4, 0.02)); row("m-glm", at(4, 0.5));
-      pin("#mv-big", at(4, 0.12));
-      pin("#hl-cc", at(4, 0.55), at(4, 0.98));
+      row("m-opusc", at(4, 0.02)); row("m-fablec", at(4, 0.06)); row("m-sonnetc", at(4, 0.1)); row("m-solc", at(4, 0.14)); row("m-glm", at(4, 0.18)); row("m-lunac", at(4, 0.42));
+      pin("#mv-big", at(4, 0.68));
+
       tl.to("#mv-panel", { opacity: 0, duration: 0.4 }, DUR - 0.45);
       window.__timelines["moves"] = tl;
     })();

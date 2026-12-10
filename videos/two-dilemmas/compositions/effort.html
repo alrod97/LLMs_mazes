@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0c1216; overflow: hidden; font-family: "Inter", sans-serif; }
+    #ef-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0; }
+    #ef-shade { position: absolute; inset: 0; background: rgba(12,18,22,0.85); }
+    #ef-k { position: absolute; left: 0; top: 120px; width: 1920px; text-align: center; color: #f0c065; font: 700 38px/1 "IBM Plex Mono", monospace; letter-spacing: 0.24em; opacity: 0; }
+    #ef-def { position: absolute; left: 260px; top: 190px; width: 1400px; text-align: center; color: #f2efe6; font: 500 64px/1.15 "EB Garamond", serif; opacity: 0; }
+    #ef-def b { color: #8fd3ff; font-weight: 600; }
+    #ef-track { position: absolute; left: 360px; top: 420px; width: 1200px; height: 14px; border-radius: 7px; background: linear-gradient(90deg, #3a5566, #8fd3ff); opacity: 0; }
+    #ef-knob { position: absolute; left: 340px; top: 398px; width: 58px; height: 58px; border-radius: 50%; background: #f2efe6; box-shadow: 0 0 0 8px rgba(143,211,255,0.25); opacity: 0; }
+    .ef-end { position: absolute; top: 470px; width: 520px; color: rgba(242,239,230,0.8); font: 600 30px/1.2 "IBM Plex Mono", monospace; opacity: 0; }
+    #ef-lo { left: 300px; } #ef-hi { left: 1100px; text-align: right; }
+    .ef-row { position: absolute; left: 380px; width: 1160px; height: 92px; display: flex; align-items: center; justify-content: space-between; padding: 0 34px; border-radius: 14px; background: rgba(20,28,34,0.95); border: 2px solid rgba(242,239,230,0.15); opacity: 0; }
+    .ef-row .m { color: #f2efe6; font: 600 40px/1 "Inter", sans-serif; }
+    .ef-row .m small { color: rgba(242,239,230,0.6); font: 500 26px/1 "IBM Plex Mono", monospace; margin-left: 14px; }
+    .ef-row .v { font: 700 32px/1 "IBM Plex Mono", monospace; letter-spacing: 0.1em; }
+    .lo { color: #8fd3ff; } .hi { color: #f0c065; } .df { color: rgba(242,239,230,0.7); }
+  </style>
+  <div id="root" data-composition-id="effort" data-width="1920" data-height="1080">
+    <img id="ef-bg" src="assets/game/croc/overview.jpg" alt="" />
+    <div id="ef-shade"></div>
+    <div id="ef-k">REASONING EFFORT</div>
+    <div id="ef-def">How much the model <b>thinks</b> before it acts.</div>
+    <div id="ef-track"></div><div id="ef-knob"></div>
+    <div class="ef-end" id="ef-lo">LOW · a quick glance</div>
+    <div class="ef-end" id="ef-hi">HIGH · chews on every move</div>
+    <div class="ef-row" id="ef-r1" style="top:600px"><div class="m">GPT-6.2 Sol<small>NIGHT SHIFT</small></div><div class="v"><span class="lo">LOW</span> + <span class="hi">HIGH</span></div></div>
+    <div class="ef-row" id="ef-r2" style="top:712px"><div class="m">Fable 5.2 · GPT-5.6 Luna<small>CROCODILE</small></div><div class="v hi">HIGH</div></div>
+    <div class="ef-row" id="ef-r3" style="top:824px"><div class="m">Every other run</div><div class="v df">APP DEFAULT</div></div>
+  </div>
+  <script>
+    (() => {
+      const L = /*L*/[[0.4,12.234],[13.034,11.372]]/*L*/;
+      const DUR = /*D*/24.807/*D*/;
+      const C = /*C*/{"low": 7.76, "high": 9.58, "sol": 14.654, "fable": 18.734, "other": 21.694}/*C*/;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#ef-bg", { opacity: 0, scale: 1.1 }, { opacity: 0.5, scale: 1.0, duration: DUR, ease: "none" }, 0);
+      tl.fromTo("#ef-k", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.2);
+      tl.fromTo("#ef-def", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 1.2);
+      tl.fromTo(["#ef-track", "#ef-knob"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, C.low - 0.4);
+      tl.fromTo("#ef-lo", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, C.low);
+      tl.fromTo("#ef-knob", { x: 0 }, { x: 1180, duration: 1.4, ease: "power2.inOut" }, C.high - 0.3);
+      tl.fromTo("#ef-hi", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, C.high + 0.6);
+      tl.to(["#ef-def"], { opacity: 0.35, duration: 0.4 }, C.sol - 0.3);
+      for (const [s, k] of [["#ef-r1", "sol"], ["#ef-r2", "fable"], ["#ef-r3", "other"]])
+        tl.fromTo(s, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "back.out(1.6)" }, C[k] - 0.1);
+      tl.to("#root > *", { opacity: 0, duration: 0.3 }, DUR - 0.35);
+      window.__timelines["effort"] = tl;
+    })();
+  </script>
+</template>

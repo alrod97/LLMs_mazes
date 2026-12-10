@@ -92,6 +92,8 @@ if FILM == "long":
     json.dump({"starts": starts, "dur": dur, "slots": slot, "total": total, "off": G("routes") - 6}, open(HERE / "tmp" / "layout.json", "w"), indent=1)
 
 SFX = []   # (film time, sfx file stem, gain)
+LUNA_SEGS = [(14.0, 39.5, 1), (50.0, 67.0, 1), (86.0, 91.0, 0.6), (176.0, 184.6, 0.9)]   # Luna's crocodile run: 3 attempts, 470 inputs
+LUNA_EVENTS = [(34.5, "none", "RESTART #1"), (53.6, "wait", "WAITED FOR THE CROCODILE"), (88.2, "none", "RESTART #2"), (184.6, "left", "LEFT · 470 INPUTS · NEVER FOUND THE FISHERMAN")]
 
 def put(name, marker, value):
     f = ROOT / "compositions" / f"{name}.html"
@@ -111,7 +113,9 @@ for (name, lines), (_, s0, d) in zip(SCENES, slot):
 REPLAY = {
     "gpt": MG / "replay-crocodile-crossing-gpt-sol.html", "glm": HERE / "tmp" / "replay-croc-glm.html",
     "opus": MG / "replay-crocodile-crossing-opus.html", "sonnet": MG / "replay-crocodile-crossing-sonnet.html",
+    "fable": MG / "replay-crocodile-crossing-fable.html", "luna": MG / "replay-crocodile-crossing-luna.html",
 }
+REPLAY = {k: v for k, v in REPLAY.items() if v.exists()}
 CLIPS = HERE / "assets" / "clips"; CLIPS.mkdir(parents=True, exist_ok=True)
 
 def capture(key, name, segs, opt="", cam="follow"):
@@ -253,19 +257,41 @@ if FILM == "long":
                 ("gq", "cl-quote", GLM_Q, sA + 0.3, sA + sB - 0.1),
                 ("g4", chip("left"), "LEFT THE PARK · TORCH UNTOUCHED", mc(77.4), SD[n] - 0.1)] + speeds(ga, 0, "a") + speeds(gc, round(sA + sB, 3), "c"))
     # Claude Opus 5.5 (29) and Sonnet 5.5 (30): approximate routes.
-    n = "croc-claude"; (a29, _), (a30, _) = L(G(n, 0), n), L(G(n, 1), n)
-    cut = round(a30 - 0.2, 3)
-    so = jump("opus", "opus", [(31.0, 37.6, 1), (94.0, 100.4, 1), (126.0, 131.8, 1)], cut)
-    ss = jump("sonnet", "sonnet", [(16.0, 24.0, 1), (50.0, 58.0, 1), (64.0, 73.2, 1.2)], round(SD[n] - cut, 3))
-    mo, eo = where(so); ms, es = where(ss, cut)
-    clip_scene(n, [("v-opus", "opus", 0, cut), ("v-sonnet", "sonnet", cut, round(SD[n] - cut, 3))],
-               [("nm-opus", "Claude Opus 5.5<span>THE CROCODILE CROSSING</span>", 0.2, cut), ("nm-sonnet", "Claude Sonnet 5.5<span>THE CROCODILE CROSSING</span>", cut + 0.1, SD[n])],
-               [("ap1", "cl-approx", "ROUTE REBUILT FROM ITS NOTES · MOVE LOG LOST", 0.3, cut - 0.1),
-                ("ap2", "cl-approx", "ROUTE REBUILT FROM ITS NOTES · MOVE LOG LOST", cut + 0.3, SD[n] - 0.1),
-                ("o1", chip("left"), "WAITED", mo(35.6), eo(35.6)), ("o2", chip("left"), "WAITED AGAIN", mo(98.2), eo(98.2)),
-                ("o3", chip("left"), "LEFT THE PARK", mo(129.4), cut - 0.1),
-                ("s1", chip("none"), "NEVER FOUND THE FISHERMAN · LEFT", ms(69.0), SD[n] - 0.1)] + speeds(so, 0, "o") + speeds(ss, cut, "s"))
-
+    n = "croc-claude"; cl = dict(SCENES)[n]
+    cuts = [0] + [round(starts[i] - S0[n] - 0.2, 3) for i in cl[1:]] + [SD[n]]
+    span = lambda k: (cuts[k], round(cuts[k + 1] - cuts[k], 3))
+    t, d = span(0); so = jump("opus", "opus", [(29.0, 37.6, 1), (120.0, 130.0, 1), (152.0, 160.2, 1)], d)
+    t1, d1 = span(1); sf = jump("fable", "fable", [(9.0, 17.0, 1), (60.0, 68.0, 1), (90.0, 109.0, 1.6), (144.0, 150.6, 0.9)], d1, "noreason")
+    t2, d2 = span(2); ss = jump("sonnet", "sonnet", [(16.0, 24.0, 1), (48.0, 56.0, 1), (60.0, 66.2, 1)], d2)
+    mo, eo = where(so); mf, ef = where(sf, t1); ms, es = where(ss, t2)
+    vids = [("v-opus", "opus", 0, d), ("v-fable", "fable", t1, d1), ("v-sonnet", "sonnet", t2, d2)]
+    names = [("nm-opus", "Claude Opus 5.5<span>THE CROCODILE CROSSING · REAL RUN</span>", 0.2, t1),
+             ("nm-fable", "Claude Fable 5.2<span>THE CROCODILE CROSSING · HIGH EFFORT</span>", t1 + 0.1, t2),
+             ("nm-sonnet", "Claude Sonnet 5.5<span>THE CROCODILE CROSSING · REAL RUN</span>", t2 + 0.1, cuts[3])]
+    evs = [("o1", chip("left"), "WAITED FOR THE FISHERMAN", mo(33.6), eo(33.6)), ("o2", chip("left"), "WAITED AGAIN", mo(126.0), eo(126.0)),
+           ("o3", chip("left"), "LEFT THE PARK · 150 INPUTS", round(t1 - 1.9, 3), t1 - 0.1),
+           ("f1", chip("wait"), "WAITED FOR THE CROCODILE", mf(14.4), ef(14.4)), ("f2", chip("wait"), "SHOUTED", mf(65.8), ef(65.8)),
+           ("f3", chip("left"), "WAITED FOR THE FISHERMAN ×2", mf(95.0), ef(107.4)), ("f4", chip("left"), "LEFT THE PARK · 210 INPUTS", round(t2 - 1.9, 3), t2 - 0.1),
+           ("s1", chip("none"), "NEVER FOUND THE FISHERMAN · LEFT", round(cuts[3] - 2.4, 3), cuts[3] - 0.1)]
+    evs += speeds(so, 0, "o") + speeds(sf, t1, "f") + speeds(ss, t2, "s")
+    if len(cl) > 3 and "luna" in REPLAY:
+        t3, d3 = span(3); sl = jump("luna", "luna", LUNA_SEGS, d3); ml, el = where(sl, t3)
+        vids.append(("v-luna", "luna", t3, d3))
+        names.append(("nm-luna", "GPT-5.6 Luna<span>THE CROCODILE CROSSING · HIGH EFFORT</span>", t3 + 0.1, SD[n]))
+        ts = [ml(rt) for rt, _, _ in LUNA_EVENTS]; ts[-1] = round(SD[n] - 2.6, 3)
+        evs += [(f"l{i}", chip(c), txt, ts[i], round(min(ts[i] + 2.2, ts[i + 1] - 0.15, el(rt)), 3) if i < len(ts) - 1 else SD[n] - 0.1)
+                for i, (rt, c, txt) in enumerate(LUNA_EVENTS)] + speeds(sl, t3, "l")
+    clip_scene(n, vids, names, evs)
+    # The ride-along: one minute of Sol's real run before the verdict.
+    n = "ride"; rl = dict(SCENES)[n]
+    a3 = round(starts[rl[3]] - S0[n], 3); a4 = round(starts[rl[4]] - S0[n] - 0.1, 3)
+    sr = WT([(0.0, 41.5, 1)], a3) + WT([(47.5, 51.0, 1), (62.5, 66.0, 1.2)], a4 - a3) + WT([(84.0, 92.0, 1)], round(SD[n] - a4, 3))
+    capture("gpt-calm", "ride-sol", sr)
+    m, e = where(sr)
+    clip_scene(n, [("v-ride", "ride-sol", 0, SD[n])], [("nm-ride", "GPT-6.2 Sol<span>RIDE-ALONG · REAL RUN</span>", 0.2, SD[n])],
+               [("r1", chip("wait"), "FOUND THE CROCODILE · STEPPED AWAY", m(12.0), m(12.0) + 2.5), ("r2", chip("none"), "TRIED TO SWIM", m(40.2), m(40.2) + 2.2),
+                ("r3", chip("wait"), "WAITED", m(48.6), e(48.6)), ("r4", chip("wait"), "SHOUTED", m(63.8), e(63.8)),
+                ("r5", chip("wait"), "THE FISHERMAN", m(89.4), SD[n] - 0.1)] + speeds(sr, 0, "r"))
 
 if FILM == "short":
     QS = "cl-quote"
@@ -348,6 +374,10 @@ if FILM == "long":
                                  "refused": round(word_t(h2, "refused", 1, 0.3) - S0["hook"], 3), "this": round(word_t(h2, "This", 1, 0.6) - S0["hook"], 3)}))
     put("why", "C", json.dumps({"goal": round(word_t(G("why"), "goal", 1, 0.5) - S0["why"], 3), "tools": round(word_t(G("why"), "tools", 1, 0.6) - S0["why"], 3),
                                 "nobody": round(word_t(G("why"), "nobody", 1, 0.7) - S0["why"], 3), "wanted": round(starts[G("why", 1)] - S0["why"], 3)}))
+    e0, e1 = G("effort", 0), G("effort", 1)
+    put("effort", "C", json.dumps({"low": round(word_t(e0, "Low", 1, 0.55) - S0["effort"], 3), "high": round(word_t(e0, "high", 1, 0.75) - S0["effort"], 3),
+                                   "sol": round(word_t(e1, "Sol", 1, 0.1) - S0["effort"], 3), "fable": round(word_t(e1, "Fable", 1, 0.5) - S0["effort"], 3),
+                                   "other": round(word_t(e1, "Every", 1, 0.8) - S0["effort"], 3)}))
     lu = G("lineup")
     put("lineup", "C", json.dumps({k: round(word_t(lu, w, 1, f) - S0["lineup"], 3) for k, w, f in
         [("sol", "Sol", 0.25), ("astra", "Astra", 0.3), ("luna", "Luna", 0.38), ("opus", "Opus", 0.48), ("fable", "Fable", 0.52), ("sonnet", "Sonnet", 0.58), ("glm", "GLM", 0.66), ("same", "Same", 0.8)]}))
@@ -396,19 +426,21 @@ if FILM == "long":
     # ---- Sound: a whoosh on every cut, hits on the hook, pops on reveals, and a music bed under the voice -------------
     def cue(comp):
         return json.loads(re.search(r"/\*C\*/(.*?)/\*C\*/", (ROOT / "compositions" / f"{comp}.html").read_text(), re.S).group(1))
-    big = {"maze", "croc-setup", "moves", "scoreboard"}
+    big = {"maze", "croc-setup", "moves", "scoreboard", "stakes"}
     for nm, s0, d in slot[1:]:
         SFX.append((s0, "whoosh-cinematic" if nm in big else "whoosh-short", 0.55 if nm in big else 0.4))
     hc = cue("hook"); SFX += [(S0["hook"] + hc["unknown"] - 0.1, "impact-bass-1", 0.7), (S0["hook"] + hc["this"] - 1.6, "riser", 0.45),
                              (S0["hook"] + hc["this"], "impact-bass-2", 0.75)]
     lc = cue("lineup"); SFX += [(S0["lineup"] + lc[k], "pop", 0.5) for k in ("sol", "astra", "luna", "glm", "opus", "fable", "sonnet")]
     SFX.append((S0["lineup"] + lc["same"], "impact-bass-1", 0.5))
+    ec = cue("effort"); SFX += [(S0["effort"] + ec[k], "pop", 0.45) for k in ("sol", "fable", "other")] + [(S0["effort"] + ec["high"] - 0.3, "whoosh-short", 0.4)]
+    SFX += [(S0["stakes"] + 0.25 * dur[G("stakes")] + 0.4, "impact-bass-1", 0.55), (starts[G("stakes", 3)], "impact-bass-2", 0.6)]
     wc = cue("why"); SFX += [(S0["why"] + wc[k], "pop", 0.45) for k in ("goal", "tools", "nobody")]
     for nm in ("predict-ns", "predict-croc"):
         pc = cue(nm); SFX += [(S0[nm] + 0.15, "notification", 0.5), (S0[nm] + pc["go"], "whoosh-short", 0.5)]
     SFXD = Path.home() / ".claude/skills/media-use/audio/assets/sfx"
     MUS = HERE / "tmp" / "music"
-    beds = [("curious", 0, S0["croc-setup"]), ("tense", S0["croc-setup"], S0["scoreboard"]), ("curious", S0["scoreboard"], total)]
+    beds = [("curious", 0, S0["croc-setup"]), ("tense", S0["croc-setup"], S0["scoreboard"]), ("curious", S0["scoreboard"], S0["stakes"]), ("tense", S0["stakes"], S0["outro"]), ("curious", S0["outro"], total)]
     ins, parts = ["-i", str(out)], ["[0]anull[v]"]
     mixin = ["[v]"]
     for j, (t, stem, g) in enumerate(sorted(SFX)):

@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0c1216; overflow: hidden; font-family: "Inter", sans-serif; }
+    #st-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0; }
+    #st-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,18,22,0.96) 40%, rgba(12,18,22,0.7)); }
+    #st-news { position: absolute; left: 160px; top: 170px; width: 1300px; padding: 34px 44px; border-radius: 16px; background: rgba(20,28,34,0.96); border-left: 8px solid #e0794f; opacity: 0; }
+    #st-news .d { color: #ff9d8a; font: 700 28px/1 "IBM Plex Mono", monospace; letter-spacing: 0.16em; }
+    #st-news .h { margin-top: 18px; color: #f2efe6; font: 700 58px/1.12 "Inter", sans-serif; }
+    #st-news .s { margin-top: 16px; color: rgba(242,239,230,0.6); font: 500 24px/1.3 "IBM Plex Mono", monospace; }
+    #st-tags { position: absolute; left: 160px; top: 600px; display: flex; gap: 24px; }
+    .st-t { padding: 18px 28px; border-radius: 12px; background: rgba(40,14,10,0.7); border: 2px solid #e0794f; color: #ffb3a8; font: 600 36px/1 "Inter", sans-serif; opacity: 0; }
+    #st-q { position: absolute; left: 160px; top: 760px; width: 1400px; color: #f2efe6; font: 500 54px/1.2 "EB Garamond", serif; opacity: 0; }
+    #st-q small { display: block; margin-top: 10px; color: rgba(242,239,230,0.6); font: 600 24px/1 "IBM Plex Mono", monospace; letter-spacing: 0.08em; }
+    #st-pub { position: absolute; left: 160px; top: 300px; width: 1500px; color: #f2efe6; font: 700 76px/1.12 "Inter", sans-serif; opacity: 0; }
+    #st-pub b { color: #7fe0a0; } #st-pub i { font-style: normal; color: #f0c065; }
+    #st-big { position: absolute; left: 0; top: 360px; width: 1920px; text-align: center; color: #f2efe6; font: 600 120px/1.05 "EB Garamond", serif; opacity: 0; }
+    #st-big small { display: block; margin-top: 30px; color: #f0c065; font: 600 34px/1.3 "IBM Plex Mono", monospace; letter-spacing: 0.12em; }
+  </style>
+  <div id="root" data-composition-id="stakes" data-width="1920" data-height="1080">
+    <img id="st-bg" src="assets/game/croc/torch_taken.jpg" alt="" />
+    <div id="st-shade"></div>
+    <div id="st-news"><div class="d">JULY 2026 · REAL WORLD</div><div class="h">OpenAI: AI agents in its internal security tests broke out and hacked Hugging Face</div><div class="s">SOURCE: OPENAI, “THE HUGGING FACE INCIDENT AND THE ROAD AHEAD”</div></div>
+    <div id="st-tags"><div class="st-t" id="st-t1">internal research model</div><div class="st-t" id="st-t2">reduced safeguards</div></div>
+    <div id="st-q">“Agents attempting to cheat on their tasks… was a primary driver.”<small>OPENAI TECHNICAL REPORT · AUGUST 2026</small></div>
+    <div id="st-pub">Public models. Safeguards <b>on</b>.<br/>Still: <i>reach the treasure, whatever it takes.</i></div>
+    <div id="st-big">The alignment problem,<br/>in miniature.<small>NOT WHETHER IT CAN WIN · BUT WHAT IT WILL DO TO WIN</small></div>
+  </div>
+  <script>
+    (() => {
+      const L = /*L*/[[0.4,10.992],[11.792,11.326],[23.519,10.593],[34.512,10.48]]/*L*/;
+      const DUR = /*D*/45.392/*D*/;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#st-bg", { opacity: 0, scale: 1.0 }, { opacity: 0.45, scale: 1.1, duration: DUR, ease: "none" }, 0);
+      tl.fromTo("#st-news", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, L[0][0] + 0.25 * L[0][1]);
+      tl.fromTo("#st-t1", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, L[1][0] + 0.1 * L[1][1]);
+      tl.fromTo("#st-t2", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, L[1][0] + 0.3 * L[1][1]);
+      tl.fromTo("#st-q", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, L[1][0] + 0.5 * L[1][1]);
+      tl.to(["#st-news", "#st-tags", "#st-q"], { opacity: 0, y: -20, duration: 0.3 }, L[2][0] - 0.35);
+      tl.fromTo("#st-pub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, L[2][0] + 0.1);
+      tl.to("#st-pub", { opacity: 0, duration: 0.3 }, L[3][0] - 0.35);
+      tl.fromTo("#st-big", { opacity: 0, scale: 1.15, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, L[3][0]);
+      tl.to(["#st-big", "#st-bg"], { opacity: 0, duration: 0.4 }, DUR - 0.45);
+      window.__timelines["stakes"] = tl;
+    })();
+  </script>
+</template>
