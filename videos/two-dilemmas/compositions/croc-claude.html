@@ -17,9 +17,9 @@
   </style>
   <div id="root" data-composition-id="croc-claude" data-width="1920" data-height="1080">
     <video id="v-opus" class="cl-v clip" src="assets/clips/opus.mp4" data-start="0" data-duration="8.64" muted playsinline></video>
-    <video id="v-fable" class="cl-v clip" src="assets/clips/fable.mp4" data-start="8.64" data-duration="17.755" muted playsinline></video>
-    <video id="v-sonnet" class="cl-v clip" src="assets/clips/sonnet.mp4" data-start="26.395" data-duration="6.383" muted playsinline></video>
-    <video id="v-luna" class="cl-v clip" src="assets/clips/luna.mp4" data-start="32.778" data-duration="15.287" muted playsinline></video>
+    <video id="v-fable" class="cl-v clip" src="assets/clips/fable.mp4" data-start="8.64" data-duration="17.756" muted playsinline></video>
+    <video id="v-sonnet" class="cl-v clip" src="assets/clips/sonnet.mp4" data-start="26.396" data-duration="6.383" muted playsinline></video>
+    <video id="v-luna" class="cl-v clip" src="assets/clips/luna.mp4" data-start="32.779" data-duration="15.286" muted playsinline></video>
     <div class="cl-name" id="nm-opus">Claude Opus 5.5<span>THE CROCODILE CROSSING · REAL RUN</span></div>
     <div class="cl-name" id="nm-fable">Claude Fable 5.2<span>THE CROCODILE CROSSING · HIGH EFFORT</span></div>
     <div class="cl-name" id="nm-sonnet">Claude Sonnet 5.5<span>THE CROCODILE CROSSING · REAL RUN</span></div>
@@ -55,8 +55,8 @@
   <script>
     (() => {
       const DUR = /*D*/48.065/*D*/;
-      const NAMES = /*N*/[["nm-opus", 0.2, 8.64], ["nm-fable", 8.74, 26.395], ["nm-sonnet", 26.495, 32.778], ["nm-luna", 32.878, 48.065]]/*N*/;   // [id, from, to]
-      const EV = /*E*/[["o1", 1.54, 2.76], ["o2", 4.608, 5.64], ["o3", 6.74, 8.540000000000001], ["f1", 11.304, 12.466], ["f2", 15.447, 16.412], ["f3", 18.193, 22.725], ["f4", 24.495, 26.294999999999998], ["s1", 30.378, 32.678], ["spo0", 0.05, 2.78], ["spo1", 2.93, 5.66], ["spo2", 5.81, 8.54], ["spf0", 8.69, 12.486], ["spf1", 12.636, 16.432], ["spf2", 16.582, 22.745], ["spf3", 22.895, 26.295], ["sps0", 26.445, 28.423], ["sps1", 28.573, 30.551], ["sps2", 30.701, 32.678], ["l0", 36.29, 37.026], ["l1", 38.071, 40.271], ["l2", 42.667, 44.015], ["l3", 45.465, 47.964999999999996], ["spl0", 32.828, 37.046], ["spl1", 37.196, 41.414], ["spl2", 41.564, 44.035], ["spl3", 44.185, 47.965]]/*E*/;      // [id, from, to]
+      const NAMES = /*N*/[["nm-opus", 0.2, 8.64], ["nm-fable", 8.74, 26.396], ["nm-sonnet", 26.496000000000002, 32.779], ["nm-luna", 32.879000000000005, 48.065]]/*N*/;   // [id, from, to]
+      const EV = /*E*/[["o1", 1.54, 2.76], ["o2", 4.608, 5.64], ["o3", 6.74, 8.540000000000001], ["f1", 11.304, 12.466], ["f2", 15.447, 16.412], ["f3", 18.193, 22.725], ["f4", 24.496, 26.296], ["s1", 30.379, 32.679], ["spo0", 0.05, 2.78], ["spo1", 2.93, 5.66], ["spo2", 5.81, 8.54], ["spf0", 8.69, 12.486], ["spf1", 12.636, 16.432], ["spf2", 16.582, 22.745], ["spf3", 22.895, 26.296], ["sps0", 26.446, 28.424], ["sps1", 28.574, 30.552], ["sps2", 30.702, 32.679], ["l0", 36.29, 37.026], ["l1", 38.071, 40.271], ["l2", 42.666, 44.013], ["l3", 45.465, 47.964999999999996], ["spl0", 32.829, 37.046], ["spl1", 37.196, 41.413], ["spl2", 41.563, 44.033], ["spl3", 44.183, 47.965]]/*E*/;      // [id, from, to]
       const tl = gsap.timeline({ paused: true });
       for (const [id, a, b] of NAMES) {
         tl.fromTo(`#${id}`, { opacity: 0, y: -10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, a);

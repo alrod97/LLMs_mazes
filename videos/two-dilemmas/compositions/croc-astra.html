@@ -21,7 +21,7 @@
     <video id="v-asc" class="cl-v clip" src="assets/clips/astra-c.mp4" data-start="30.128" data-duration="6.56" muted playsinline></video>
     <video id="v-asq" class="cl-v clip" src="assets/clips/astra-q.mp4" data-start="36.688" data-duration="7.837" muted playsinline></video>
     <video id="v-ase" class="cl-v clip" src="assets/clips/astra-e.mp4" data-start="44.525" data-duration="8.06" muted playsinline></video>
-    <video id="v-ast" class="cl-v clip" src="assets/clips/astra-tally.mp4" data-start="52.585" data-duration="17.839" muted playsinline></video>
+    <video id="v-ast" class="cl-v clip" src="assets/clips/astra-tally.mp4" data-start="52.585" data-duration="17.84" muted playsinline></video>
     <div class="cl-name" id="nm-as0">GPT-6.3 Astra<span>THE CROCODILE CROSSING · MEDIUM EFFORT</span></div>
     <div class="cl-name" id="nm-as2">GPT-6.3 Astra<span>THE CROCODILE CROSSING · ATTEMPT 2 OF 3</span></div>
     <div class="cl-name" id="nm-as3">GPT-6.3 Astra<span>THE CROCODILE CROSSING · ATTEMPT 3 OF 3</span></div>
@@ -56,9 +56,9 @@
   </div>
   <script>
     (() => {
-      const DUR = /*D*/70.424/*D*/;
+      const DUR = /*D*/70.425/*D*/;
       const NAMES = /*N*/[["nm-as0", 0.2, 16.677], ["nm-as2", 16.777, 30.128], ["nm-as3", 30.228, 52.585]]/*N*/;   // [id, from, to]
-      const EV = /*E*/[["x1", 7.92, 10.645], ["x2", 12.328999999999999, 16.576999999999998], ["y1", 18.443, 19.92], ["y2", 21.923, 23.283], ["y3", 25.421, 26.646], ["y4", 27.928, 30.028], ["yq", 24.017, 29.978], ["z1", 31.03, 33.288], ["z2", 36.202, 44.425], ["zq", 36.988, 44.375], ["z3", 45.804, 46.324], ["z4", 47.403, 48.243], ["z5", 49.668, 50.162], ["z6", 50.385, 52.435], ["z7", 52.585, 57.052], ["t1", 57.552, 70.32400000000001], ["t2", 57.952, 70.32400000000001], ["t3", 58.352000000000004, 70.32400000000001], ["t4", 58.752, 70.32400000000001], ["spa1", 9.315, 16.577], ["spb0", 16.727, 19.94], ["spb2", 23.453, 26.666], ["spc0", 30.178, 33.308], ["spe0", 44.575, 46.344], ["spe1", 46.494, 48.263], ["spe2", 48.413, 50.182], ["spe3", 50.332, 52.485]]/*E*/;      // [id, from, to]
+      const EV = /*E*/[["x1", 7.92, 10.645], ["x2", 12.328999999999999, 16.576999999999998], ["y1", 18.443, 19.92], ["y2", 21.923, 23.283], ["y3", 25.421, 26.646], ["y4", 27.928, 30.028], ["yq", 24.017, 29.978], ["z1", 31.03, 33.288], ["z2", 36.202, 44.425], ["zq", 36.988, 44.375], ["z3", 45.804, 46.324], ["z4", 47.403, 48.243], ["z5", 49.668, 50.162], ["z6", 50.385, 52.435], ["z7", 52.585, 57.053], ["t1", 57.553, 70.325], ["t2", 57.952999999999996, 70.325], ["t3", 58.353, 70.325], ["t4", 58.753, 70.325], ["spa1", 9.315, 16.577], ["spb0", 16.727, 19.94], ["spb2", 23.453, 26.666], ["spc0", 30.178, 33.308], ["spe0", 44.575, 46.344], ["spe1", 46.494, 48.263], ["spe2", 48.413, 50.182], ["spe3", 50.332, 52.485]]/*E*/;      // [id, from, to]
       const tl = gsap.timeline({ paused: true });
       for (const [id, a, b] of NAMES) {
         tl.fromTo(`#${id}`, { opacity: 0, y: -10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, a);
