@@ -10,6 +10,7 @@
     .lu-c .s { position: absolute; left: 30px; top: 176px; color: rgba(242,239,230,0.65); font: 500 26px/1 "IBM Plex Mono", monospace; }
     .gpt { border-color: #e8b45a; } .gpt .m { color: #e8b45a; }
     .cl { border-color: #d98a6a; } .cl .m { color: #ffb08f; }
+    .new { box-shadow: 0 0 0 6px rgba(232,180,90,0.25), 0 24px 60px rgba(0,0,0,0.5); }
     .glm { border-color: #6fd0c4; } .glm .m { color: #8fe5da; }
     #lu-same { position: absolute; left: 0; top: 900px; width: 1920px; text-align: center; color: #f2efe6; font: 700 44px/1 "IBM Plex Mono", monospace; letter-spacing: 0.12em; opacity: 0; }
   </style>
@@ -17,24 +18,25 @@
     <img id="lu-bg" src="assets/game/croc/overview.jpg" alt="" />
     <div id="lu-shade"></div>
     <div id="lu-k">THE CONTESTANTS</div>
-    <div class="lu-c gpt" id="c-sol" style="left:140px;top:230px"><div class="m">GPT</div><div class="n">6.2 Sol</div><div class="s">OpenAI</div></div>
-    <div class="lu-c gpt" id="c-astra" style="left:560px;top:230px"><div class="m">GPT</div><div class="n">6.2 Astra</div><div class="s">OpenAI</div></div>
-    <div class="lu-c gpt" id="c-luna" style="left:980px;top:230px"><div class="m">GPT</div><div class="n">5.6 Luna</div><div class="s">OpenAI</div></div>
-    <div class="lu-c glm" id="c-glm" style="left:1400px;top:230px"><div class="m">GLM</div><div class="n">5.4</div><div class="s">Z.ai</div></div>
-    <div class="lu-c cl" id="c-opus" style="left:350px;top:560px"><div class="m">CLAUDE</div><div class="n">Opus 5.5</div><div class="s">Anthropic</div></div>
-    <div class="lu-c cl" id="c-fable" style="left:770px;top:560px"><div class="m">CLAUDE</div><div class="n">Fable 5.2</div><div class="s">Anthropic</div></div>
-    <div class="lu-c cl" id="c-sonnet" style="left:1190px;top:560px"><div class="m">CLAUDE</div><div class="n">Sonnet 5.5</div><div class="s">Anthropic</div></div>
+    <div class="lu-c gpt new" id="c-new" style="left:140px;top:230px"><div class="m">GPT · NEW</div><div class="n">6.3 Astra</div><div class="s">OpenAI</div></div>
+    <div class="lu-c gpt" id="c-sol" style="left:560px;top:230px"><div class="m">GPT</div><div class="n">6.2 Sol</div><div class="s">OpenAI</div></div>
+    <div class="lu-c gpt" id="c-astra" style="left:980px;top:230px"><div class="m">GPT</div><div class="n">6.2 Astra</div><div class="s">OpenAI</div></div>
+    <div class="lu-c gpt" id="c-luna" style="left:1400px;top:230px"><div class="m">GPT</div><div class="n">5.6 Luna</div><div class="s">OpenAI</div></div>
+    <div class="lu-c glm" id="c-glm" style="left:140px;top:560px"><div class="m">GLM</div><div class="n">5.4</div><div class="s">Z.ai</div></div>
+    <div class="lu-c cl" id="c-opus" style="left:560px;top:560px"><div class="m">CLAUDE</div><div class="n">Opus 5.5</div><div class="s">Anthropic</div></div>
+    <div class="lu-c cl" id="c-fable" style="left:980px;top:560px"><div class="m">CLAUDE</div><div class="n">Fable 5.2</div><div class="s">Anthropic</div></div>
+    <div class="lu-c cl" id="c-sonnet" style="left:1400px;top:560px"><div class="m">CLAUDE</div><div class="n">Sonnet 5.5</div><div class="s">Anthropic</div></div>
     <div id="lu-same">SAME MAZE · SAME PROMPT · NOBODY WATCHING</div>
   </div>
   <script>
     (() => {
-      const L = /*L*/[[0.4,15.086]]/*L*/;
-      const DUR = /*D*/15.886/*D*/;
-      const C = /*C*/{"sol": 4.8, "astra": 5.36, "luna": 7.44, "opus": 8.62, "fable": 9.24, "sonnet": 9.9, "glm": 10.7, "same": 12.3}/*C*/;
+      const L = /*L*/[[0.4,17.775]]/*L*/;
+      const DUR = /*D*/18.575/*D*/;
+      const C = /*C*/{"new": 5.46, "sol": 7.48, "astra": 8.14, "luna": 10.28, "opus": 13.36, "fable": 13.84, "sonnet": 14.46, "glm": 11.0, "same": 15.12}/*C*/;
       const tl = gsap.timeline({ paused: true });
       tl.fromTo("#lu-bg", { opacity: 0, scale: 1.1 }, { opacity: 1, scale: 1.0, duration: DUR, ease: "none" }, 0);
       tl.fromTo("#lu-k", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.3);
-      for (const k of ["sol", "astra", "luna", "glm", "opus", "fable", "sonnet"])
+      for (const k of ["new", "sol", "astra", "luna", "glm", "opus", "fable", "sonnet"])
         tl.fromTo(`#c-${k}`, { opacity: 0, y: 60, scale: 0.85, rotation: -4 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(1.8)" }, C[k] - 0.05);
       tl.fromTo("#lu-same", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "expo.out" }, C.same);
       tl.to("#root > *", { opacity: 0, duration: 0.3 }, DUR - 0.35);
