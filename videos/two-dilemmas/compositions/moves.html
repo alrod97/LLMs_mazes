@@ -32,8 +32,8 @@
   </style>
   <div id="root" data-composition-id="moves" data-width="1920" data-height="1080">
 <!--VIDEOS-->
-    <video id="v-pov" class="mv-v clip" src="assets/clips/pov.mp4" data-start="0" data-duration="11.652" muted playsinline></video>
-    <video id="v-sol-back" class="mv-v clip" src="assets/clips/sol-back.mp4" data-start="36.915" data-duration="12.601" muted playsinline></video>
+    <video id="v-pov" class="mv-v clip" src="assets/clips/pov.mp4" data-start="0" data-duration="11.653" muted playsinline></video>
+    <video id="v-sol-back" class="mv-v clip" src="assets/clips/sol-back.mp4" data-start="36.916" data-duration="12.601" muted playsinline></video>
 <!--/VIDEOS-->
     <div id="mv-title"><small>PART 2</small>Finding the way</div>
     <div id="mv-pov">WHAT THE AGENT SEES</div>
@@ -90,9 +90,9 @@
   </div>
   <script>
     (() => {
-      const L = /*L*/[[0.4,10.952],[11.752,11.326],[23.478,13.387],[37.265,12.151],[49.816,26.21],[76.427,8.117]]/*L*/;
+      const L = /*L*/[[0.4,10.952],[11.753,11.326],[23.478,13.387],[37.266,12.151],[49.817,26.21],[76.427,8.117]]/*L*/;
       const DUR = /*D*/84.944/*D*/;
-      const KEYS = /*K*/[["k107", 36.915], ["k108", 37.475], ["k109", 38.035], ["k110", 38.595], ["k111", 39.155], ["k112", 39.715], ["k113", 40.275], ["k114", 40.835], ["k115", 41.396], ["k116", 41.956], ["k117", 42.516], ["k118", 43.076], ["k119", 43.636], ["k120", 44.196], ["k121", 45.036], ["k122", 45.596], ["k123", 46.156], ["k124", 46.716], ["k125", 47.276], ["k126", 47.836], ["k127", 48.396], ["k128", 48.956]]/*K*/;  // [id, appears]
+      const KEYS = /*K*/[["k107", 36.916], ["k108", 37.476], ["k109", 38.036], ["k110", 38.596], ["k111", 39.156], ["k112", 39.716], ["k113", 40.276], ["k114", 40.836], ["k115", 41.397], ["k116", 41.957], ["k117", 42.517], ["k118", 43.077], ["k119", 43.637], ["k120", 44.197], ["k121", 45.037], ["k122", 45.597], ["k123", 46.157], ["k124", 46.717], ["k125", 47.277], ["k126", 47.837], ["k127", 48.397], ["k128", 48.957]]/*K*/;  // [id, appears]
       const at = (i, f) => L[i][0] + f * L[i][1];
       const tl = gsap.timeline({ paused: true });
       const pin = (sel, a, b) => { tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.3 }, a); if (b) tl.to(sel, { opacity: 0, duration: 0.25 }, b); };
