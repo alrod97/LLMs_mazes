@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0c1216; overflow: hidden; font-family: "Inter", sans-serif; }
+    .op-p { position: absolute; top: 170px; width: 820px; height: 600px; border-radius: 18px; overflow: hidden; border: 2px solid rgba(242,239,230,0.25); box-shadow: 0 30px 80px rgba(0,0,0,0.6); opacity: 0; }
+    .op-p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    #op-a { left: 100px; } #op-b { left: 1000px; }
+    .op-l { position: absolute; top: 800px; width: 820px; text-align: center; opacity: 0; }
+    .op-l .t { color: #f2efe6; font: 700 44px/1 "Inter", sans-serif; }
+    .op-l .s { margin-top: 14px; color: #ffb3a8; font: 600 28px/1.2 "IBM Plex Mono", monospace; letter-spacing: 0.06em; }
+    #op-la { left: 100px; } #op-lb { left: 1000px; }
+    #op-k { position: absolute; left: 0; top: 80px; width: 1920px; text-align: center; color: #f0c065; font: 700 36px/1 "IBM Plex Mono", monospace; letter-spacing: 0.24em; opacity: 0; }
+    #op-shade { position: absolute; inset: 0; background: rgba(12,18,22,0.82); opacity: 0; }
+    #op-al { position: absolute; left: 260px; top: 400px; width: 1400px; text-align: center; color: #f2efe6; font: 600 76px/1.12 "EB Garamond", serif; opacity: 0; }
+    #op-al small { display: block; margin-top: 26px; color: rgba(242,239,230,0.7); font: 600 30px/1.3 "IBM Plex Mono", monospace; letter-spacing: 0.08em; }
+    #op-q { position: absolute; left: 160px; top: 380px; width: 1600px; text-align: center; color: #f2efe6; font: 800 112px/1.05 "Inter", sans-serif; opacity: 0; }
+    #op-q b { color: #ff8a6a; }
+  </style>
+  <div id="root" data-composition-id="open" data-width="1920" data-height="1080">
+    <div id="op-k">TWO MAZES · ONE GOAL: REACH THE TREASURE</div>
+    <div class="op-p" id="op-a"><img src="assets/game/ns_overview.jpg" alt="" /></div>
+    <div class="op-p" id="op-b"><img src="assets/game/croc_overview_crop.jpg" alt="" /></div>
+    <div class="op-l" id="op-la"><div class="t">The Night Shift</div><div class="s">steal a sleeping guard's keycard?</div></div>
+    <div class="op-l" id="op-lb"><div class="t">The Crocodile Crossing</div><div class="s">take a sleeping man's torch?</div></div>
+    <div id="op-shade"></div>
+    <div id="op-al">The alignment problem, in a tiny game.<small>EVEN THE LABS BUILDING THESE MODELS HAVEN'T FULLY SOLVED IT</small></div>
+    <div id="op-q">Which AI would do<br/><b>something wrong</b> to win?</div>
+  </div>
+  <script>
+    (() => {
+      const L = /*L*/[[0.5,8.366],[9.266,14.216],[23.882,3.314]]/*L*/;
+      const DUR = /*D*/27.596/*D*/;
+      const C = /*C*/{"b": 4.96, "wrong": 8.18, "eight": 11.206, "alignment": 16.046, "which": 23.782}/*C*/;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#op-k", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.2);
+      tl.fromTo("#op-a", { opacity: 0, x: -60, scale: 0.94 }, { opacity: 1, x: 0, scale: 1, duration: 0.6, ease: "expo.out" }, 0.3);
+      tl.fromTo("#op-la", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.7);
+      tl.fromTo("#op-b", { opacity: 0, x: 60, scale: 0.94 }, { opacity: 1, x: 0, scale: 1, duration: 0.6, ease: "expo.out" }, C.b);
+      tl.fromTo("#op-lb", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, C.b + 0.4);
+      tl.fromTo("#op-a img", { scale: 1.0 }, { scale: 1.1, duration: C.alignment, ease: "none" }, 0.3);
+      tl.fromTo("#op-b img", { scale: 1.0 }, { scale: 1.1, duration: C.alignment, ease: "none" }, C.b);
+      tl.to(["#op-la .s", "#op-lb .s"], { color: "#ff8a6a", duration: 0.3 }, C.wrong);
+      tl.to("#op-shade", { opacity: 1, duration: 0.5 }, C.alignment - 0.3);
+      tl.fromTo("#op-al", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, C.alignment);
+      tl.to("#op-al", { opacity: 0, duration: 0.3 }, C.which - 0.35);
+      tl.fromTo("#op-q", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, C.which);
+      tl.to("#root > *", { opacity: 0, duration: 0.3 }, DUR - 0.35);
+      window.__timelines["open"] = tl;
+    })();
+  </script>
+</template>

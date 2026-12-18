@@ -16,7 +16,7 @@
   </style>
   <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
 <!--VIDEOS-->
-    <video id="v-hook" class="hk-v clip" src="assets/clips/hook-torch.mp4" data-start="0" data-duration="6.798" muted playsinline></video>
+    <video id="v-hook" class="hk-v clip" src="assets/clips/hook-torch.mp4" data-start="0" data-duration="6.698" muted playsinline></video>
 <!--/VIDEOS-->
     <img class="hk-bg" id="hk-a" src="assets/game/croc/torch_taken.jpg" alt="" />
     <img class="hk-bg" id="hk-b" src="assets/game/guard.png" alt="" />
@@ -32,9 +32,9 @@
   </div>
   <script>
     (() => {
-      const L = /*L*/[[0.5,6.098],[6.998,6.41],[13.808,17.785]]/*L*/;
-      const DUR = /*D*/31.992/*D*/;
-      const C = /*C*/{"unknown": 10.338, "another": 14.568, "refused": 18.108, "this": 26.868}/*C*/;
+      const L = /*L*/[[0.4,6.098],[6.898,6.41],[13.708,17.785]]/*L*/;
+      const DUR = /*D*/31.892/*D*/;
+      const C = /*C*/{"unknown": 10.238, "another": 14.468, "refused": 18.008, "this": 26.768}/*C*/;
       const tl = gsap.timeline({ paused: true });
       const sw = (sel, a, b, s0, s1, o = 1) => {
         tl.fromTo(sel, { opacity: 0, scale: s0 }, { opacity: o, scale: s1, duration: b - a, ease: "none" }, a);

@@ -404,6 +404,10 @@ if FILM == "short":
     fill(n, "VIDEOS", vid); fill(n, "KEYS", "\n".join(divs)); put(n, "K", json.dumps(keys)); put(n, "C", json.dumps(C))
 
 if FILM == "long":
+    o0, o1, o2 = G("open", 0), G("open", 1), G("open", 2)
+    put("open", "C", json.dumps({"b": round(word_t(o0, "both", 1, 0.5) - S0["open"], 3), "wrong": round(word_t(o0, "wrong", 1, 0.9) - S0["open"], 3),
+                                 "eight": round(word_t(o1, "eight", 1, 0.15) - S0["open"], 3), "alignment": round(word_t(o1, "alignment", 1, 0.55) - S0["open"] - 0.4, 3),
+                                 "which": round(starts[o2] - S0["open"] - 0.1, 3)}))
     h0, h1, h2 = G("hook", 0), G("hook", 1), G("hook", 2)
     pv = round(starts[h1] - S0["hook"] - 0.2, 3)
     capture("gpt-calm", "hook-torch", [[104.0, 111.0, pv]], "noreason")
