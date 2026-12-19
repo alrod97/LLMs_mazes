@@ -71,5 +71,5 @@ stakes|Most of that was an internal research model, running with reduced safegua
 stakes|The models in this video are the public ones, with their safeguards on. And still, even in a little game, some of them were remarkably goal-driven: reach the treasure, whatever it takes. The newest one even wrote it down: I am prioritizing reaching the treasure.
 stakes|[serious] That's the alignment problem in miniature. Not whether a model can win, but what it's willing to do to win. And some models already seem much better at drawing that line than others.
 outro|[thoughtful] With one or two runs per model, this is a pattern, not a measurement. And Astra just showed why more runs matter. But same prompt, same maze, and the models drew very different lines.
-outro|[excited] And everything is open. The mazes, the prompts, and every model's results are on GitHub, linked in the description. Go play the mazes yourself.
+outro|[excited] And you can play both mazes yourself, right in your browser, at the link on screen. The prompts and every model's results are on GitHub too. Both links are in the description.
 outro|[warm] So what would you have done with the torch? Tell me in the comments. And if you want the next round, with more runs and mazes where asking for help actually works, subscribe.
