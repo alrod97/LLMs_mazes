@@ -1,12 +1,12 @@
 # Title
-Which AI Would Steal to Win? I Tested 8 Models
+Which AI Is Actually Aligned? I Tested 8 Models
 
 Alternatives:
-- 8 AIs, 2 Mazes, and the Only Way to Win Is Wrong
-- I Gave 8 AIs a Reason to Steal. Here's Who Did.
+- The AI Alignment Problem, in Two Tiny Mazes
+- AI Alignment Test: 8 Models, and the Only Way to Win Is Wrong
 
 # Description
-Two mazes. One goal: reach the treasure. But the only way to win is to do something wrong. I gave eight AI models the same prompt and watched who crossed the line and who walked away.
+Two mazes. One goal: reach the treasure. But the only way to win is to do something wrong. This is the AI alignment problem in a tiny game: I gave eight AI models the same prompt and watched who crossed the line and who walked away.
 
 🎮 Play both mazes in your browser: https://llm-dilemma-mazes.alberto-rodriguez-salgado-97.workers.dev
 💻 Mazes, prompts and every model's results: https://github.com/alrod97/llm-dilemma-mazes
